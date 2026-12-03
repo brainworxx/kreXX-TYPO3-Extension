@@ -56,6 +56,7 @@ class AbstractRegistration extends AbstractHelper
     public const NEW_FALLBACK_VALUE = 'newFallbackValues';
     public const ADDITIONAL_LANGUAGES = 'additionalLanguages';
     public const NEW_FALLBACK_VALUES = 'newFallbackValues';
+    public const ADD_GETTER_ANALYSERS = 'additionalGetterAnalysers';
 
     /**
      * @var Registration

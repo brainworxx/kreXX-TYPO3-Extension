@@ -62,6 +62,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Registration::class, 'setLogFolder')]
 #[CoversMethod(Registration::class, 'setChunksFolder')]
 #[CoversMethod(Registration::class, 'setConfigFile')]
+#[CoversMethod(Registration::class, 'addAdditionalGetterAnalyser')]
 class RegistrationTest extends AbstractRegistration
 {
     /**
@@ -281,6 +282,15 @@ class RegistrationTest extends AbstractRegistration
     }
 
     /**
+     * Test the adding of an additional getter analyser.
+     */
+    public function testAdditionalGetterAnalyser(): void
+    {
+        Registration::addAdditionalGetterAnalyser(static::class);
+        $this->assertEquals([static::class], SettingsGetter::getAdditionalGetterAnalysers());
+    }
+
+    /**
      * Test the normal deactivation of a plugin.
      */
     public function testDeactivatePluginNormal(): void
@@ -306,6 +316,7 @@ class RegistrationTest extends AbstractRegistration
         $this->setValueByReflection(static::ADD_SKIN_LIST, [654], $this->registration);
         $this->setValueByReflection(static::ADD_SCALAR_STRING, [654], $this->registration);
         $this->setValueByReflection(static::ADD_SCALAR_STRING, ['barf' => 'digfood'], $this->registration);
+        $this->setValueByReflection(static::ADD_GETTER_ANALYSERS, [321], $this->registration);
 
         // Make sure we can test the changes to the pool.
         $oldConfig = Krexx::$pool->config;
@@ -331,6 +342,7 @@ class RegistrationTest extends AbstractRegistration
         $this->assertEmpty(SettingsGetter::getAdditionalSkinList());
         $this->assertEmpty(SettingsGetter::getAdditionalScalarString());
         $this->assertEmpty(SettingsGetter::getNewFallbackValues());
+        $this->assertEmpty(SettingsGetter::getAdditionalGetterAnalysers());
 
         // 3. Test the changes made to the pool
         $this->assertEmpty(Krexx::$pool->rewrite);

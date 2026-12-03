@@ -38,6 +38,7 @@ namespace Unit\Analyse\Getter;
 use Brainworxx\Krexx\Analyse\Getter\ByMethodName;
 use Brainworxx\Krexx\Analyse\Getter\GetterRouting;
 use Brainworxx\Krexx\Krexx;
+use Brainworxx\Krexx\Service\Plugin\Registration;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Tests\Fixtures\GetterFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -53,11 +54,13 @@ class GetterRoutingTest extends AbstractHelper
      */
     public function testConstruct(): void
     {
+        Registration::addAdditionalGetterAnalyser(ByMethodName::class);
         $routing = new GetterRouting(\Krexx::$pool);
         $this->assertSame(\Krexx::$pool, $this->retrieveValueByReflection('pool', $routing));
         $router = $this->retrieveValueByReflection('getterAnalyser', $routing);
         $this->assertIsArray($router);
         $this->assertNotEmpty($router);
+        $this->assertCount(5, $router, 'We need 5 getter analysers, as we added one additional analyser.');
     }
 
     /**

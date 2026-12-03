@@ -147,6 +147,25 @@ class Registration implements ConfigConstInterface, PluginConstInterface
     protected static array $newFallbackValues = [];
 
     /**
+     * Additional getter analysers.
+     *
+     * @var array
+     */
+    protected static array $additionalGetterAnalysers = [];
+
+    /**
+     * Add an additional getter analyser.
+     *
+     * @param string $class
+     */
+    public static function addAdditionalGetterAnalyser(string $class): void
+    {
+        if (!in_array(needle: $class, haystack: static::$additionalGetterAnalysers, strict: true)) {
+            static::$additionalGetterAnalysers[] = $class;
+        }
+    }
+
+    /**
      * Add a new fallback standard value for a setting
      *
      * @param string $name
@@ -394,9 +413,11 @@ class Registration implements ConfigConstInterface, PluginConstInterface
 
         // Purge all settings in the underlying registration class.
         static::$logFolder = static::$chunkFolder = static::$configFile = '';
-        static::$blacklistDebugMethods = static::$blacklistDebugClass = static::$additionalHelpFiles =
-        static::$eventList = static::$rewriteList = static::$additionalSkinList = static::$additionalScalarString =
-        static::$newSettings = static::$additionalLanguages = static::$newFallbackValues = [];
+        static::$blacklistDebugMethods = static::$blacklistDebugClass =
+        static::$additionalHelpFiles = static::$eventList = static::$rewriteList =
+        static::$additionalSkinList = static::$additionalScalarString =
+        static::$newSettings = static::$additionalLanguages = static::$newFallbackValues =
+        static::$additionalGetterAnalysers = [];
 
         // Go through the remaining plugins.
         static::$plugins[$configClass][static::IS_ACTIVE] = false;

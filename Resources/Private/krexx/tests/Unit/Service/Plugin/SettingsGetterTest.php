@@ -52,6 +52,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(SettingsGetter::class, 'getLogFolder')]
 #[CoversMethod(SettingsGetter::class, 'getChunkFolder')]
 #[CoversMethod(SettingsGetter::class, 'getConfigFile')]
+#[CoversMethod(SettingsGetter::class, 'getAdditionalGetterAnalysers')]
 class SettingsGetterTest extends AbstractRegistration
 {
     public const  TEST_THE_FALLBACK = 'Test the fallback value.';
@@ -211,5 +212,14 @@ class SettingsGetterTest extends AbstractRegistration
     {
         $this->setValueByReflection(static::NEW_FALLBACK_VALUES, [1, 2, 3], $this->registration);
         $this->assertEquals([1, 2, 3], SettingsGetter::getNewFallbackValues());
+    }
+
+    /**
+     * Testing the getting of additional getter analysers.
+     */
+    public function testGetAdditionalGetterAnalysers(): void
+    {
+        $this->setValueByReflection(static::ADD_GETTER_ANALYSERS, [1, 2, 3], $this->registration);
+        $this->assertEquals([1, 2, 3], SettingsGetter::getAdditionalGetterAnalysers());
     }
 }

@@ -43,6 +43,17 @@ namespace Brainworxx\Krexx\Service\Plugin;
 class SettingsGetter extends Registration
 {
     /**
+     * Getter for the additional getter analysers.
+     *
+     * @return string[]
+     *   List of the class names.
+     */
+    public static function getAdditionalGetterAnalysers(): array
+    {
+        return static::$additionalGetterAnalysers;
+    }
+
+    /**
      * Getter for the new standard fallback value for settings.
      *
      * @return array

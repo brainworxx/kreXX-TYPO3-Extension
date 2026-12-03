@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Getter;
 
 use Brainworxx\Krexx\Service\Factory\Pool;
+use Brainworxx\Krexx\Service\Plugin\SettingsGetter;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use ReflectionMethod;
 
@@ -66,7 +67,13 @@ class GetterRouting implements GetterInterface
         $this->getterAnalyser[] = $this->pool->createClass(classname: ByMethodName::class);
         $this->getterAnalyser[] = $this->pool->createClass(classname: ByRegExProperty::class);
         $this->getterAnalyser[] = $this->pool->createClass(classname: ByRegExContainer::class);
-        $this->getterAnalyser[] = $this->pool->createClass(classname: ByRegExDelegate::class)->setRouting(routing: $this);
+
+        foreach (SettingsGetter::getAdditionalGetterAnalysers() as $classname) {
+            $this->getterAnalyser[] = $this->pool->createClass(classname: $classname);
+        }
+
+        $this->getterAnalyser[] = $this->pool->createClass(classname: ByRegExDelegate::class)
+            ->setRouting(routing: $this);
     }
 
     public function retrieveIt(
