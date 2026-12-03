@@ -48,11 +48,22 @@ use ReflectionProperty;
 class ByRegExProperty extends ByMethodName
 {
     /**
-     * Here we memorize how deep we are inside the current deep analysis.
+     * Here we memorise how deep we are inside the current deep analysis.
      *
      * @var int
      */
     protected int $deep = 0;
+
+    /**
+     * The search pattern we are looking for in the source code.
+     *
+     * @var array
+     */
+    protected array $searchPattern = [
+        ['return $this->', ';'],
+        ['return self::$', ';'],
+        ['return static::$', ';'],
+    ];
 
     /**
      * {@inheritDoc}
@@ -103,20 +114,20 @@ class ByRegExProperty extends ByMethodName
             readTo: $reflectionMethod->getEndLine()
         );
 
-        // Execute our search pattern.
-        // We are looking for something like;
-        // return->myProperty;
+        // Iterate through our search pattern.
         $result = null;
-        foreach ($this->findIt(searchArray: ['return $this->', ';'], haystack: $sourcecode) as $propertyName) {
-            // Check if this is a property and return the last we find.
-            $result = $this->analyseRegexResult(
-                propertyName: $propertyName,
-                reflectionClass: $reflectionClass,
-                currentPrefix: $currentPrefix
-            );
+        foreach ($this->searchPattern as $searchPattern) {
+            foreach ($this->findIt(searchArray: $searchPattern, haystack: $sourcecode) as $propertyName) {
+                // Check if this is a property and return the last we find.
+                $result = $this->analyseRegexResult(
+                    propertyName: $propertyName,
+                    reflectionClass: $reflectionClass,
+                    currentPrefix: $currentPrefix
+                );
+            }
         }
 
-        // Nothing?
+        // Return the last property we found, or null if we found nothing.
         return $result;
     }
 

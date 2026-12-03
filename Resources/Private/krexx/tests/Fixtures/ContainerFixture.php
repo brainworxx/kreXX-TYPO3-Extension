@@ -39,6 +39,8 @@ class ContainerFixture
 {
     protected array $container = ['value' => 1, 'stuff' => 'more stuff', 'barf' => 'borf'];
 
+    protected static array $staticContainer = ['myKey' => 'myValue'];
+
     protected string $nottaContaina;
 
     public function getValue()
@@ -99,5 +101,10 @@ class ContainerFixture
     public function getBadComments()
     {
         return $this->container['stuff']->substuff['Twitch prime is not a crime'];
+    }
+
+    public function getFromStaticContainer(): string
+    {
+        return self::$staticContainer['myKey'];
     }
 }

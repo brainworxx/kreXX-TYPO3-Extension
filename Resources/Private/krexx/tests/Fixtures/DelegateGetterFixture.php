@@ -46,9 +46,12 @@ class DelegateGetterFixture
 
     protected bool $analysisTrap = false;
 
+    protected static GetterFixture $getterFixture;
+
     public function __construct()
     {
         $this->deepGetterFixture = new DeepGetterFixture();
+        static::$getterFixture = new GetterFixture();
     }
 
     /**
@@ -181,5 +184,10 @@ class DelegateGetterFixture
     public function getWrongMethod()
     {
         return $this->deepGetterFixture->foo();
+    }
+
+    public function getFromStaticDelegate(): string
+    {
+        return self::$getterFixture->getSomething();
     }
 }

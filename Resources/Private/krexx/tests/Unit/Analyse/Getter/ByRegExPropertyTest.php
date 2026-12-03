@@ -210,9 +210,9 @@ class ByRegExPropertyTest extends AbstractGetter
             [
                 'reflection' => $classReflection->getMethod('getMyStatic'),
                 'prefix' => 'get',
-                'expectation' => null,
-                'propertyName' => null,
-                'hasResult' => false
+                'expectation' => 'eleven',
+                'propertyName' => 'myStatic',
+                'hasResult' => true
             ],
             [
                 'reflection' => $classReflection->getMethod('getNull'),
@@ -255,7 +255,7 @@ class ByRegExPropertyTest extends AbstractGetter
                 'expectation' => null,
                 'propertyName' => null,
                 'hasResult' => false
-            ]
+            ],
         ];
         $this->validateResults($fixture, $classReflection);
     }

@@ -208,6 +208,13 @@ class ByRegExDelegateTest extends AbstractGetter
                 'propertyName' => null,
                 'hasResult' => false
             ],
+            [
+                'reflection' => $classReflection->getMethod('getFromStaticDelegate'),
+                'prefix' => 'get',
+                'expectation' => 'something',
+                'propertyName' => null,
+                'hasResult' => true
+            ]
         ];
 
         $this->validateResults($fixture, $classReflection);

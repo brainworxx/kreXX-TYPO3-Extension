@@ -57,7 +57,11 @@ class ByRegExDelegate extends ByRegExContainer
      *
      * @var array|string[]
      */
-    protected array $firstPattern = ['return $this->', '();'];
+    protected array $searchPattern = [
+        ['return $this->', '();'],
+        ['return static::$', '();'],
+        ['return self::$', '();']
+    ];
 
     /**
      * We split the result from the firstPattern by this one.

@@ -56,10 +56,15 @@ class ByRegExContainer extends AbstractGetter
      *
      * @var array|string[]
      */
-    protected array $firstPattern = ['return $this->', '];'];
+    protected array $searchPattern =  [
+        ['return $this->', '];'],
+        ['return self::$', '];'],
+        ['return static::$', '];']
+    ];
+
 
     /**
-     * We split the result from the firstPattern by this one.
+     * We split the result from the searchPattern by this one.
      *
      * container['value'
      * will split into
@@ -94,23 +99,22 @@ class ByRegExContainer extends AbstractGetter
             readTo: $reflectionMethod->getEndLine()
         );
 
-        // Identify the container.
-        // We are looking for something like this:
-        // $this->container['key'];
-        $results = $this->findIt(searchArray: $this->firstPattern, haystack: $sourcecode);
-        if ($results === []) {
-            return null;
+        // Identify the container, according to the first pattern.
+        foreach ($this->searchPattern as $searchPattern) {
+            foreach ($this->findIt(searchArray: $searchPattern, haystack: $sourcecode) as $result) {
+                // We take the first one that we get.
+                // There may others in there, but when the developer uses static
+                // caching, this is where the value should be.
+                $parts = explode(separator: $this->secondPattern, string: (string) $result);
+                if (count(value: $parts) !== 2) {
+                    continue;
+                }
+
+                return $this->extractValue(parts: $parts, reflectionClass: $reflectionClass);
+            }
         }
 
-        // We take the first one that we get.
-        // There may others in there, but when the developer uses static
-        // caching, this is where the value should be.
-        $parts = explode(separator: $this->secondPattern, string: (string) $results[0]);
-        if (count(value: $parts) !== 2) {
-            return null;
-        }
-
-        return $this->extractValue(parts: $parts, reflectionClass: $reflectionClass);
+        return null;
     }
 
     /**

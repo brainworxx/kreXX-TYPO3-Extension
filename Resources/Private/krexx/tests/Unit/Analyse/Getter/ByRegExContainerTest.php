@@ -101,7 +101,7 @@ class ByRegExContainerTest extends AbstractGetter
                 'expectation' => null,
                 'propertyName' => null,
                 'hasResult' => false
-            ],
+            ]
         ];
 
         $this->validateResults($fixture, $classReflection);
@@ -191,6 +191,13 @@ class ByRegExContainerTest extends AbstractGetter
                 'propertyName' => null,
                 'hasResult' => false
             ],
+            [
+                'reflection' => $classReflection->getMethod('getFromStaticContainer'),
+                'prefix' => 'get',
+                'expectation' => 'myValue',
+                'propertyName' => null,
+                'hasResult' => true
+            ]
         ];
 
         $this->validateResults($fixture, $classReflection);

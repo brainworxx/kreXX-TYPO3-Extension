@@ -8,6 +8,7 @@
   service with a custom implementation.
 - Feature: Analyse the Lazy Initializer of a Lazy Loading Proxy or
   Ghost Object in the meta analysis.
+- Feature: Support static properties and methods in the getter analysis.
 - Change: Dropped support for PHP 7.4, 8.0 and 8.1.
 - Change: Removed deprecations.
 - Change: removed the following configuration settings:
@@ -28,10 +29,8 @@
 - Change: Clean-up / refactoring of the getter analysis.
 - Change: Display class attributes only when they are not empty.
 
-6.1.2
-- Updated to PHP 8.6.
-
 6.1.1
+- Updated to PHP 8.6.
 - Bugfix: Prevent false negatives when testing if kreXX can write to
   the log and chunks folder.
 

@@ -14,6 +14,7 @@ Changes:
     * [Feature] Added support for lazy loading proxies and ghost objects.
     * [Feature] Added the possibility to overwrite the ReflectionClass service with a custom implementation.
     * [Feature] Analyse the Lazy Initializer of a Lazy Loading Proxy or Ghost Object in the meta analysis.
+    * [Feature] Support static properties and methods in the getter analysis.
     * [Change] Dropped support for PHP 7.4, 8.0 and 8.1.
     * [Change] Removed deprecations.
     * [Change] Removed the following configuration settings: :literal:`[output]detectAjax`, :literal:`[properties]analyseScalar`, :literal:`[emergency]maxRuntime` and :literal:`[emergency]memoryLeft`
