@@ -41,12 +41,15 @@ use Aimeos\Base\View\Iface as BaseViewIface;
 use Aimeos\MShop\Common\Item\Iface as ItemIface;
 use Aimeos\MW\Tree\Node\Iface as NodeIface;
 use Aimeos\MW\View\Iface as ViewIface;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface as AimeosConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughProperties;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
 /**
@@ -59,10 +62,12 @@ use Brainworxx\Krexx\Service\Factory\Pool;
  * @uses \Brainworxx\Krexx\Service\Reflection\ReflectionClass ref
  *   A reflection of the class we are currently analysing.
  */
-class Properties extends AbstractEventHandler implements
+class Properties extends AbstractAimeosHelper implements
+    EventHandlerInterface,
     CallbackConstInterface,
     ConnectorsConstInterface,
-    CodegenConstInterface
+    CodegenConstInterface,
+    AimeosConstInterface
 {
     /**
      * Inject the pool.

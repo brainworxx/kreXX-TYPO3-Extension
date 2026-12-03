@@ -43,6 +43,7 @@ use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Decorators;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Properties;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\ThroughMethods;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\ViewFactory;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\GetterAnalyser\AimeosGetter;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Service\Plugin\SettingsGetter;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -114,9 +115,6 @@ class ConfigurationTest extends AbstractHelper
             'Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\PublicProperties::callMe::start' => [
                 Properties::class => Properties::class
             ],
-            'Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter::retrievePropertyValue::resolving' => [
-                Getter::class => Getter::class
-            ],
             'Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Methods::callMe::start' => [
                 Decorators::class => Decorators::class,
                 ViewFactory::class => ViewFactory::class
@@ -137,5 +135,7 @@ class ConfigurationTest extends AbstractHelper
             'A path/Resources/Private/Language/aimeos.kreXX.ini'
         ];
         $this->assertEquals($expectedHelpFiles, SettingsGetter::getAdditionalHelpFiles());
+
+        $this->assertEquals([AimeosGetter::class], SettingsGetter::getAdditionalGetterAnalysers());
     }
 }

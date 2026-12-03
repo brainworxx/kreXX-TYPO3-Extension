@@ -30,6 +30,8 @@ Changes:
     * [Change] Dropped support for TYPO3 10, 11 and 12.
     * [Change] Refactored / rewritten the rendering and the JS of the backend module and kicked out all the old compatibility workarounds.
     * [Change] Mitigated deprecations in TYPO3 14.
+    * [Change] Simplified the Aimeos event handlers.
+    * [Change] Refactored the Aimeos getter analysis fom an event handler to a GetterAnalyser class.
 
 -----
 

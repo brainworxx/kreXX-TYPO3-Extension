@@ -37,11 +37,13 @@ declare(strict_types=1);
 
 namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers;
 
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\Callbacks\ThroughClassList;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\Callbacks\ThroughMethods;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use ReflectionClass;
 use ReflectionException;
@@ -52,7 +54,7 @@ use ReflectionMethod;
  *
  * @event Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Methods::callMe::start
  */
-class Decorators extends AbstractEventHandler implements CallbackConstInterface
+class Decorators extends AbstractAimeosHelper implements EventHandlerInterface, CallbackConstInterface
 {
     /**
      * List of possible internal names of the recipient class.

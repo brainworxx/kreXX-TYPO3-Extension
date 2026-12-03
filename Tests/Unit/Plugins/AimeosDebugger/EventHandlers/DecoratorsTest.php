@@ -39,7 +39,7 @@ use Aimeos\Map;
 use Aimeos\MShop\Context\Item\Standard as MShopContextStandard;
 use Aimeos\MShop\Context as MShopContext;
 use Aimeos\Bootstrap;
-use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\AbstractEventHandler;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Decorators;
 use Brainworxx\Includekrexx\Tests\Fixtures\AimeosJobsDecorator;
 use Brainworxx\Includekrexx\Tests\Fixtures\Fixture20Job;
@@ -64,7 +64,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Decorators::class, 'checkClassName')]
 #[CoversMethod(Decorators::class, 'retrievePublicMethods')]
 #[CoversMethod(Decorators::class, 'retrieveReceiverObject')]
-#[CoversMethod(AbstractEventHandler::class, 'retrieveProperty')]
+#[CoversMethod(AbstractAimeosHelper::class, 'retrieveProperty')]
 #[CoversMethod(Decorators::class, 'retrieveReceiverObjectName')]
 #[CoversMethod(Decorators::class, '__construct')]
 class DecoratorsTest extends AbstractHelper

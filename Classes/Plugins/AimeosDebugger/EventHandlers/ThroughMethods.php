@@ -37,8 +37,10 @@ declare(strict_types=1);
 
 namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers;
 
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface as AimeosConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
 /**
@@ -49,7 +51,7 @@ use Brainworxx\Krexx\Service\Factory\Pool;
  * @uses string $factoryName
  *   If present, we will use this as a function name.
  */
-class ThroughMethods extends AbstractEventHandler
+class ThroughMethods implements EventHandlerInterface, AimeosConstInterface
 {
     /**
      * Inject the pool.

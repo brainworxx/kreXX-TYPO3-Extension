@@ -35,7 +35,7 @@
 
 namespace Brainworxx\Includekrexx\Tests\Unit\Plugins\AimeosDebugger\EventHandlers;
 
-use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\AbstractEventHandler;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\ViewFactory;
 use Brainworxx\Includekrexx\Tests\Unit\Plugins\AimeosDebugger\AimeosTestTrait;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
@@ -56,7 +56,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(ViewFactory::class, 'handle')]
 #[CoversMethod(ViewFactory::class, 'retrieveHelpers')]
-#[CoversMethod(AbstractEventHandler::class, 'retrieveProperty')]
+#[CoversMethod(AbstractAimeosHelper::class, 'retrieveProperty')]
 #[CoversMethod(ViewFactory::class, 'retrievePossibleOtherHelpers')]
 #[CoversMethod(ViewFactory::class, '__construct')]
 class ViewFactoryTest extends AbstractHelper

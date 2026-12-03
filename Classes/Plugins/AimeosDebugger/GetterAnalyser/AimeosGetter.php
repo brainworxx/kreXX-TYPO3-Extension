@@ -35,53 +35,28 @@
 
 declare(strict_types=1);
 
-namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers;
+namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\GetterAnalyser;
 
-use Aimeos\MShop\Common\Item\Iface;
-use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface as AimeosConstInterface;
-use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
-use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter;
-use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface;
+use Brainworxx\Krexx\Analyse\Getter\GetterInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
+use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use ReflectionMethod;
 
-/**
- * Resolving the Aimeos getter:
- * $this->values[$this->prefix . 'somekey']
- *
- * @event Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter::retrievePropertyValue::resolving
- *
- * @uses array normalGetter
- *   The list of all reflection methods we are analysing, hosting the
- *   get methods starting with 'get'
- * @uses array isGetter
- *   The list of all reflection methods we are analysing, hosting the
- *   get methods starting with 'is'
- * @uses array hasGetter
- *   The list of all reflection methods we are analysing, hosting the
- *   get methods starting with 'has'
- * @uses \ReflectionClass $ref
- *   A reflection class of the object we are analysing.
- * @uses object $data
- *   The object we are currently analysing
- * @uses string $currentPrefix
- *   The current prefix we are analysing (get, is, has).
- *   Does not get set from the outside.
- * @uses array $additional
- *   Additional data from the event call.
- */
-class Getter extends AbstractEventHandler implements CallbackConstInterface
+class AimeosGetter extends AbstractAimeosHelper implements GetterInterface, ConstInterface
 {
+    protected bool $foundSomething = false;
+
     /**
      * The names of the internal storages if Aimeos items.
      *
      * @var string[]
      */
     protected array $aimeosDataStorages = [
-        AimeosConstInterface::AIMEOS_B_DATA,
-        AimeosConstInterface::AIMEOS_DATA,
-        AimeosConstInterface::AIMEOS_VALUES
+        self::AIMEOS_B_DATA,
+        self::AIMEOS_DATA,
+        self::AIMEOS_VALUES
     ];
 
     /**
@@ -93,91 +68,32 @@ class Getter extends AbstractEventHandler implements CallbackConstInterface
     {
     }
 
-    /**
-     * Some special resolving of Aimeos getter
-     *
-     * @param \Brainworxx\Krexx\Analyse\Callback\AbstractCallback|null $callback
-     *   The calling class.
-     * @param \Brainworxx\Krexx\Analyse\Model|null $model
-     *   The model, if available, so far.
-     *
-     * @return string
-     *   The generated markup.
-     */
-    public function handle(
-        ?AbstractCallback $callback = null,
-        ?Model $model = null
-    ): string {
-        // We will only act, if we have no value so far.
-        // Also, we only do this for Aimeos items.
-        $params = $callback->getParameters();
-        if (
-            $params[static::PARAM_ADDITIONAL][static::PARAM_NOTHING_FOUND] === false
-            || $params[ThroughGetter::CURRENT_PREFIX] !== 'get'
-            || !($params[static::PARAM_REF]->getData() instanceof Iface)
-        ) {
-            // Early return.
-            return '';
-        }
-
-        // The key should be the lowercase getter name,
-        // without the get, plus some prefix, separated with a dot.
-        // 'getCustomerId' should be 'some.key.customerid'
-        /** @var \ReflectionMethod $reflectionMethod */
-        $reflectionMethod = $params[static::PARAM_ADDITIONAL][static::PARAM_REFLECTION_METHOD];
-        $values = $this->retrieveValueArray(params: $params, reflectionMethod: $reflectionMethod);
+    public function retrieveIt(
+        ReflectionMethod $reflectionMethod,
+        ReflectionClass $reflectionClass,
+        string $currentPrefix
+    ): mixed {
+        $this->foundSomething = false;
+        $values = $this->retrieveValueArray(
+            reflectionClass: $reflectionClass,
+            reflectionMethod: $reflectionMethod
+        );
         if (empty($values)) {
             // There is nothing to retrieve here.
             // Not-so-Early return.
             return '';
         }
-
-        $this->assignResultsToModel(values: $values, model: $model, callback: $callback);
-
-        // This will not get used by the event itself here.
-        // Return an empty string.
-        return '';
-    }
-
-    /**
-     * Assign a possible value to the model and update the parameters in the callback.
-     *
-     * @param array $values
-     *   Array of possible values.
-     * @param \Brainworxx\Krexx\Analyse\Model $model
-     *   The model so far.
-     * @param \Brainworxx\Krexx\Analyse\Callback\AbstractCallback $callback
-     *   Our original callback.
-     */
-    protected function assignResultsToModel(
-        array $values,
-        Model $model,
-        AbstractCallback $callback
-    ): void {
-        $params = $callback->getParameters();
-        /** @var \ReflectionMethod $reflectionMethod */
-        $reflectionMethod = $params[static::PARAM_ADDITIONAL][static::PARAM_REFLECTION_METHOD];
         $possibleKey = $this->retrievePossibleKey(methodName: $reflectionMethod->name);
-
         foreach ($values as $key => $possibleResult) {
             $keyParts = explode(separator: '.', string: $key);
             if ($keyParts[count($keyParts) - 1] === $possibleKey) {
                 // We've got ourselves a result.
-                $params[static::PARAM_ADDITIONAL][static::PARAM_NOTHING_FOUND] = false;
-                // Update the parameters in the callback . . .
-                $callback->setParameters(parameters: $params);
-
-                // Update the model.
-                $model->setData(data: $possibleResult);
-                if ($possibleResult === null) {
-                    // A NULL value might mean that the values does not
-                    // exist, until the getter computes it.
-                    $model->addJsonHint(hint: $this->pool->messages->getHelp('getterNull'));
-                }
-
-                break;
+                $this->foundSomething = true;
+                return $possibleResult;
             }
         }
+
+        return null;
     }
 
     /**
@@ -206,22 +122,21 @@ class Getter extends AbstractEventHandler implements CallbackConstInterface
     /**
      * Retrieve the data array from the class.
      *
-     * @param array $params
-     *   The parameters from the callback
+     * @param \Brainworxx\Krexx\Service\Reflection\ReflectionClass $reflectionClass
      * @param \ReflectionMethod $reflectionMethod
      *   The reflection of the getter we are analysing.
      *
      * @return array
      *   The values array from the class.
      */
-    protected function retrieveValueArray(array $params, ReflectionMethod $reflectionMethod): array
+    protected function retrieveValueArray(ReflectionClass $reflectionClass, ReflectionMethod $reflectionMethod): array
     {
         $result = [];
         // Retrieve the value array from the class.
         // Everything sits in a private array, so we do not need to walk
         // through the whole class structure.
+        $data = $reflectionClass->getData();
         $reflectionClass = $reflectionMethod->getDeclaringClass();
-        $data = $params[static::PARAM_REF]->getData();
 
         foreach ($this->aimeosDataStorages as $propertyName) {
             $value = $this->retrieveProperty(
@@ -256,5 +171,16 @@ class Getter extends AbstractEventHandler implements CallbackConstInterface
         }
 
         return $result;
+    }
+
+    /**
+     * Check if we have found a result.
+     *
+     * @return bool
+     *   True if we have found a result, false otherwise.
+     */
+    public function hasResult(): bool
+    {
+        return $this->foundSomething;
     }
 }

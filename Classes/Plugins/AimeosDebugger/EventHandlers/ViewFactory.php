@@ -38,11 +38,14 @@ declare(strict_types=1);
 namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers;
 
 use Aimeos\Base\View\Iface as BaseViewInterface;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\Callbacks\ThroughClassList;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\Callbacks\ThroughMethods;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface as AimeosConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use ReflectionClass;
 use ReflectionException;
@@ -66,7 +69,10 @@ use ReflectionException;
  * @uses object $data
  *   The object we ara currently analysing.
  */
-class ViewFactory extends AbstractEventHandler implements CallbackConstInterface
+class ViewFactory extends AbstractAimeosHelper implements
+    CallbackConstInterface,
+    EventHandlerInterface,
+    AimeosConstInterface
 {
     /**
      * @var string

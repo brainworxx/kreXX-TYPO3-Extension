@@ -35,7 +35,7 @@
 
 namespace Brainworxx\Includekrexx\Tests\Unit\Plugins\AimeosDebugger\EventHandlers;
 
-use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\AbstractEventHandler;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\AbstractAimeosHelper;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Properties;
 use Brainworxx\Includekrexx\Tests\Unit\Plugins\AimeosDebugger\AimeosTestTrait;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\PublicProperties;
@@ -45,7 +45,6 @@ use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Factory\Event;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 use Brainworxx\Krexx\Service\Plugin\Registration;
-use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Tests\Helpers\RoutingNothing;
 use Aimeos\MW\View\Standard as StandardView;
@@ -54,7 +53,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(Properties::class, 'handle')]
 #[CoversMethod(Properties::class, 'extractValues')]
-#[CoversMethod(AbstractEventHandler::class, 'retrieveProperty')]
+#[CoversMethod(AbstractAimeosHelper::class, 'retrieveProperty')]
 #[CoversMethod(Properties::class, 'dumpTheMagic')]
 #[CoversMethod(Properties::class, '__construct')]
 class PropertiesTest extends AbstractHelper

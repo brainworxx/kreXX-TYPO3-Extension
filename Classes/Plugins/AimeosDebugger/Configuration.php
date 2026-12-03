@@ -43,11 +43,11 @@ use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Getter;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\Properties;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\ThroughMethods;
 use Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers\ViewFactory;
+use Brainworxx\Includekrexx\Plugins\AimeosDebugger\GetterAnalyser\AimeosGetter;
 use Brainworxx\Includekrexx\Plugins\Typo3\ConstInterface as Typo3ConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\DebugMethods as AnalyseDebugMethods;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Methods as AnalyseMethods;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\PublicProperties;
-use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMethods as IterateThroughMethods;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 use Brainworxx\Krexx\Service\Plugin\Registration;
@@ -83,16 +83,15 @@ class Configuration implements PluginConfigInterface, Typo3ConstInterface
      */
     public function exec(): void
     {
-        // Resolving the __get().
-        Registration::registerEvent(name:
-            PublicProperties::class . static::START_EVENT,
-            className: Properties::class
+        // Resolving the getter that get their values from a private array.
+        Registration::addAdditionalGetterAnalyser(
+            class: AimeosGetter::class
         );
 
-        // Resolving the getter that get their values from a private array.
+        // Resolving the __get().
         Registration::registerEvent(
-            name: ThroughGetter::class . '::retrievePropertyValue::resolving',
-            className: Getter::class
+            name: PublicProperties::class . static::START_EVENT,
+            className: Properties::class
         );
 
         // Resolving the magical class methods of the decorator pattern.

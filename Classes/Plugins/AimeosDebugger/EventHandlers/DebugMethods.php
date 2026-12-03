@@ -53,7 +53,7 @@ use ReflectionMethod;
  * @event Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\DebugMethods::callMe::start
  *
  */
-class DebugMethods extends AbstractEventHandler implements
+class DebugMethods implements
     CallbackConstInterface,
     CodegenConstInterface,
     ConnectorsConstInterface
