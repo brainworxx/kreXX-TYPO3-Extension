@@ -37,11 +37,11 @@ declare(strict_types=1);
 
 namespace Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Analyse;
 
+use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects as OriginalObjects;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\DebugMethods;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Meta;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Methods;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\OpaqueRessource;
-use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects as OriginalObjects;
 
 /**
  * Overwriting the object analysis to remove the constants-analysis.

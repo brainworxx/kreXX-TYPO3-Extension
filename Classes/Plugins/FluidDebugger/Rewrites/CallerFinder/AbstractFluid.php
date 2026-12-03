@@ -41,10 +41,10 @@ use Brainworxx\Includekrexx\ViewHelpers\DebugViewHelper;
 use Brainworxx\Krexx\Analyse\Caller\AbstractCaller;
 use Brainworxx\Krexx\Analyse\Caller\BacktraceConstInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
-use ReflectionException;
-use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use ReflectionClass;
+use ReflectionException;
 use TYPO3\CMS\Fluid\View\AbstractTemplateView;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
  * Contains all methods, that are used by the fluid caller finder classes.
