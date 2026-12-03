@@ -16,11 +16,7 @@ Changes:
     * [Feature] Analyse the Lazy Initializer of a Lazy Loading Proxy or Ghost Object in the meta analysis.
     * [Change] Dropped support for PHP 7.4, 8.0 and 8.1.
     * [Change] Removed deprecations.
-    * [Change] Removed the following configuration settings:
-        - [output]detectAjax
-        - [properties]analyseScalar
-        - [emergency]maxRuntime
-        - [emergency]memoryLeft
+    * [Change] Removed the following configuration settings: :literal:`[output]detectAjax`, :literal:`[properties]analyseScalar`, :literal:`[emergency]maxRuntime` and :literal:`[emergency]memoryLeft`
     * [Change] Moved the maxCall setting from [emergency] to [prune]. Removed the now empty [emergency] section.
     * [Change] Throwaway messages are not removed any more when they are displayed in the shell.
     * [Change] Updated the unit tests to UnitTest 13.0.
@@ -36,7 +32,7 @@ Changes:
 -----
 
 :Version: 6.1.10
-:Date: tbd
+:Date: 2026.11.25
 
 Changes:
     * [Feature] Updated to PHP 8.6.
