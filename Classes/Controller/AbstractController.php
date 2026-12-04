@@ -40,7 +40,6 @@ namespace Brainworxx\Includekrexx\Controller;
 use Brainworxx\Includekrexx\Collectors\CodeExamples;
 use Brainworxx\Includekrexx\Collectors\Configuration;
 use Brainworxx\Includekrexx\Collectors\FormConfiguration;
-use Brainworxx\Includekrexx\Domain\Model\Settings;
 use Brainworxx\Includekrexx\Plugins\Typo3\ConstInterface;
 use Brainworxx\Includekrexx\Service\LanguageTrait;
 use Brainworxx\Krexx\Krexx;
@@ -99,18 +98,80 @@ abstract class AbstractController extends ActionController implements ConstInter
     protected $moduleTemplate;
 
     /**
-     * Set the pool and do the parent constructor.
+     * @var \Brainworxx\Includekrexx\Collectors\Configuration
      */
-    public function __construct(
-        protected Configuration $configuration,
-        protected FormConfiguration $formConfiguration,
-        protected CodeExamples $codeExamples,
-        protected Settings $settingsModel,
-        protected PageRenderer $pageRenderer,
-        protected IconFactory $iconFactory,
-    ) {
+    protected Configuration $configuration;
+
+    /**
+     * @var \Brainworxx\Includekrexx\Collectors\FormConfiguration
+     */
+    protected FormConfiguration $formConfiguration;
+
+    /**
+     * @var \Brainworxx\Includekrexx\Collectors\CodeExamples
+     */
+    protected CodeExamples $codeExamples;
+
+    /**
+     * @var \TYPO3\CMS\Core\Page\PageRenderer
+     */
+    protected PageRenderer $pageRenderer;
+
+    /**
+     * @var \TYPO3\CMS\Core\Imaging\IconFactory
+     */
+    protected IconFactory $iconFactory;
+
+    /**
+     * Set the pool
+     */
+    public function __construct()
+    {
         Pool::createPool();
         $this->pool = Krexx::$pool;
+    }
+
+    /**
+     * @param \TYPO3\CMS\Core\Imaging\IconFactory $iconFactory
+     * @return void
+     */
+    public function injectIconFactory(IconFactory $iconFactory): void
+    {
+        $this->iconFactory = $iconFactory;
+    }
+
+    /**
+     * @param \TYPO3\CMS\Core\Page\PageRenderer $pageRenderer
+     * @return void
+     */
+    public function injectPageRenderer(PageRenderer $pageRenderer): void
+    {
+        $this->pageRenderer = $pageRenderer;
+    }
+
+    /**
+     * @param \Brainworxx\Includekrexx\Collectors\CodeExamples $codeExamples
+     * @return void
+     */
+    public function injectCodeExamples(CodeExamples $codeExamples): void
+    {
+        $this->codeExamples = $codeExamples;
+    }
+
+    /**
+     * @param \Brainworxx\Includekrexx\Collectors\FormConfiguration $formConfiguration
+     */
+    public function injectFormConfiguration(FormConfiguration $formConfiguration): void
+    {
+        $this->formConfiguration = $formConfiguration;
+    }
+
+    /**
+     * @param \Brainworxx\Includekrexx\Collectors\Configuration $configuration
+     */
+    public function injectConfiguration(Configuration $configuration): void
+    {
+        $this->configuration = $configuration;
     }
 
     /**

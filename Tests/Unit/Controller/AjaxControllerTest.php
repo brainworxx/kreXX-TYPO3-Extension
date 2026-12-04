@@ -37,6 +37,7 @@ namespace Brainworxx\Includekrexx\Tests\Unit\Controller;
 
 use Brainworxx\Includekrexx\Collectors\LogfileList;
 use Brainworxx\Includekrexx\Controller\AjaxController;
+use Brainworxx\Includekrexx\Service\AccessCheck;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
 use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Core\Http\ServerRequest;
@@ -56,8 +57,12 @@ class AjaxControllerTest extends AbstractHelper
         $logfileListMock->expects($this->once())
             ->method('retrieveFileList')
             ->willReturn(['file', 'list']);
+        $access = $this->createMock(AccessCheck::class);
+        $access->expects($this->any())
+            ->method('hasAccess')
+            ->willReturn(true);
         $response = new Response();
-        $controller = new AjaxController($response, $logfileListMock);
+        $controller = new AjaxController($response, $logfileListMock, $access);
         $serverRequest = new ServerRequest();
 
         $this->assertEquals(
@@ -92,7 +97,11 @@ class AjaxControllerTest extends AbstractHelper
         $logfileListMock = $this->createMock(LogfileList::class);
         $logfileListMock->expects($this->never())
             ->method('retrieveFileList');
-        $controller = new AjaxController($response, $logfileListMock);
+        $access = $this->createMock(AccessCheck::class);
+        $access->expects($this->any())
+            ->method('hasAccess')
+            ->willReturn(true);
+        $controller = new AjaxController($response, $logfileListMock, $access);
 
         $this->assertEquals(
             '{"class":"success","text":"fileDeleted"}',
@@ -115,12 +124,33 @@ class AjaxControllerTest extends AbstractHelper
         $logfileListMock = $this->createMock(LogfileList::class);
         $logfileListMock->expects($this->never())
             ->method('retrieveFileList');
-        $controller = new AjaxController($response, $logfileListMock);
+        $access = $this->createMock(AccessCheck::class);
+        $access->expects($this->any())
+            ->method('hasAccess')
+            ->willReturn(true);
+        $controller = new AjaxController($response, $logfileListMock, $access);
 
         $this->assertEquals(
             '{"class":"error","text":"fileDeletedFail"}',
             $controller->deleteAction($serverRequest)->getBody()->__toString(),
             'This file does not exist. No need to mock any function here.'
         );
+    }
+
+    /**
+     * Testing the access check.
+     */
+    public function testNoAccess()
+    {
+        $response = new Response();
+        $logfileListMock = $this->createMock(LogfileList::class);
+        $logfileListMock->expects($this->never())
+            ->method('retrieveFileList');
+        $access = new AccessCheck();
+        $serverRequest = $this->createMock(ServerRequest::class);
+        $controller = new AjaxController($response, $logfileListMock, $access);
+
+        $result = $controller->deleteAction($serverRequest);
+        $this->assertEquals(403, $result->getStatusCode());
     }
 }

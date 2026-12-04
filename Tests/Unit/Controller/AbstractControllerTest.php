@@ -41,6 +41,7 @@ use Brainworxx\Includekrexx\Collectors\FormConfiguration;
 use Brainworxx\Includekrexx\Controller\AbstractController;
 use Brainworxx\Includekrexx\Controller\IndexController;
 use Brainworxx\Includekrexx\Domain\Model\Settings;
+use Brainworxx\Includekrexx\Service\AccessCheck;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Includekrexx\Tests\Helpers\ModuleTemplate14 as ModuleTemplateUnit14;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -57,6 +58,11 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractController::class, 'initializeAction')]
 #[CoversMethod(AbstractController::class, '__construct')]
 #[CoversMethod(AbstractController::class, 'addControls')]
+#[CoversMethod(AbstractController::class, 'injectIconFactory')]
+#[CoversMethod(AbstractController::class, 'injectPageRenderer')]
+#[CoversMethod(AbstractController::class, 'injectCodeExamples')]
+#[CoversMethod(AbstractController::class, 'injectFormConfiguration')]
+#[CoversMethod(AbstractController::class, 'injectConfiguration')]
 class AbstractControllerTest extends AbstractHelper
 {
     /**
@@ -71,8 +77,14 @@ class AbstractControllerTest extends AbstractHelper
         $pageRenderer = $this->createMock(PageRenderer::class);
         $iconFactory = $this->createMock(IconFactory::class);
         $codeExamples = $this->createMock(CodeExamples::class);
+        $access = $this->createMock(AccessCheck::class);
 
-        $indexController = new IndexController($configMock, $formConfigMock, $codeExamples, $settings, $pageRenderer, $iconFactory);
+        $indexController = new IndexController($settings, $access);
+        $indexController->injectConfiguration($configMock);
+        $indexController->injectFormConfiguration($formConfigMock);
+        $indexController->injectCodeExamples($codeExamples);
+        $indexController->injectPageRenderer($pageRenderer);
+        $indexController->injectIconFactory($iconFactory);
 
         $this->assertSame(Krexx::$pool, $this->retrieveValueByReflection('pool', $indexController));
         $this->assertSame($configMock, $this->retrieveValueByReflection('configuration', $indexController));
@@ -80,6 +92,8 @@ class AbstractControllerTest extends AbstractHelper
         $this->assertSame($settings, $this->retrieveValueByReflection('settingsModel', $indexController));
         $this->assertSame($pageRenderer, $this->retrieveValueByReflection('pageRenderer', $indexController));
         $this->assertSame($iconFactory, $this->retrieveValueByReflection('iconFactory', $indexController));
+        $this->assertSame($codeExamples, $this->retrieveValueByReflection('codeExamples', $indexController));
+        $this->assertSame($access, $this->retrieveValueByReflection('accessCheck', $indexController));
     }
 
     /**
@@ -94,8 +108,14 @@ class AbstractControllerTest extends AbstractHelper
         $pageRenderer = $this->createMock(PageRenderer::class);
         $iconFactory = $this->createMock(IconFactory::class);
         $codeExamples = $this->createMock(CodeExamples::class);
+        $access = $this->createMock(AccessCheck::class);
 
-        $indexController = new IndexController($configMock, $formConfigMock, $codeExamples, $settings, $pageRenderer, $iconFactory);
+        $indexController = new IndexController($settings, $access);
+        $indexController->injectConfiguration($configMock);
+        $indexController->injectFormConfiguration($formConfigMock);
+        $indexController->injectCodeExamples($codeExamples);
+        $indexController->injectPageRenderer($pageRenderer);
+        $indexController->injectIconFactory($iconFactory);
         $mtMock = $this->createMock(ModuleTemplateUnit14::class);
 
         // We are using the ModuleTemplateFactory.

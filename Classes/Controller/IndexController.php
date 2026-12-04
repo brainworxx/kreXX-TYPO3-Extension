@@ -39,10 +39,10 @@ namespace Brainworxx\Includekrexx\Controller;
 
 use Brainworxx\Includekrexx\Domain\Model\Settings;
 use Brainworxx\Includekrexx\Plugins\Typo3\ConstInterface;
+use Brainworxx\Includekrexx\Service\AccessCheck;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Http\NullResponse;
 use TYPO3\CMS\Core\Http\ServerRequest;
-use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -52,12 +52,26 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class IndexController extends AbstractController implements ConstInterface
 {
     /**
+     * Set the pool and do the parent constructor.
+     */
+    public function __construct(
+        protected Settings $settingsModel,
+        protected AccessCheck $accessCheck,
+    ) {
+        parent::__construct();
+    }
+
+    /**
      * Simple index action, display everything.
      *
      * @return \Psr\Http\Message\ResponseInterface
      */
     public function indexAction(): ResponseInterface
     {
+        if (!$this->accessCheck->hasAccess()) {
+            return $this->accessCheck->generateResponse();
+        }
+
         $this->checkProductiveSetting();
 
         // Has kreXX something to say? Maybe a write-protected logfolder?
@@ -78,6 +92,10 @@ class IndexController extends AbstractController implements ConstInterface
      */
     public function saveAction(?Settings $settings = null): ResponseInterface
     {
+        if (!$this->accessCheck->hasAccess()) {
+            return $this->accessCheck->generateResponse();
+        }
+
         if ($settings === null) {
             // Huh, someone was messing with the URL, redirect back to index.
             return $this->redirect(actionName: 'index');
@@ -87,12 +105,10 @@ class IndexController extends AbstractController implements ConstInterface
         $jsonPath = $settings->prepareFileName(
             $this->pool->config->getPathToConfigFile()
         );
-        if (is_writable(
-                filename: dirname(path: $jsonPath)
-            ) && file_put_contents(
-                filename: $jsonPath,
-                data: $settings->generateContent()
-            )) {
+        if (
+            is_writable(filename: dirname(path: $jsonPath))
+            && file_put_contents(filename: $jsonPath, data: $settings->generateContent())
+        ) {
             // File was saved successfully.
             $this->addFlashMessage(
                 messageBody: static::translate(
@@ -125,16 +141,21 @@ class IndexController extends AbstractController implements ConstInterface
      *
      * @return \TYPO3\CMS\Core\Http\NullResponse
      */
-    public function dispatchAction(ServerRequest $serverRequest): NullResponse
+    public function dispatchAction(ServerRequest $serverRequest): ResponseInterface
     {
+        if (!$this->accessCheck->hasAccess()) {
+            return $this->accessCheck->generateResponse();
+        }
+
         // No directory traversal for you!
         // Get the filepath.
         $rawId = $serverRequest->getQueryParams()['tx_includekrexx_tools_includekrexxkrexxconfiguration']['id'];
         $file = $this->pool->config->getLogDir() . preg_replace(
-                pattern: '/[^0-9]/',
-                replacement: '',
-                subject: (string)$rawId
-            ) . '.Krexx.html';
+            pattern: '/[^0-9]/',
+            replacement: '',
+            subject: (string)$rawId
+        ) . '.Krexx.html';
+
         // We open and then send the file.
         $this->dispatchFile(path: $file);
 

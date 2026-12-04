@@ -39,9 +39,11 @@ namespace Brainworxx\Includekrexx\Controller;
 
 use Brainworxx\Includekrexx\Collectors\LogfileList;
 use Brainworxx\Includekrexx\Plugins\Typo3\ConstInterface;
+use Brainworxx\Includekrexx\Service\AccessCheck;
 use Brainworxx\Includekrexx\Service\LanguageTrait;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Factory\Pool;
+use Psr\Http\Message\ResponseInterface;
 use stdClass;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Core\Http\Response;
@@ -61,7 +63,8 @@ class AjaxController implements ConstInterface, ControllerConstInterface
      */
     public function __construct(
         protected Response $response,
-        protected LogfileList $logfileList
+        protected LogfileList $logfileList,
+        protected AccessCheck $accessCheck
     ) {
     }
 
@@ -76,7 +79,7 @@ class AjaxController implements ConstInterface, ControllerConstInterface
      * @throws \TYPO3\CMS\Backend\Routing\Exception\RouteNotFoundException
      *
      */
-    public function refreshLoglistAction(ServerRequest $serverRequest): Response
+    public function refreshLoglistAction(ServerRequest $serverRequest): ResponseInterface
     {
         // There is already an access check in the LogfileList.
         // We will not check twice.
@@ -96,8 +99,12 @@ class AjaxController implements ConstInterface, ControllerConstInterface
      * @return \TYPO3\CMS\Core\Http\Response
      *   The response with the json string.
      */
-    public function deleteAction(ServerRequest $serverRequest): Response
+    public function deleteAction(ServerRequest $serverRequest): ResponseInterface
     {
+        if (!$this->accessCheck->hasAccess()) {
+            return $this->accessCheck->generateResponse();
+        }
+
         $result = new stdClass();
         Pool::createPool();
 

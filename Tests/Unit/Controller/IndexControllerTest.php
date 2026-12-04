@@ -41,11 +41,13 @@ use Brainworxx\Includekrexx\Collectors\FormConfiguration;
 use Brainworxx\Includekrexx\Controller\AbstractController;
 use Brainworxx\Includekrexx\Controller\IndexController;
 use Brainworxx\Includekrexx\Domain\Model\Settings;
+use Brainworxx\Includekrexx\Service\AccessCheck;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Includekrexx\Tests\Helpers\ModuleTemplate14;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Includekrexx\Tests\Helpers\ModuleTemplate;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Core\ApplicationContext;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Http\ResponseFactory;
@@ -86,15 +88,23 @@ class IndexControllerTest extends AbstractHelper
         $pageRenderer = $this->createMock(PageRenderer::class);
         $iconFactory = $this->createMock(IconFactory::class);
         $codeExamples = $this->createMock(CodeExamples::class);
+        $access = $this->createMock(AccessCheck::class);
+        $access->method('hasAccess')
+            ->willReturn(true);
 
-        $this->indexController = new IndexController($configMock, $formConfigMock, $codeExamples, $settings, $pageRenderer, $iconFactory);
+        $this->indexController = new IndexController($settings, $access);
+        $this->indexController->injectConfiguration($configMock);
+        $this->indexController->injectFormConfiguration($formConfigMock);
+        $this->indexController->injectCodeExamples($codeExamples);
+        $this->indexController->injectPageRenderer($pageRenderer);
+        $this->indexController->injectIconFactory($iconFactory);
     }
 
     /**
      * Normal test of the index action.
      */
     #[AllowMockObjectsWithoutExpectations]
-    public function testIndexActionNormal()
+    public function testIndexAction()
     {
         $jsCssFileContent = 'file content';
 
@@ -141,10 +151,20 @@ class IndexControllerTest extends AbstractHelper
         $codeExamples->expects($this->once())
             ->method('assignData')
             ->with($moduleTemplateMock);
+        $access = $this->createMock(AccessCheck::class);
+        $access->expects($this->any())
+            ->method('hasAccess')
+            ->willReturn(true);
 
         // Inject it, like there is no tomorrow.
         $iconFactory = $this->createMock(IconFactory::class);
-        $this->indexController = new IndexController($configurationMock, $configFeMock, $codeExamples, $settingsModel, $pageRenderer, $iconFactory);
+        $this->indexController = new IndexController($settingsModel, $access);
+        $this->indexController->injectConfiguration($configurationMock);
+        $this->indexController->injectFormConfiguration($configFeMock);
+        $this->indexController->injectCodeExamples($codeExamples);
+        $this->indexController->injectPageRenderer($pageRenderer);
+        $this->indexController->injectIconFactory($iconFactory);
+
         $this->setValueByReflection('moduleTemplate', $moduleTemplateMock, $this->indexController);
         $this->indexController->injectResponseFactory(new ResponseFactory());
 
@@ -209,7 +229,7 @@ class IndexControllerTest extends AbstractHelper
      * Testing the saving of the ini file.
      */
     #[AllowMockObjectsWithoutExpectations]
-    public function testSaveActionNormal()
+    public function testSaveAction()
     {
         $this->mockBeUser();
 
@@ -256,7 +276,7 @@ class IndexControllerTest extends AbstractHelper
      * Testing the normal dispatching of a file.
      */
     #[AllowMockObjectsWithoutExpectations]
-    public function testDispatchActionNormal()
+    public function testDispatchAction()
     {
         $this->mockBeUser();
 
@@ -266,7 +286,6 @@ class IndexControllerTest extends AbstractHelper
             ['log' => __DIR__ . '/../../Fixtures/'],
             \Krexx::$pool->config
         );
-
 
         $this->expectOutputString('Et dico vide nec, sed in mazim phaedrum voluptatibus. Eum clita meliore tincidunt ei, sed utinam pertinax theophrastus ad. Porro quodsi detracto ea pri. Et vis mollis voluptaria. Per ut saperet intellegam.');
 
@@ -285,5 +304,28 @@ class IndexControllerTest extends AbstractHelper
             ->willReturn($request);
 
         $this->indexController->dispatchAction($serverRequestMock);
+    }
+
+    /**
+     * Testing every action with no access.
+     */
+    #[AllowMockObjectsWithoutExpectations]
+    public function testNoAccess()
+    {
+        $access = new AccessCheck();
+        $settings = $this->createMock(Settings::class);
+        $indexController = new IndexController($settings, $access);
+
+        $result = $indexController->indexAction();
+        $this->assertInstanceOf(ResponseInterface::class, $result);
+        $this->assertEquals(403, $result->getStatusCode());
+
+        $result = $indexController->dispatchAction($this->createMock(ServerRequest::class));
+        $this->assertInstanceOf(ResponseInterface::class, $result);
+        $this->assertEquals(403, $result->getStatusCode());
+
+        $result = $indexController->saveAction($settings);
+        $this->assertInstanceOf(ResponseInterface::class, $result);
+        $this->assertEquals(403, $result->getStatusCode());
     }
 }
