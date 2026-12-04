@@ -44,9 +44,11 @@ use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Comment\Comment;
 use Brainworxx\Krexx\Analyse\Declaration\PropertyDeclaration;
+use Brainworxx\Krexx\Analyse\Getter\GetterRouting;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
+use PropertyHookType;
 use ReflectionProperty;
 use Throwable;
 use UnitEnum;
@@ -80,12 +82,18 @@ class ThroughProperties extends AbstractCallback implements
     protected Attributes $attributes;
 
     /**
+     * @var GetterRouting
+     */
+    protected GetterRouting $getterRouting;
+
+    /**
      * Inject the pool.
      *
      * @param Pool $pool
      */
     public function __construct(protected Pool $pool)
     {
+        $this->getterRouting = $this->pool->createClass(classname: GetterRouting::class);
     }
 
     /**
@@ -127,6 +135,46 @@ class ThroughProperties extends AbstractCallback implements
     }
 
     /**
+     * Resolve the property hook, if there is one.
+     *
+     * @param mixed $value
+     *   The retrieved value so far.
+     * @param \ReflectionProperty $refProperty
+     *   The reflection of the property we are analysing.
+     *
+     * @return mixed
+     *   The resolved value, if there was a hook, or the original value.
+     */
+    protected function resolvePropertyHook(mixed $value, ReflectionProperty $refProperty): mixed
+    {
+        try {
+            $refMethod = $refProperty->getHook(PropertyHookType::Get);
+        } catch (Throwable) {
+            // We cannot retrieve the property hook.
+            // Just skip it.
+            return $value;
+        }
+
+        if (empty($refMethod)) {
+            // No hook for this property.
+            return $value;
+        }
+
+        /** @var ReflectionClass $ref */
+        $ref = $this->parameters[static::PARAM_REF];
+        $result = $this->getterRouting->retrieveIt(
+            reflectionMethod: $refMethod,
+            reflectionClass: $ref,
+            currentPrefix: 'get'
+        );
+        if ($this->getterRouting->hasResult()) {
+            return $result;
+        }
+
+        return $value;
+    }
+
+    /**
      * Prepare the model.
      *
      * @param mixed $value
@@ -139,6 +187,7 @@ class ThroughProperties extends AbstractCallback implements
      */
     protected function prepareModel(mixed $value, ReflectionProperty $refProperty): Model
     {
+        $value = $this->resolvePropertyHook(value: $value, refProperty: $refProperty);
         $messages = $this->pool->messages;
         return $this->pool->createClass(classname: Model::class)
             ->setData(data: $value)
@@ -156,6 +205,9 @@ class ThroughProperties extends AbstractCallback implements
             )->addToJson(
                 key: $messages->getHelp(key: 'metaDefaultValue'),
                 value: $this->retrieveDefaultValue(property: $refProperty)
+            )->addToJson(
+                key: $messages->getHelp(key: 'metaHook'),
+                value: $this->propertyDeclaration->retrievePropertyHookWording($refProperty)
             )->addToJson(
                 key: $messages->getHelp(key: 'metaTypedValue'),
                 value: $this->propertyDeclaration->retrieveNamedPropertyType($refProperty)
@@ -283,7 +335,7 @@ class ThroughProperties extends AbstractCallback implements
      * Adding declaration keywords to our data in the additional field.
      *
      * @param ReflectionProperty $refProperty
-     *   A reflection of the property we ara analysing.
+     *   A reflection of the property we are analysing.
      * @param ReflectionClass $ref
      *   A reflection of the class we are analysing.
      *

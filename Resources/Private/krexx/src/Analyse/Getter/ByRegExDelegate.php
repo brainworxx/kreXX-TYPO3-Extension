@@ -58,9 +58,14 @@ class ByRegExDelegate extends ByRegExContainer
      * @var array|string[]
      */
     protected array $searchPattern = [
+        // Normal search pattern.
         ['return $this->', '();'],
         ['return static::$', '();'],
-        ['return self::$', '();']
+        ['return self::$', '();'],
+        // Property hook shorthand.
+        ['get => $this->', '();'],
+        ['get => static::$', '();'],
+        ['get => self::$', '();']
     ];
 
     /**

@@ -33,22 +33,38 @@
  *   Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
-namespace Brainworxx\Krexx\Tests\Unit\Declaration;
+namespace Brainworxx\Krexx\Tests\Fixtures;
 
-use Brainworxx\Krexx\Analyse\Declaration\AbstractDeclaration;
-use Brainworxx\Krexx\Analyse\Declaration\FunctionDeclaration;
-use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
-use PHPUnit\Framework\Attributes\CoversMethod;
-
-#[CoversMethod(AbstractDeclaration::class, '__construct')]
-class AbstractDeclarationTest extends AbstractHelper
+class PropertyHooksFixture
 {
-    /**
-     * Test the injection of the pool
-     */
-    public function testConstruct(): void
+    protected $someValue = 'someValue';
+
+    protected $anotherClass;
+
+    protected array $container = [
+        'key1' => 'value1',
+        'key2' => 'value2',
+    ];
+
+    public string $somethingElse = 'somethingElse';
+
+    public string $publicProperty = 'public' {
+        set {
+            $this->publicProperty = $value . ' set';
+        }
+        get => $this->someValue;
+    }
+
+    public string $publicProperty2 {
+        get => $this->anotherClass->getSomething();
+    }
+
+    public string $publicProperty3 {
+        get => $this->container['key1'];
+    }
+
+    public function __construct()
     {
-        $functionDeclaration = new FunctionDeclaration(\Krexx::$pool);
-        $this->assertEquals(\Krexx::$pool, $this->retrieveValueByReflection('pool', $functionDeclaration));
+        $this->anotherClass = new GetterFixture();
     }
 }

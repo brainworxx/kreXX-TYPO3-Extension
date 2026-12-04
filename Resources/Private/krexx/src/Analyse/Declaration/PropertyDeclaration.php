@@ -44,10 +44,43 @@ use Reflector;
 class PropertyDeclaration extends AbstractDeclaration
 {
     /**
+     * Retrieve the hook wording for a property.
+     *
+     * @param \ReflectionProperty $refProperty
+     *   A reflection of the property we are analysing.
+     *
+     * @return string
+     */
+    public function retrievePropertyHookWording(ReflectionProperty $refProperty): string
+    {
+        try {
+            $set = $refProperty->getHook(\PropertyHookType::Set);
+            $get = $refProperty->getHook(\PropertyHookType::Get);
+        } catch (\Throwable) {
+            // We cannot retrieve the property hook.
+            // Just skip it.
+            return '';
+        }
+        $result = [];
+
+        if ($set === null && $get === null) {
+            return '';
+        }
+        if ($set !== null) {
+            $result[] = 'set';
+        }
+        if ($get !== null) {
+            $result[] = 'get';
+        }
+
+        return implode('<br>', $result);
+    }
+
+    /**
      * Retrieve the declaration pace of a property.
      *
      * @param \ReflectionProperty $reflection
-     *   A reflection of the property we ara analysing.
+     *   A reflection of the property we are analysing.
      *
      * @return string
      */

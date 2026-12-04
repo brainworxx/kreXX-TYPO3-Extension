@@ -60,9 +60,14 @@ class ByRegExProperty extends ByMethodName
      * @var array
      */
     protected array $searchPattern = [
+        // Normal getters.
         ['return $this->', ';'],
         ['return self::$', ';'],
         ['return static::$', ';'],
+        // Property hook getter.
+        ['get => $this->', ';'],
+        ['get => self::$', ';'],
+        ['get => static::$', ';'],
     ];
 
     /**
@@ -110,7 +115,8 @@ class ByRegExProperty extends ByMethodName
         // Read the sourcecode into a string.
         $sourcecode = $this->pool->fileService->readFile(
             filePath: $reflectionMethod->getFileName(),
-            readFrom: $reflectionMethod->getStartLine(),
+            // -1, because the shorthand for property hooks is on the same line as the method declaration.
+            readFrom: $reflectionMethod->getStartLine() - 1,
             readTo: $reflectionMethod->getEndLine()
         );
 

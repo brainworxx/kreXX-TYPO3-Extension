@@ -78,7 +78,7 @@ class ThroughGetter extends AbstractCallback implements
     ConnectorsConstInterface
 {
     /**
-     * The parameter name of the prefix we ara analysing.
+     * The parameter name of the prefix we are analysing.
      *
      * @var string
      */

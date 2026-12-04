@@ -33,12 +33,13 @@
  *   Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
-namespace Brainworxx\Krexx\Tests\Unit\Declaration;
+namespace Brainworxx\Krexx\Tests\Unit\Analyse\Declaration;
 
 use Brainworxx\Krexx\Analyse\Declaration\AbstractDeclaration;
 use Brainworxx\Krexx\Analyse\Declaration\PropertyDeclaration;
 use Brainworxx\Krexx\Service\Reflection\UndeclaredProperty;
 use Brainworxx\Krexx\Tests\Fixtures\ComplexPropertiesFixture;
+use Brainworxx\Krexx\Tests\Fixtures\PropertyHooksFixture;
 use Brainworxx\Krexx\Tests\Fixtures\SimpleFixture;
 use Brainworxx\Krexx\Tests\Fixtures\TraitUsingClass;
 use Brainworxx\Krexx\Tests\Fixtures\TypeFixture;
@@ -51,6 +52,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractDeclaration::class, 'formatNamedType')]
 #[CoversMethod(AbstractDeclaration::class, 'retrieveDeclaration')]
 #[CoversMethod(PropertyDeclaration::class, 'retrieveDeclaringClassFromTraits')]
+#[CoversMethod(PropertyDeclaration::class, 'retrievePropertyHookWording')]
 class PropertyDeclarationTest extends AbstractHelper
 {
     /**
@@ -146,5 +148,33 @@ class PropertyDeclarationTest extends AbstractHelper
             $propertyDeclaration->retrieveNamedPropertyType($fixture),
             'It\'s just typed that way.'
         );
+    }
+
+    /**
+     * Test the retrieval of the property hook wording.
+     */
+    public function testRetrievePropertyHookWording()
+    {
+        if (!method_exists(\ReflectionProperty::class, 'getHook')) {
+            $this->markTestSkipped('Property hooks are not available in this PHP version.');
+        }
+
+        $refClass = new \ReflectionClass(PropertyHooksFixture::class);
+
+        // Test with a property that has both set and get hooks.
+        $refProperty = $refClass->getProperty('publicProperty');
+        $propertyDeclaration = new PropertyDeclaration(\Krexx::$pool);
+        $result = $propertyDeclaration->retrievePropertyHookWording($refProperty);
+        $this->assertSame('set<br>get', $result, 'We expect both hooks to be present.');
+
+        // Test with a property that has only a get hook.
+        $refProperty = $refClass->getProperty('publicProperty2');
+        $result = $propertyDeclaration->retrievePropertyHookWording($refProperty);
+        $this->assertSame('get', $result, 'We expect only the get hook to be present.');
+
+        // Test with a property that has no hooks.
+        $refProperty = $refClass->getProperty('somethingElse');
+        $result = $propertyDeclaration->retrievePropertyHookWording($refProperty);
+        $this->assertSame('', $result, 'We expect no hooks to be present.');
     }
 }

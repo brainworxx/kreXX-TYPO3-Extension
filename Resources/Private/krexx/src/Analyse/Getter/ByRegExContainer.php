@@ -57,9 +57,14 @@ class ByRegExContainer extends AbstractGetter
      * @var array|string[]
      */
     protected array $searchPattern =  [
+        // Normal search pattern.
         ['return $this->', '];'],
         ['return self::$', '];'],
-        ['return static::$', '];']
+        ['return static::$', '];'],
+        // Search pattern for the property hook shorthand.
+        ['get => $this->', '];'],
+        ['get => self::$', '];'],
+        ['get => static::$', '];']
     ];
 
 
@@ -95,7 +100,7 @@ class ByRegExContainer extends AbstractGetter
         // Read the sourcecode into a string.
         $sourcecode = $this->pool->fileService->readFile(
             filePath: $reflectionMethod->getFileName(),
-            readFrom: $reflectionMethod->getStartLine(),
+            readFrom: $reflectionMethod->getStartLine() - 1,
             readTo: $reflectionMethod->getEndLine()
         );
 

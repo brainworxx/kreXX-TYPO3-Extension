@@ -117,6 +117,17 @@ class CallbackTest extends AbstractHelper
         $this->assertEquals('string $justAString', $result['Parameter #1']);
     }
 
+    public function testCanHandleWithError()
+    {
+        $isCallableMock = $this->getFunctionMock('\\Brainworxx\\Krexx\\Analyse\\Scalar\\String\\', 'is_callable');
+        $isCallableMock->expects($this->once())
+            ->willReturn(true);
+        $stringCallback = new Callback(Krexx::$pool);
+        $result = $stringCallback->canHandle('callMeMaybe', new Model(Krexx::$pool));
+
+        $this->assertFalse($result, 'The callback should not be handled due to an error in the callback.');
+    }
+
     /**
      * It is always active.
      */

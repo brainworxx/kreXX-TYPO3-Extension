@@ -71,6 +71,7 @@ AbstractHelper::defineFunctionMock($callbackScalar, 'class_exists');
 AbstractHelper::defineFunctionMock($callbackScalar, 'is_file');
 AbstractHelper::defineFunctionMock($callbackScalar, 'function_exists');
 AbstractHelper::defineFunctionMock($callbackScalar, 'realpath');
+AbstractHelper::defineFunctionMock($callbackScalar, 'is_callable');
 AbstractHelper::defineFunctionMock($viewOutput, 'register_shutdown_function');
 AbstractHelper::defineFunctionMock($viewOutput, 'microtime');
 AbstractHelper::defineFunctionMock($viewOutput, 'glob');

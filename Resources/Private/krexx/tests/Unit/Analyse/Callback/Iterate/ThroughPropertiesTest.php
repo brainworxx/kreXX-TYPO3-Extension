@@ -44,6 +44,7 @@ use Brainworxx\Krexx\Tests\Fixtures\AttributeFixture;
 use Brainworxx\Krexx\Tests\Fixtures\ComplexPropertiesFixture;
 use Brainworxx\Krexx\Tests\Fixtures\ComplexPropertiesInheritanceFixture;
 use Brainworxx\Krexx\Tests\Fixtures\EnumFixture;
+use Brainworxx\Krexx\Tests\Fixtures\PropertyHooksFixture;
 use Brainworxx\Krexx\Tests\Fixtures\PublicFixture;
 use Brainworxx\Krexx\Tests\Fixtures\ReadOnlyFixture;
 use Brainworxx\Krexx\Tests\Fixtures\SuitEnumFixture;
@@ -67,6 +68,8 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(PropertyDeclaration::class, 'retrieveNamedPropertyType')]
 #[CoversMethod(ThroughProperties::class, 'isPropertyNameNormal')]
 #[CoversMethod(ThroughProperties::class, '__construct')]
+#[CoversMethod(ThroughProperties::class, 'resolvePropertyHook')]
+#[CoversMethod(PropertyDeclaration::class, 'retrievePropertyHookWording')]
 class ThroughPropertiesTest extends AbstractHelper
 {
     public const PUBLIC_STRING_PROPERTY = 'publicStringProperty';
@@ -669,5 +672,70 @@ class ThroughPropertiesTest extends AbstractHelper
         $this->assertTrue($this->throughProperties->isPropertyNameNormal('getValue'));
         $this->assertFalse($this->throughProperties->isPropertyNameNormal("\xEF\xBB\xBF"));
         $this->assertFalse($this->throughProperties->isPropertyNameNormal('x' . "\xEF\xBB\xBF" . 'y'));
+    }
+
+    public function testWithPropertyHook(): void
+    {
+        if (!method_exists(ReflectionProperty::class, 'getHook')) {
+            $this->markTestSkipped('Property hooks are not available in this PHP version.');
+        }
+        $subject = new PropertyHooksFixture();
+        $fixture = [
+            $this->throughProperties::PARAM_REF => Krexx::$pool->createReflection($subject),
+            $this->throughProperties::PARAM_DATA => [
+                new ReflectionProperty(PropertyHooksFixture::class, 'publicProperty2'),
+            ]
+        ];
+
+        // Inject the nothing-router.
+        $routeNothing = new RoutingNothing(Krexx::$pool);
+        Krexx::$pool->routing = $routeNothing;
+        $this->mockEmergencyHandler();
+
+        $this->throughProperties
+            ->setParameters($fixture)
+            ->callMe();
+        $model = $routeNothing->model[0];
+
+        // This is a normal delegate.
+        $this->assertModelValues(
+            $model,
+            'something',
+            'publicProperty2',
+            [
+                static::JSON_DECLARED_KEY => 'PropertyHooksFixture.php<br />in class: Brainworxx\Krexx\Tests\Fixtures\PropertyHooksFixture',
+                'Typed as' => 'string',
+                'Available property hooks' => 'get'
+            ],
+            '->',
+            '',
+            'Public Uninitialized '
+        );
+
+        // And now with a delegate container.
+        $fixture = [
+            $this->throughProperties::PARAM_REF => Krexx::$pool->createReflection($subject),
+            $this->throughProperties::PARAM_DATA => [
+                new ReflectionProperty(PropertyHooksFixture::class, 'publicProperty3'),
+            ]
+        ];
+        $this->throughProperties
+            ->setParameters($fixture)
+            ->callMe();
+        $model = $routeNothing->model[1];
+        // This is a normal delegate.
+        $this->assertModelValues(
+            $model,
+            'value1',
+            'publicProperty3',
+            [
+                static::JSON_DECLARED_KEY => 'PropertyHooksFixture.php<br />in class: Brainworxx\Krexx\Tests\Fixtures\PropertyHooksFixture',
+                'Typed as' => 'string',
+                'Available property hooks' => 'get'
+            ],
+            '->',
+            '',
+            'Public Uninitialized '
+        );
     }
 }

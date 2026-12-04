@@ -33,36 +33,22 @@
  *   Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
-namespace Brainworxx\Krexx\Tests\Unit\Declaration;
+namespace Brainworxx\Krexx\Tests\Unit\Analyse\Declaration;
 
+use Brainworxx\Krexx\Analyse\Declaration\AbstractDeclaration;
 use Brainworxx\Krexx\Analyse\Declaration\FunctionDeclaration;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
-#[CoversMethod(FunctionDeclaration::class, 'retrieveDeclaration')]
-class FunctionDeclarationTest extends AbstractHelper
+#[CoversMethod(AbstractDeclaration::class, '__construct')]
+class AbstractDeclarationTest extends AbstractHelper
 {
     /**
-     * Test the retrieval of declaration of simple functions.
+     * Test the injection of the pool
      */
-    public function testRetrieveDeclaration(): void
+    public function testConstruct(): void
     {
         $functionDeclaration = new FunctionDeclaration(\Krexx::$pool);
-
-        $fixtureA = new \ReflectionFunction('myLittleCallback');
-        $result = $functionDeclaration->retrieveDeclaration($fixtureA);
-        $this->assertStringContainsString(
-            DIRECTORY_SEPARATOR . 'tests' . DIRECTORY_SEPARATOR . 'Fixtures' . DIRECTORY_SEPARATOR . 'Callback.php',
-            $result,
-            'The actual declaration place in the fixtures.'
-        );
-
-        $fixtureB = new \ReflectionFunction('time');
-        $result = $functionDeclaration->retrieveDeclaration($fixtureB);
-        $this->assertStringEndsWith(
-            'predeclared',
-            $result,
-            'It is predeclared, after all.'
-        );
+        $this->assertEquals(\Krexx::$pool, $this->retrieveValueByReflection('pool', $functionDeclaration));
     }
 }
