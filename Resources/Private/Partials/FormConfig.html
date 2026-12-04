@@ -70,7 +70,7 @@
         <tr>
             <th class="description"><f:translate key="table.desc" /></th>
             <th class="value"><f:translate key="table.value" /></th>
-            <th class="commands"></th>
+            <th class="commands"><f:translate key="label.factorysettings"/></th>
         </tr>
         </thead>
         <tbody>
@@ -110,17 +110,18 @@
             />
         </td>
         <td class="commands">
-            <div class="form-check form-check-type-labeled-toggle d-inline-block">
-                <label class="form-check-label visually-hidden" for="factory.form{name}"><f:translate key="label.factorysettings"/></label>
-                <f:form.checkbox class="form-check-input"
-                                 additionalAttributes="{autocomplete: 'off'}"
-                                 id="factory.form{name}"
-                                 property="factory"
-                                 checked="{useOwnSettings}"
-                                 data-form-check-label-checked="{f:translate(key: 'label.factorysettings.on')}"
-                                 data-form-check-label-unchecked="{f:translate(key: 'label.factorysettings.off')}"
-                                 value="1"
-                />
+            <div class="d-inline-flex align-items-center">
+                <div class="form-check form-switch d-inline-block ms-2 mb-0">
+                    <label class="form-check-label visually-hidden" for="factory.form{name}"><f:translate key="label.factorysettings"/></label>
+                    <f:form.checkbox
+                        class="form-check-input fs-2"
+                        additionalAttributes="{autocomplete: 'off'}"
+                        id="factory.form{name}"
+                        property="factory"
+                        checked="{useOwnSettings}"
+                        value="1"
+                    />
+                </div>
             </div>
         </td>
     </tr>

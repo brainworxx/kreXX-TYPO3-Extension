@@ -493,15 +493,7 @@
 			</trans-unit>
 			<trans-unit id="label.factorysettings" approved="yes">
 				<source>Use own value</source>
-				<target state="final">Eigene Werte verwenden</target>
-			</trans-unit>
-			<trans-unit id="label.factorysettings.on" approved="yes">
-				<source>On</source>
-				<target state="final">An</target>
-			</trans-unit>
-			<trans-unit id="label.factorysettings.off" approved="yes">
-				<source>Off</source>
-				<target state="final">Aus</target>
+				<target state="final">Eigene Werte</target>
 			</trans-unit>
 
 			<!-- Content stuff	Edit Frontend Settings -->

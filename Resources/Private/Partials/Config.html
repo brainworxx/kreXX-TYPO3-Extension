@@ -36,7 +36,7 @@
         <tr>
             <th class="description"><f:translate key="table.desc" /></th>
             <th class="value"><f:translate key="table.value" /></th>
-            <th class="commands"></th>
+            <th class="commands"><f:translate key="label.factorysettings"/></th>
         </tr>
         </thead>
         <tbody>
@@ -149,25 +149,25 @@
 </f:section>
 
 <f:section name="commands">
-    <button type="button"
-            class="btn btn-sm btn-default"
-            data-bs-toggle="popover"
-            data-bs-title="{f:translate(key: 'label.{config.name}')}"
-            data-bs-content="{f:translate(key: config.name)}">
-        <core:icon identifier="actions-question-circle" size="small" />
-    </button>
-    <div class="form-check form-check-type-labeled-toggle d-inline-block">
-        <label class="form-check-label visually-hidden" for="factory.{config.name}"><f:translate key="label.factorysettings"/></label>
-        <f:form.checkbox
-            class="form-check-input"
-            additionalAttributes="{autocomplete: 'off'}"
-            id="factory.{config.name}"
-            property="factory"
-            checked="{config.useOwnSettings}"
-            data-form-check-label-checked="{f:translate(key: 'label.factorysettings.on')}"
-            data-form-check-label-unchecked="{f:translate(key: 'label.factorysettings.off')}"
-            value="1"
-        />
+    <div class="d-inline-flex align-items-center">
+        <button type="button"
+                class="btn btn-sm btn-default"
+                data-bs-toggle="popover"
+                data-bs-title="{f:translate(key: 'label.{config.name}')}"
+                data-bs-content="{f:translate(key: config.name)}">
+            <core:icon identifier="actions-question-circle" size="small" />
+        </button>
+        <div class="form-check form-switch d-inline-block ms-2 mb-0">
+            <label class="form-check-label visually-hidden" for="factory.{config.name}"><f:translate key="label.factorysettings"/></label>
+            <f:form.checkbox
+                class="form-check-input fs-2"
+                additionalAttributes="{autocomplete: 'off'}"
+                id="factory.{config.name}"
+                property="factory"
+                checked="{config.useOwnSettings}"
+                value="1"
+            />
+        </div>
     </div>
 </f:section>
 

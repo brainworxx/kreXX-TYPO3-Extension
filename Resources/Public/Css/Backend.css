@@ -6,8 +6,7 @@ td.commands {
     width: 110px;
 }
 
-td.commands .btn,
-td.commands .form-check-input {
+td.commands .btn {
     height: 36px !important;
 }
 

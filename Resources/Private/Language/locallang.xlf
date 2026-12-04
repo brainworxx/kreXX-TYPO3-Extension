@@ -378,12 +378,6 @@
 			<trans-unit id="label.factorysettings">
 				<source>Use own value</source>
 			</trans-unit>
-			<trans-unit id="label.factorysettings.on">
-				<source>On</source>
-			</trans-unit>
-			<trans-unit id="label.factorysettings.off">
-				<source>Off</source>
-			</trans-unit>
 
 			<!-- Content stuff Edit Frontend Settings -->
 			<trans-unit id="editfeconfig.help.headline">
