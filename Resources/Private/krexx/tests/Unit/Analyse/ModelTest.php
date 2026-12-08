@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse;
 use Brainworxx\Krexx\Analyse\Code\Codegen;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Krexx;
@@ -498,14 +499,12 @@ class ModelTest extends AbstractHelper
      */
     public function testSetConnectorType(): void
     {
-        $data = 1234;
-
         $mockConnector = $this->createMock(Connectors::class);
         $mockConnector->expects($this->once())
             ->method('setType');
 
         $this->setValueByReflection(static::CONNECTOR_SERVICE, $mockConnector, $this->model);
-        $this->assertEquals($this->model, $this->model->setConnectorType($data));
+        $this->assertEquals($this->model, $this->model->setConnectorType(ConnectorsEnum::Method));
     }
 
     /**
@@ -578,7 +577,7 @@ class ModelTest extends AbstractHelper
             'Nothing was set so far. Fallback to empty.'
         );
 
-        $this->model->setConnectorType(Connectors::CONNECTOR_METHOD);
+        $this->model->setConnectorType(ConnectorsEnum::Method);
         $this->assertEquals(
             '',
             $this->model->getCodeGenType(),

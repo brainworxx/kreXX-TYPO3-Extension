@@ -38,7 +38,6 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Callback\Analyse\Objects;
 
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughConstants;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -49,7 +48,7 @@ use Brainworxx\Krexx\Service\Factory\Pool;
  * @uses \ReflectionClass ref
  *   A reflection of the class we are currently analysing.
  */
-class Constants extends AbstractObjectAnalysis implements CodegenConstInterface
+class Constants extends AbstractObjectAnalysis
 {
     /**
      * Inject the pool.

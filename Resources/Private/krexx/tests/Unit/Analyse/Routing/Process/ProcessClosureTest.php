@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Tests\Unit\Analyse\Routing\Process;
 
 use Brainworxx\Krexx\Analyse\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\AbstractRouting;
 use Brainworxx\Krexx\Analyse\Routing\Process\AbstractProcessNoneScalar;
@@ -120,7 +121,7 @@ class ProcessClosureTest extends AbstractHelper
         $this->assertNotEmpty($model->getDomid());
         /** @var \Brainworxx\Krexx\Analyse\Code\Connectors $connectorService */
         $connectorService = $this->retrieveValueByReflection('connectorService', $model);
-        $this->assertEquals(Connectors::CONNECTOR_METHOD, $this->retrieveValueByReflection('type', $connectorService));
+        $this->assertEquals(ConnectorsEnum::Method, $this->retrieveValueByReflection('type', $connectorService));
 
         // Run the tests, parameters.
         $parameters = $model->getParameters()[ProcessClosure::PARAM_DATA];

@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Tests\Unit\Analyse\Code;
 
 use Brainworxx\Krexx\Analyse\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
@@ -54,7 +55,7 @@ class ConnectorsTest extends AbstractHelper
     {
         parent::setUp();
 
-        $this->connectors = new Connectors();
+        $this->connectors = new Connectors(\Krexx::$pool);
     }
 
     /**
@@ -76,8 +77,8 @@ class ConnectorsTest extends AbstractHelper
      */
     public function testSetType(): void
     {
-        $this->connectors->setType(static::TEST_STRING);
-        $this->assertEquals(static::TEST_STRING, $this->retrieveValueByReflection('type', $this->connectors));
+        $this->connectors->setType(ConnectorsEnum::Constant);
+        $this->assertEquals(ConnectorsEnum::Constant, $this->retrieveValueByReflection('type', $this->connectors));
     }
 
     /**
@@ -86,7 +87,7 @@ class ConnectorsTest extends AbstractHelper
     public function testGetConnectorLeft(): void
     {
         // Without custom connector.
-        $this->connectors->setType($this->connectors::CONNECTOR_ASSOCIATIVE_ARRAY);
+        $this->connectors->setType(ConnectorsEnum::AssociativeArray);
         $this->assertEquals('[\'', $this->connectors->getConnectorLeft());
 
         // With custom connectors.
@@ -100,21 +101,21 @@ class ConnectorsTest extends AbstractHelper
     public function testGetConnectorRight(): void
     {
         // Test with methods and without parameters
-        $this->connectors->setType($this->connectors::CONNECTOR_STATIC_METHOD);
+        $this->connectors->setType(ConnectorsEnum::StaticMethod);
         $this->assertEquals('()', $this->connectors->getConnectorRight(0));
-        $this->connectors->setType($this->connectors::CONNECTOR_METHOD);
+        $this->connectors->setType(ConnectorsEnum::Method);
         $this->assertEquals('()', $this->connectors->getConnectorRight(0));
 
         // Test with methods and parameters.
         $this->connectors->setParameters('some parameter');
-        $this->connectors->setType($this->connectors::CONNECTOR_STATIC_METHOD);
+        $this->connectors->setType(ConnectorsEnum::StaticMethod);
         $this->assertEquals('(some parameter)', $this->connectors->getConnectorRight(0));
-        $this->connectors->setType($this->connectors::CONNECTOR_METHOD);
+        $this->connectors->setType(ConnectorsEnum::Method);
         $this->assertEquals('(some parameter)', $this->connectors->getConnectorRight(0));
         $this->assertEquals('(some  . . . )', $this->connectors->getConnectorRight(5));
 
         // Test with some other type
-        $this->connectors->setType($this->connectors::CONNECTOR_CONSTANT);
+        $this->connectors->setType(ConnectorsEnum::Constant);
         $this->assertEmpty($this->connectors->getConnectorRight(0));
     }
 

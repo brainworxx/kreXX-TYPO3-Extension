@@ -49,7 +49,7 @@ use WeakMap;
 /**
  * Code generation methods.
  */
-class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessConstInterface
+class Codegen implements CallbackConstInterface, ProcessConstInterface
 {
     /**
      * The equivalent of a stop bit for the code generation.

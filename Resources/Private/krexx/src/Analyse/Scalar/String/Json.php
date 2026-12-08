@@ -37,7 +37,6 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Scalar\String;
 
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -46,7 +45,7 @@ use stdClass;
 /**
  * Deep analysis for json strings.
  */
-class Json extends AbstractScalarAnalysis implements CodegenConstInterface
+class Json extends AbstractScalarAnalysis
 {
     /**
      * Code generation for this one is the json encoder.

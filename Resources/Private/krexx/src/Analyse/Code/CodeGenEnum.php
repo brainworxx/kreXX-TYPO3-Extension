@@ -39,12 +39,46 @@ namespace Brainworxx\Krexx\Analyse\Code;
 
 enum CodeGenEnum implements CodeGenEnumInterface
 {
+    /**
+     * Meta stuff can not be reached in the code. Stops the code generation
+     * right in its tracks.
+     */
     case MetaConstants;
+
+    /**
+     * Code generation for a public property or method
+     * Simple concatenation.
+     */
     case Public;
+
+    /**
+     * Wraps an iterator_to_array around one of the generation values.
+     */
     case IteratorToArray;
+
+    /**
+     * Wraps a json_decode around one of the generation values.
+     */
     case JsonDecode;
+
+    /**
+     * Wraps a base64_decode around one of the generation values.
+     */
     case Base64Decode;
+
+    /**
+     * Wraps an array_values around one of the generation values.
+     */
     case ArrayValuesAccess;
+
+    /**
+     * Returns an empty string. Does not stop the generation. It will resume
+     * after this value.
+     */
     case Empty;
+
+    /**
+     * The equivalent of a stop bit for the code generation.
+     */
     case StopBit;
 }

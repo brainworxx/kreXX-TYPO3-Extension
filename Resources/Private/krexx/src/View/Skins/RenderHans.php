@@ -38,7 +38,6 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\View\Skins;
 
 use Brainworxx\Krexx\Analyse\Caller\BacktraceConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Service\Config\ConfigConstInterface;
 use Brainworxx\Krexx\Service\Plugin\PluginConstInterface;
 use Brainworxx\Krexx\View\AbstractRender;
@@ -65,8 +64,7 @@ use Brainworxx\Krexx\View\Skins\Hans\SingleEditableChild;
 class RenderHans extends AbstractRender implements
     BacktraceConstInterface,
     PluginConstInterface,
-    ConfigConstInterface,
-    CodegenConstInterface
+    ConfigConstInterface
 {
     use BacktraceSourceLine;
     use Button;

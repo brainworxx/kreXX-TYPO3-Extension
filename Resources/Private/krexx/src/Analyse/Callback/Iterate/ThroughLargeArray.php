@@ -39,9 +39,8 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -63,9 +62,7 @@ use Brainworxx\Krexx\Service\Factory\Pool;
  *   Do we need a multiline code generation?
  */
 class ThroughLargeArray extends AbstractCallback implements
-    CodegenConstInterface,
     CallbackConstInterface,
-    ConnectorsConstInterface,
     ProcessConstInterface
 {
     /**
@@ -117,12 +114,12 @@ class ThroughLargeArray extends AbstractCallback implements
     {
         if (is_string(value: $key)) {
             $model->setName(name: $this->pool->encodingService->encodeString(data: $key))
-                ->setConnectorType(type: static::CONNECTOR_ASSOCIATIVE_ARRAY);
+                ->setConnectorType(type: ConnectorsEnum::AssociativeArray);
 
             return;
         }
 
-        $model->setName(name: $key)->setConnectorType(type: static::CONNECTOR_NORMAL_ARRAY);
+        $model->setName(name: $key)->setConnectorType(type: ConnectorsEnum::NormalArray);
     }
 
     /**

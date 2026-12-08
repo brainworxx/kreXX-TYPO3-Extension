@@ -39,9 +39,9 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnumInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Comment\Comment;
 use Brainworxx\Krexx\Analyse\Declaration\PropertyDeclaration;
@@ -62,10 +62,7 @@ use UnitEnum;
  * @uses \Brainworxx\Krexx\Service\Reflection\ReflectionReflectionClass ref
  *   A reflection of the class we are currently analysing.
  */
-class ThroughProperties extends AbstractCallback implements
-    CallbackConstInterface,
-    CodegenConstInterface,
-    ConnectorsConstInterface
+class ThroughProperties extends AbstractCallback implements CallbackConstInterface
 {
     /**
      * @var PropertyDeclaration
@@ -286,19 +283,19 @@ class ThroughProperties extends AbstractCallback implements
      * @return string
      *   The connector-type.
      */
-    protected function retrieveConnector(ReflectionProperty $refProperty): string
+    protected function retrieveConnector(ReflectionProperty $refProperty): ConnectorsEnumInterface
     {
-        $connectorType = static::CONNECTOR_NORMAL_PROPERTY;
+        $connectorType = ConnectorsEnum::NormalProperty;
 
         if ($refProperty->isStatic()) {
-            $connectorType = static::CONNECTOR_STATIC_PROPERTY;
+            $connectorType = ConnectorsEnum::StaticProperty;
         } elseif (
             !empty($refProperty->isUndeclared) &&
             !$this->isPropertyNameNormal(propName: $refProperty->getName())
         ) {
             // This one was undeclared and does not follow the standard naming
             // conventions of PHP. Maybe something for a rest service?
-            $connectorType = static::CONNECTOR_SPECIAL_CHARS_PROP;
+            $connectorType = ConnectorsEnum::SpecialCharsProperty;
         }
 
         return $connectorType;

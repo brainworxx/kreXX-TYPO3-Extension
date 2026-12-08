@@ -41,7 +41,6 @@ use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use ReflectionClassConstant;
@@ -54,7 +53,7 @@ use ReflectionClassConstant;
  * @uses \ReflectionClass ref
  *   Reflection of the class we are analysing.
  */
-class ThroughConstants extends AbstractCallback implements CallbackConstInterface, CodegenConstInterface
+class ThroughConstants extends AbstractCallback implements CallbackConstInterface
 {
     /**
      * Are we coming from a $this scope?

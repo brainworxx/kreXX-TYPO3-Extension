@@ -38,9 +38,8 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Callback\Analyse\Objects;
 
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Debug;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Config\ConfigConstInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -58,10 +57,7 @@ use Throwable;
  * @uses \Brainworxx\Krexx\Service\Reflection\ReflectionClass ref
  *   A reflection of the class we are currently analysing.
  */
-class DebugMethods extends AbstractObjectAnalysis implements
-    CodegenConstInterface,
-    ConnectorsConstInterface,
-    ConfigConstInterface
+class DebugMethods extends AbstractObjectAnalysis implements ConfigConstInterface
 {
     /**
      * Inject the pool.
@@ -106,7 +102,7 @@ class DebugMethods extends AbstractObjectAnalysis implements
                             ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                             ->setNormal(normal: static::UNKNOWN_VALUE)
                             ->setHelpid(helpId: $funcName)
-                            ->setConnectorType(type: static::CONNECTOR_METHOD)
+                            ->setConnectorType(type: ConnectorsEnum::Method)
                             ->addParameter(name: static::PARAM_DATA, value: $result)
                             ->injectCallback(object: $this->pool->createClass(classname: Debug::class))
                     )

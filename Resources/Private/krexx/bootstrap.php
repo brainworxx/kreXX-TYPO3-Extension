@@ -65,6 +65,8 @@ call_user_func(function () {
         include_once KREXX_DIR . 'src/Service/Plugin/PluginConstInterface.php';
         include_once KREXX_DIR . 'src/Analyse/Callback/AbstractCallback.php';
 
+        include_once KREXX_DIR . 'src/Analyse/Code/ConnectorsEnumInterface.php';
+        include_once KREXX_DIR . 'src/Analyse/Code/ConnectorsEnum.php';
         include_once KREXX_DIR . 'src/Analyse/Code/CodeGenEnumInterface.php';
         include_once KREXX_DIR . 'src/Analyse/Code/CodeGenEnum.php';
         include_once KREXX_DIR . 'src/Analyse/Code/Codegen.php';

@@ -37,6 +37,9 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Code;
 
+use Brainworxx\Krexx\Service\Factory\Pool;
+use WeakMap;
+
 /**
  * Generating the connectors for code generation.
  */
@@ -44,6 +47,9 @@ class Connectors implements ConnectorsConstInterface
 {
     /**
      * List of the combinations of connectors.
+     *
+     * @deprecated
+     *   Since 7.0.0, use $this->connectors instead.
      *
      * @var string[][]
      */
@@ -58,6 +64,8 @@ class Connectors implements ConnectorsConstInterface
         self::CONNECTOR_STATIC_PROPERTY => ['::', ''],
         self::CONNECTOR_SPECIAL_CHARS_PROP => ['->{\'', '\'}'],
     ];
+
+    protected WeakMap $connectors;
 
     /**
      * The name of the language here. Will be used as the source generation
@@ -77,11 +85,9 @@ class Connectors implements ConnectorsConstInterface
     /**
      * The type of connectors we are rendering.
      *
-     * @see constants above
-     *
-     * @var string
+     * @var ConnectorsEnumInterface
      */
-    protected string $type = self::CONNECTOR_NOTHING;
+    protected ConnectorsEnumInterface $type = ConnectorsEnum::Nothing;
 
     /**
      * Special snowflake connectorLeft. will be uses in case it is set.
@@ -96,6 +102,26 @@ class Connectors implements ConnectorsConstInterface
      * @var string
      */
     protected string $returnType = '';
+
+    /**
+     * Connectors constructor.
+     *
+     * @param Pool $pool
+     *   The pool service.
+     */
+    public function __construct(Pool $pool)
+    {
+        $this->connectors = $pool->createClass(classname: WeakMap::class);
+        $this->connectors[ConnectorsEnum::Nothing]  = ['', ''];
+        $this->connectors[ConnectorsEnum::Method]  = ['->', '()'];
+        $this->connectors[ConnectorsEnum::StaticMethod]  = ['::', '()'];
+        $this->connectors[ConnectorsEnum::NormalArray]  = ['[', ']'];
+        $this->connectors[ConnectorsEnum::AssociativeArray]  = ['[\'', '\']'];
+        $this->connectors[ConnectorsEnum::Constant]  = ['::', ''];
+        $this->connectors[ConnectorsEnum::NormalProperty]  = ['->', ''];
+        $this->connectors[ConnectorsEnum::StaticProperty]  = ['::', ''];
+        $this->connectors[ConnectorsEnum::SpecialCharsProperty] = ['->{\'', '\'}'];
+    }
 
     /**
      * Setter for the $params. It is used in case we are connection a method or
@@ -123,10 +149,10 @@ class Connectors implements ConnectorsConstInterface
     /**
      * Setter for the type we are rendering, using the class constants.
      *
-     * @param string $type
-     *   The type, @see constants above
+     * @param ConnectorsEnumInterface $type
+     *   The type.
      */
-    public function setType(string $type): void
+    public function setType(ConnectorsEnumInterface $type): void
     {
         $this->type = $type;
     }
@@ -140,7 +166,7 @@ class Connectors implements ConnectorsConstInterface
     public function getConnectorLeft(): string
     {
         if ($this->customConnectorLeft === null) {
-            return $this->connectorArray[$this->type][0];
+            return $this->connectors[$this->type][0];
         }
 
         return $this->customConnectorLeft;
@@ -159,9 +185,9 @@ class Connectors implements ConnectorsConstInterface
     {
         if (
             !isset($this->params) || in_array($this->params, ['', '0', 0], true) ||
-            ($this->type !== static::CONNECTOR_METHOD && $this->type !== static::CONNECTOR_STATIC_METHOD)
+            ($this->type !== ConnectorsEnum::Method && $this->type !== ConnectorsEnum::StaticMethod)
         ) {
-            return $this->connectorArray[$this->type][1];
+            return $this->connectors[$this->type][1];
         }
 
         // Capping the parameters for a better readability.

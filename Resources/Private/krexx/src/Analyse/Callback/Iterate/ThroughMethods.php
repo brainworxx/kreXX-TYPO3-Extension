@@ -39,9 +39,9 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnumInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Comment\Methods;
 use Brainworxx\Krexx\Analyse\Comment\ReturnType;
@@ -59,10 +59,7 @@ use ReflectionMethod;
  * @uses \ReflectionClass ref
  *   Reflection of the class we are analysing.
  */
-class ThroughMethods extends AbstractCallback implements
-    CallbackConstInterface,
-    CodegenConstInterface,
-    ConnectorsConstInterface
+class ThroughMethods extends AbstractCallback implements CallbackConstInterface
 {
     /**
      * Analysis class for method comments.
@@ -193,9 +190,9 @@ class ThroughMethods extends AbstractCallback implements
      * @return string
      *   The connector type,
      */
-    protected function retrieveConnectorType(ReflectionMethod $reflectionMethod): string
+    protected function retrieveConnectorType(ReflectionMethod $reflectionMethod): ConnectorsEnumInterface
     {
-        return $reflectionMethod->isStatic() ? static::CONNECTOR_STATIC_METHOD : static::CONNECTOR_METHOD;
+        return $reflectionMethod->isStatic() ? ConnectorsEnum::StaticMethod : ConnectorsEnum::Method;
     }
 
     /**

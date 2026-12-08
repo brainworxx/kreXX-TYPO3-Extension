@@ -39,7 +39,7 @@ namespace Brainworxx\Krexx\Analyse\Routing\Process;
 
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Comment\Comment;
 use Brainworxx\Krexx\Analyse\Comment\ReturnType;
 use Brainworxx\Krexx\Analyse\Model;
@@ -53,8 +53,7 @@ use ReflectionFunction;
  */
 class ProcessClosure extends AbstractProcessNoneScalar implements
     ProcessConstInterface,
-    CallbackConstInterface,
-    ConnectorsConstInterface
+    CallbackConstInterface
 {
     /**
      * The model we are currently working on.
@@ -113,7 +112,7 @@ class ProcessClosure extends AbstractProcessNoneScalar implements
                 ->setNormal(normal: static::UNKNOWN_VALUE)
                 ->setConnectorParameters(params: $this->retrieveParameterList(ref: $ref, result: $result))
                 ->setDomid(domid: $this->generateDomIdFromObject(data: $data))
-                ->setConnectorType(type: static::CONNECTOR_METHOD)
+                ->setConnectorType(type: ConnectorsEnum::Method)
                 ->addParameter(name: static::PARAM_DATA, value: $result)
                 ->injectCallback(object: $this->pool->createClass(classname: ThroughMeta::class))
         ));

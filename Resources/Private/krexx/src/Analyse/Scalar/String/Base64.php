@@ -35,12 +35,11 @@
 
 namespace Brainworxx\Krexx\Analyse\Scalar\String;
 
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
-class Base64 extends AbstractScalarAnalysis implements CodegenConstInterface
+class Base64 extends AbstractScalarAnalysis
 {
     /**
      * Code generation for this one is the json encoder.

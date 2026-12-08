@@ -39,6 +39,9 @@ namespace Brainworxx\Krexx\Analyse\Code;
 
 /**
  * Constants for the code connectors.
+ *
+ * @deprecated
+ *   Since 7.0.0, use the ConnectorEnums instead.
  */
 interface ConnectorsConstInterface
 {

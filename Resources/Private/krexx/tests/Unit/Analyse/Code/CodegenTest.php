@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Code;
 use Brainworxx\Krexx\Analyse\Code\Codegen;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Code\Scope;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Tests\Fixtures\EnumFixture;
@@ -46,8 +47,6 @@ use Brainworxx\Krexx\Tests\Fixtures\Parameters;
 use Brainworxx\Krexx\Tests\Fixtures\UnionTypeFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Krexx;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use ReflectionParameter;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -407,7 +406,7 @@ class CodegenTest extends AbstractHelper
 
         $fixture->setName('Greg')
             ->setConnectorParameters("<>''")
-            ->setConnectorType(ConnectorsConstInterface::CONNECTOR_METHOD)
+            ->setConnectorType(ConnectorsEnum::Method)
             ->setCodeGenType(CodeGenEnum::Public);
         $this->setValueByReflection('firstRun', false, $this->codegenHandler);
 

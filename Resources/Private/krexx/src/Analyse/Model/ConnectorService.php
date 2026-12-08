@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Model;
 
 use Brainworxx\Krexx\Analyse\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnumInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
@@ -118,12 +119,12 @@ trait ConnectorService
     /**
      * Setter for the type we are rendering, using the class constants.
      *
-     * @param string $type
+     * @param ConnectorsEnumInterface $type
      *
      * @return Model
      *   Return $this, for chaining.
      */
-    public function setConnectorType(string $type): Model
+    public function setConnectorType(ConnectorsEnumInterface $type): Model
     {
         $this->connectorService->setType(type: $type);
         return $this;

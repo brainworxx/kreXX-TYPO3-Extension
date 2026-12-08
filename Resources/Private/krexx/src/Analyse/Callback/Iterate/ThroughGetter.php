@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Getter\GetterRouting;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Analyse\Declaration\MethodDeclaration;
@@ -47,8 +48,6 @@ use Brainworxx\Krexx\Analyse\Comment\Methods;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 
 /**
  * Getter method analysis methods.
@@ -73,11 +72,7 @@ use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
  *   Store the retrieved value from the getter analysis here and give
  *   event subscribers the opportunity to do something with it.
  */
-class ThroughGetter extends AbstractCallback implements
-    CallbackConstInterface,
-    CodegenConstInterface,
-    ConnectorsConstInterface
-{
+class ThroughGetter extends AbstractCallback implements CallbackConstInterface {
     /**
      * The parameter name of the prefix we are analysing.
      *
@@ -173,9 +168,9 @@ class ThroughGetter extends AbstractCallback implements
 
             // We need to decide if we are handling static getters.
             if ($reflectionMethod->isStatic()) {
-                $model->setConnectorType(type: static::CONNECTOR_STATIC_METHOD);
+                $model->setConnectorType(type: ConnectorsEnum::StaticMethod);
             } else {
-                $model->setConnectorType(type: static::CONNECTOR_METHOD);
+                $model->setConnectorType(type: ConnectorsEnum::Method);
             }
 
             // Get ourselves a possible return value
