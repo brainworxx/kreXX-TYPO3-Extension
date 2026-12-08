@@ -46,9 +46,8 @@ use Brainworxx\Includekrexx\Plugins\AimeosDebugger\ConstInterface as AimeosConst
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughProperties;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -66,8 +65,6 @@ use Brainworxx\Krexx\Service\Factory\Pool;
 class Properties extends AbstractAimeosHelper implements
     EventHandlerInterface,
     CallbackConstInterface,
-    ConnectorsConstInterface,
-    CodegenConstInterface,
     AimeosConstInterface
 {
     /**
@@ -167,9 +164,9 @@ class Properties extends AbstractAimeosHelper implements
             // Could be anything.
             // We need to route it though the analysis hub.
             if ($throughProperties->isPropertyNameNormal(propName: $key)) {
-                $connectorType = static::CONNECTOR_NORMAL_PROPERTY;
+                $connectorType = ConnectorsEnum::NormalProperty;
             } else {
-                $connectorType = static::CONNECTOR_SPECIAL_CHARS_PROP;
+                $connectorType = ConnectorsEnum::SpecialCharsProperty;
             }
 
             $result .= $this->pool->routing->analysisHub(

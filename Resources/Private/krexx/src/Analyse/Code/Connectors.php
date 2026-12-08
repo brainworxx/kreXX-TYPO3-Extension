@@ -43,7 +43,7 @@ use WeakMap;
 /**
  * Generating the connectors for code generation.
  */
-class Connectors implements ConnectorsConstInterface
+class Connectors
 {
     /**
      * List of the combinations of connectors.
@@ -54,15 +54,15 @@ class Connectors implements ConnectorsConstInterface
      * @var string[][]
      */
     protected array $connectorArray  = [
-        self::CONNECTOR_NOTHING => ['', ''],
-        self::CONNECTOR_METHOD => ['->', '()'],
-        self::CONNECTOR_STATIC_METHOD => ['::', '()'],
-        self::CONNECTOR_NORMAL_ARRAY => ['[', ']'],
-        self::CONNECTOR_ASSOCIATIVE_ARRAY => ['[\'', '\']'],
-        self::CONNECTOR_CONSTANT => ['::', ''],
-        self::CONNECTOR_NORMAL_PROPERTY => ['->', ''],
-        self::CONNECTOR_STATIC_PROPERTY => ['::', ''],
-        self::CONNECTOR_SPECIAL_CHARS_PROP => ['->{\'', '\'}'],
+        ConnectorsConstInterface::CONNECTOR_NOTHING => ['', ''],
+        ConnectorsConstInterface::CONNECTOR_METHOD => ['->', '()'],
+        ConnectorsConstInterface::CONNECTOR_STATIC_METHOD => ['::', '()'],
+        ConnectorsConstInterface::CONNECTOR_NORMAL_ARRAY => ['[', ']'],
+        ConnectorsConstInterface::CONNECTOR_ASSOCIATIVE_ARRAY => ['[\'', '\']'],
+        ConnectorsConstInterface::CONNECTOR_CONSTANT => ['::', ''],
+        ConnectorsConstInterface::CONNECTOR_NORMAL_PROPERTY => ['->', ''],
+        ConnectorsConstInterface::CONNECTOR_STATIC_PROPERTY => ['::', ''],
+        ConnectorsConstInterface::CONNECTOR_SPECIAL_CHARS_PROP => ['->{\'', '\'}'],
     ];
 
     protected WeakMap $connectors;

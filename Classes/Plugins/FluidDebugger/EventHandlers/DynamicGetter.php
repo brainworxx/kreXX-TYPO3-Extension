@@ -47,9 +47,8 @@ use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\GetterRetriever\
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\GetterRetriever\SettingsRetriever;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
@@ -66,11 +65,7 @@ use ReflectionMethod;
  *
  * @event \Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter::callMe::start
  */
-class DynamicGetter implements
-    EventHandlerInterface,
-    CallbackConstInterface,
-    CodegenConstInterface,
-    ConnectorsConstInterface
+class DynamicGetter implements EventHandlerInterface, CallbackConstInterface
 {
     /**
      * The retriever for the dynamic getters.
@@ -164,7 +159,7 @@ class DynamicGetter implements
                 model: $this->pool->createClass(classname: Model::class)
                     ->setData(data: $value)
                     ->setName(name: $key)
-                    ->setConnectorType(type: static::CONNECTOR_NORMAL_PROPERTY)
+                    ->setConnectorType(type: ConnectorsEnum::NormalProperty)
                     ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                     ->setHelpid(helpId: 'fluidMagicGetter')
             );

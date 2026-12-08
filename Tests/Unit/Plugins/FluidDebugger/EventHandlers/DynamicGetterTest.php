@@ -45,7 +45,6 @@ use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\GetterRetriever\
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\GetterRetriever\SettingsRetriever;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughGetter;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Tests\Fixtures\ContainerFixture;
@@ -83,7 +82,7 @@ use TYPO3\CMS\Core\Settings\Settings;
 #[CoversMethod(DomainPageRetriever::class, 'handle')]
 #[CoversMethod(AbstractGetterRetriever::class, 'processObjectValues')]
 #[CoversMethod(AbstractGetterRetriever::class, 'canHandle')]
-class DynamicGetterTest extends AbstractHelper implements CallbackConstInterface, CodegenConstInterface
+class DynamicGetterTest extends AbstractHelper implements CallbackConstInterface
 {
     /**
      * Test the setting of the pool.

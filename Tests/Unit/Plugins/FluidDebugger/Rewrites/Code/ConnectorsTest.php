@@ -36,6 +36,7 @@
 namespace Brainworxx\Includekrexx\Tests\Unit\Plugins\FluidDebugger\Rewrites\Code;
 
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Code\Connectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
@@ -48,20 +49,20 @@ class ConnectorsTest extends AbstractHelper
      */
     public function testConstruct()
     {
-        $expected = [
-            Connectors::CONNECTOR_NOTHING => ['', ''],
-            Connectors::CONNECTOR_METHOD => ['.', '(@param@)'],
-            Connectors::CONNECTOR_STATIC_METHOD => ['.', '(@param@)'],
-            Connectors::CONNECTOR_NORMAL_ARRAY => ['.', ''],
-            Connectors::CONNECTOR_ASSOCIATIVE_ARRAY => ['.', ''],
-            Connectors::CONNECTOR_CONSTANT => ['.', ''],
-            Connectors::CONNECTOR_NORMAL_PROPERTY => ['.', ''],
-            Connectors::CONNECTOR_STATIC_PROPERTY => ['.', ''],
-            Connectors::CONNECTOR_SPECIAL_CHARS_PROP => ['.', ''],
-        ];
+        $expected = new \WeakMap();
+        $expected[ConnectorsEnum::Nothing] = ['', ''];
+        $expected[ConnectorsEnum::Method] = ['.', '(@param@)'];
+        $expected[ConnectorsEnum::StaticMethod] = ['.', '(@param@)'];
+        $expected[ConnectorsEnum::NormalArray] = ['.', ''];
+        $expected[ConnectorsEnum::AssociativeArray] = ['.', ''];
+        $expected[ConnectorsEnum::Constant] = ['.', ''];
+        $expected[ConnectorsEnum::NormalProperty] = ['.', ''];
+        $expected[ConnectorsEnum::StaticProperty] = ['.', ''];
+        $expected[ConnectorsEnum::SpecialCharsProperty] = ['.', ''];
+
         $connector = new Connectors(\Krexx::$pool);
 
-        $this->assertEquals($expected, $this->retrieveValueByReflection('connectorArray', $connector));
+        $this->assertEquals($expected, $this->retrieveValueByReflection('connectors', $connector));
     }
 
     /**
@@ -74,7 +75,7 @@ class ConnectorsTest extends AbstractHelper
 
         // And now with some parameters.
         $connector->setParameters('whatever');
-        $connector->setType(Connectors::CONNECTOR_METHOD);
+        $connector->setType(ConnectorsEnum::Method);
         $this->assertEquals('(whatever)', $connector->getConnectorRight(42));
     }
 }

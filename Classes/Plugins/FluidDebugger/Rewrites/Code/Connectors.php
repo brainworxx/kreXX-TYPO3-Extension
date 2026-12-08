@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Code;
 
 use Brainworxx\Krexx\Analyse\Code\Connectors as OrgConnectors;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
 /**
@@ -48,18 +49,19 @@ class Connectors extends OrgConnectors
     /**
      * Update the connectors array.
      */
-    public function __construct(protected Pool $pool)
+    public function __construct(Pool $pool)
     {
+        parent::__construct($pool);
         $fluid = ['.', ''];
         $fluidParameters = ['.', '(@param@)'];
-        $this->connectorArray[static::CONNECTOR_METHOD] = $fluidParameters;
-        $this->connectorArray[static::CONNECTOR_STATIC_METHOD] = $fluidParameters;
-        $this->connectorArray[static::CONNECTOR_NORMAL_ARRAY] = $fluid;
-        $this->connectorArray[static::CONNECTOR_ASSOCIATIVE_ARRAY] = $fluid;
-        $this->connectorArray[static::CONNECTOR_CONSTANT] = $fluid;
-        $this->connectorArray[static::CONNECTOR_NORMAL_PROPERTY] = $fluid;
-        $this->connectorArray[static::CONNECTOR_STATIC_PROPERTY] = $fluid;
-        $this->connectorArray[static::CONNECTOR_SPECIAL_CHARS_PROP] = $fluid;
+        $this->connectors[ConnectorsEnum::Method] = $fluidParameters;
+        $this->connectors[ConnectorsEnum::StaticMethod] = $fluidParameters;
+        $this->connectors[ConnectorsEnum::NormalArray] = $fluid;
+        $this->connectors[ConnectorsEnum::AssociativeArray] = $fluid;
+        $this->connectors[ConnectorsEnum::Constant] = $fluid;
+        $this->connectors[ConnectorsEnum::NormalProperty] = $fluid;
+        $this->connectors[ConnectorsEnum::StaticProperty] = $fluid;
+        $this->connectors[ConnectorsEnum::SpecialCharsProperty] = $fluid;
     }
 
     /**

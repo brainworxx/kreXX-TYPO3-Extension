@@ -40,9 +40,8 @@ namespace Brainworxx\Includekrexx\Plugins\AimeosDebugger\EventHandlers;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Debug;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
-use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
+use Brainworxx\Krexx\Analyse\Code\ConnectorsEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
@@ -54,10 +53,7 @@ use ReflectionMethod;
  * @event Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\DebugMethods::callMe::start
  *
  */
-class DebugMethods implements
-    CallbackConstInterface,
-    CodegenConstInterface,
-    ConnectorsConstInterface
+class DebugMethods implements CallbackConstInterface
 {
     /**
      * The 2019 version simplified much of the code, hence the configuration
@@ -155,7 +151,7 @@ class DebugMethods implements
                     ->setType(type: $this->pool->messages->getHelp(key: 'debugMethod'))
                     ->setNormal(normal: static::UNKNOWN_VALUE)
                     ->setHelpid(helpId: $methodName)
-                    ->setConnectorType(type: static::CONNECTOR_METHOD)
+                    ->setConnectorType(type: ConnectorsEnum::Method)
                     ->setConnectorParameters(params: $this->retrieveParameters(
                         reflectionMethod: $reflectionClass->getMethod(name: $methodName)
                     ))->setCodeGenType(codeGenType: CodeGenEnum::Public)
