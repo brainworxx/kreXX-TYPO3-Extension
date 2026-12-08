@@ -37,6 +37,7 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
@@ -97,7 +98,7 @@ class ThroughConstants extends AbstractCallback implements CallbackConstInterfac
                         ->setData(data: $constantValue)
                         ->setAdditional(additional: $this->retrieveAdditionalData($reflectionConstant))
                         ->setName(name: $constantName)
-                        ->setCodeGenType(codeGenType: static::CODEGEN_TYPE_PUBLIC)
+                        ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                         ->setCustomConnectorLeft(customConnectorLeft: $prefix . '::')
                 );
             }

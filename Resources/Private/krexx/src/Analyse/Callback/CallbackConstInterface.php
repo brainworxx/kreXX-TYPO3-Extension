@@ -171,7 +171,7 @@ interface CallbackConstInterface
      * Reflection of the property we are analysing.
      *
      * @deprecated
-     *   Since 7.0.0, will be removed. Nut suere why this was here in the
+     *   Since 7.0.0, will be removed. Not suere why this was here in the
      *   first place.
      *
      * @var string
@@ -193,56 +193,6 @@ interface CallbackConstInterface
      * @var string
      */
     public const PARAM_CODE_GEN_TYPE = 'codeGenType';
-
-    /**
-     * Frontend literal.
-     *
-     * @deprecated
-     *   Since 6.0.8. Will be removed.
-     *
-     * @var string
-     */
-    public const TYPE_PHP = 'PHP';
-
-    /**
-     * Frontend literal.
-     *
-     * @deprecated
-     *   Since 6.0.8. Will be removed.
-     *
-     * @var string
-     */
-    public const TYPE_FOREACH = 'foreach';
-
-    /**
-     * Frontend literal.
-     *
-     * @deprecated
-     *   Since 6.0.8. Will be removed.
-     *
-     * @var string
-     */
-    public const TYPE_CONFIG = 'config';
-
-    /**
-     * Frontend literal.
-     *
-     * @deprecated
-     *   Since 6.0.8. Will be removed.
-     *
-     * @var string
-     */
-    public const TYPE_REFLECTION = 'reflection';
-
-    /**
-     * Frontend literal.
-     *
-     * @deprecated
-     *   Since 6.0.8. Will be removed.
-     *
-     * @var string
-     */
-    public const TYPE_METHOD = ' method';
 
     /**
      * Part of the event system.

@@ -39,6 +39,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Analyse\Objects;
 
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughConstants;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
@@ -89,7 +90,7 @@ class Constants extends AbstractObjectAnalysis implements CodegenConstInterface
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp(key: 'metaConstants'))
                     ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
-                    ->setCodeGenType(codeGenType: static::CODEGEN_TYPE_META_CONSTANTS)
+                    ->setCodeGenType(codeGenType: CodeGenEnum::MetaConstants)
                     ->addParameter(name: static::PARAM_DATA, value: $listOfConstants)
                     ->addParameter(name: static::PARAM_REF, value: $ref)
                     ->injectCallback(

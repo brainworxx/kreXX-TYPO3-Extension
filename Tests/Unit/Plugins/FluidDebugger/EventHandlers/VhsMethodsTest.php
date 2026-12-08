@@ -37,6 +37,7 @@ namespace Brainworxx\Includekrexx\Tests\Unit\Plugins\FluidDebugger\EventHandlers
 
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\VhsMethods;
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Code\Codegen;
+use Brainworxx\Includekrexx\Plugins\FluidDebugger\VhsCodeGenEnum;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMethods;
 use Brainworxx\Krexx\Krexx;
@@ -97,7 +98,7 @@ class VhsMethodsTest extends AbstractHelper implements CallbackConstInterface
         /** @var \Brainworxx\Krexx\Analyse\Model[] $models */
         $models = $render->model['renderExpandableChild'];
         foreach ($models as $model) {
-            $this->assertEquals(Codegen::VHS_CALL_VIEWHELPER, $model->getCodeGenType());
+            $this->assertEquals(VhsCodeGenEnum::VhsCallViewHelper, $model->getCodeGenType());
             if ($model->getName() !== 'parameterizedMethod') {
                 $this->assertEquals([], $model->getParameters()[Codegen::PARAM_ARRAY]);
             } else {

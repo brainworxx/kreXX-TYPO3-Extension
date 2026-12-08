@@ -39,6 +39,7 @@ use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\Meta;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMetaReflections;
 use Brainworxx\Krexx\Analyse\Code\Codegen;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -150,7 +151,7 @@ class ThroughMetaTest extends AbstractHelper
             $this->throughMeta::PARAM_DATA => [
                 'Decoded json' => json_decode('{"Friday": "the 13\'th"}')
             ],
-            $this->throughMeta::PARAM_CODE_GEN_TYPE => Codegen::CODEGEN_TYPE_JSON_DECODE
+            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::JsonDecode
         ];
 
         $routeNothing = new RoutingNothing(\Krexx::$pool);
@@ -158,7 +159,7 @@ class ThroughMetaTest extends AbstractHelper
         $this->throughMeta->setParameters($fixture)->callMe();
         $model = $routeNothing->model[0];
         $this->assertCount(1, $routeNothing->model);
-        $this->assertEquals(Codegen::CODEGEN_TYPE_JSON_DECODE, $model->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::JsonDecode, $model->getCodeGenType());
     }
 
     /**
@@ -171,7 +172,7 @@ class ThroughMetaTest extends AbstractHelper
             $this->throughMeta::PARAM_DATA => [
                 'Decoded base64' => base64_decode('Base64 strings are stupid.')
             ],
-            $this->throughMeta::PARAM_CODE_GEN_TYPE => Codegen::CODEGEN_TYPE_BASE64_DECODE
+            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::Base64Decode
         ];
 
         $routeNothing = new RoutingNothing(\Krexx::$pool);
@@ -179,7 +180,7 @@ class ThroughMetaTest extends AbstractHelper
         $this->throughMeta->setParameters($fixture)->callMe();
         $model = $routeNothing->model[0];
         $this->assertCount(1, $routeNothing->model);
-        $this->assertEquals(Codegen::CODEGEN_TYPE_BASE64_DECODE, $model->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::Base64Decode, $model->getCodeGenType());
     }
 
     /**

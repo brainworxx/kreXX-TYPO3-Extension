@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers;
 
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\ConstInterface as FluidConstInterface;
+use Brainworxx\Includekrexx\Plugins\FluidDebugger\VhsCodeGenEnum;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
@@ -81,7 +82,7 @@ class VhsMethods implements EventHandlerInterface, CallbackConstInterface, Fluid
         }
 
         // Switch to VHS Viewhelper
-        $model->setCodeGenType(codeGenType: static::VHS_CALL_VIEWHELPER)
+        $model->setCodeGenType(codeGenType: VhsCodeGenEnum::VhsCallViewHelper)
             ->addParameter(name: static::PARAM_ARRAY, value:  $paramArray);
 
         return '';

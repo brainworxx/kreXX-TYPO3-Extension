@@ -48,6 +48,7 @@ use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\GetterRetriever\
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
@@ -164,7 +165,7 @@ class DynamicGetter implements
                     ->setData(data: $value)
                     ->setName(name: $key)
                     ->setConnectorType(type: static::CONNECTOR_NORMAL_PROPERTY)
-                    ->setCodeGenType(codeGenType: static::CODEGEN_TYPE_PUBLIC)
+                    ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                     ->setHelpid(helpId: 'fluidMagicGetter')
             );
         }

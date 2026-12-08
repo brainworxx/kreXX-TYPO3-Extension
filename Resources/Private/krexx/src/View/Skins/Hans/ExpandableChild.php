@@ -37,6 +37,8 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\View\Skins\Hans;
 
+use Brainworxx\Krexx\Analyse\Code\Codegen;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 
 /**
@@ -133,9 +135,9 @@ trait ExpandableChild
     protected function renderSourceButtonWithStop(string $gencode): string
     {
         if (
-            $gencode === static::CODEGEN_STOP_BIT ||
-            ($gencode === '' || $gencode === '0') ||
-            !$this->pool->codegenHandler->isCodegenAllowed()
+            $gencode === Codegen::CODEGEN_STOP_BIT
+            || empty($gencode)
+            || !$this->pool->codegenHandler->isCodegenAllowed()
         ) {
             // Remove the button marker, because here is nothing to add.
             return '';

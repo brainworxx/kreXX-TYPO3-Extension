@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Scalar\String;
 
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use stdClass;
@@ -50,9 +51,9 @@ class Json extends AbstractScalarAnalysis implements CodegenConstInterface
     /**
      * Code generation for this one is the json encoder.
      *
-     * @var string
+     * @var ?CodeGenEnum
      */
-    protected string $codeGenType = self::CODEGEN_TYPE_JSON_DECODE;
+    protected ?CodeGenEnum $codeGenType = CodeGenEnum::JsonDecode;
 
     /**
      * What the variable name says.

@@ -44,12 +44,20 @@ use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use ReflectionParameter;
 use UnitEnum;
+use WeakMap;
 
 /**
  * Code generation methods.
  */
 class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessConstInterface
 {
+    /**
+     * The equivalent of a stop bit for the code generation.
+     *
+     * @var string
+     */
+    public const CODEGEN_STOP_BIT = ';stop;';
+
     /**
      * The whitelist to decide if we are displaying type hints.
      *
@@ -82,13 +90,9 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
     /**
      * Code generation lookup table with a static instruction.
      *
-     * @var array
+     * @var WeakMap
      */
-    protected array $codegenLookup = [
-        self::CODEGEN_TYPE_META_CONSTANTS => self::CODEGEN_STOP_BIT,
-        self::CODEGEN_TYPE_JSON_DECODE => 'json_decode(;firstMarker;)',
-        self::CODEGEN_TYPE_BASE64_DECODE => 'base64_decode(;firstMarker;)'
-    ];
+    protected WeakMap $codegenLookup;
 
     /**
      * Here we count haw often the code generation was disabled.
@@ -112,6 +116,11 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
      */
     public function __construct(protected Pool $pool)
     {
+        $this->codegenLookup = $pool->createClass(classname: WeakMap::class);
+        $this->codegenLookup[CodeGenEnum::MetaConstants] = Codegen::CODEGEN_STOP_BIT;
+        $this->codegenLookup[CodeGenEnum::JsonDecode] = 'json_decode(;firstMarker;)';
+        $this->codegenLookup[CodeGenEnum::Base64Decode] = 'base64_decode(;firstMarker;)';
+
         $pool->codegenHandler = $this;
         $this->methodDeclaration = $pool->createClass(classname: MethodDeclaration::class);
     }
@@ -150,10 +159,10 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
 
         $type = $model->getCodeGenType();
         $result = '';
-        if ($type === static::CODEGEN_TYPE_PUBLIC) {
+        if ($type === CodeGenEnum::Public) {
             // Public methods, debug methods.
             $result = $this->concatenation(model: $model);
-        } elseif ($type !== static::CODEGEN_TYPE_EMPTY) {
+        } elseif ($type !== CodeGenEnum::Empty) {
             // We go for the more complicated stuff.
             $result = $this->generateComplicatedStuff(model: $model);
         }
@@ -206,7 +215,7 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
     protected function generateComplicatedStuff(Model $model): string
     {
         $type = $model->getCodeGenType();
-        if (isset($this->codegenLookup[$type])) {
+        if ($type !== null && isset($this->codegenLookup[$type])) {
             return $this->codegenLookup[$type];
         }
 
@@ -215,11 +224,11 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
 
         // And now for the more serious stuff.
         switch ($type) {
-            case static::CODEGEN_TYPE_ITERATOR_TO_ARRAY:
+            case CodeGenEnum::IteratorToArray:
                 $result = 'iterator_to_array(;firstMarker;)' . $this->concatenation(model: $model);
                 break;
 
-            case static::CODEGEN_TYPE_ARRAY_VALUES_ACCESS:
+            case CodeGenEnum::ArrayValuesAccess:
                 $result = 'array_values(;firstMarker;)[' . $model->getConnectorParameters() . ']';
                 break;
 

@@ -40,6 +40,7 @@ namespace Brainworxx\Krexx\Analyse\Scalar\String;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 
 /**
@@ -52,7 +53,7 @@ abstract class AbstractScalarAnalysis extends AbstractCallback implements Callba
      *
      * @var string
      */
-    protected string $codeGenType = '';
+    protected ?CodeGenEnum $codeGenType = null;
 
     /**
      * Classname that renders the data.

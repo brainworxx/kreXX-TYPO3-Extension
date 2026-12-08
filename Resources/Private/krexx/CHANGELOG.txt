@@ -30,6 +30,7 @@
 - Change: Major clean-up / refactoring of the TypeScript code.
 - Change: Clean-up / refactoring of the getter analysis.
 - Change: Display class attributes only when they are not empty.
+- Change: Use enums for the code generation types instead of constants.
 
 6.1.1
 - Updated to PHP 8.6.

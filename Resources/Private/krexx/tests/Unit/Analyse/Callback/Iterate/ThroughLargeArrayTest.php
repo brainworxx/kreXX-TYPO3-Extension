@@ -37,6 +37,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughLargeArray;
 use Brainworxx\Krexx\Analyse\Code\Codegen;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Service\Factory\Event;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Tests\Helpers\RenderNothing;
@@ -137,19 +138,19 @@ class ThroughLargeArrayTest extends AbstractHelper
 
         // Test multiline generation
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_PUBLIC,
+            CodeGenEnum::Public,
             $this->routingMock->model[0]->getCodeGenType()
         );
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_PUBLIC,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_PUBLIC,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_PUBLIC,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getCodeGenType()
         );
 
@@ -177,15 +178,15 @@ class ThroughLargeArrayTest extends AbstractHelper
 
         // Test multiline generation
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_ITERATOR_TO_ARRAY,
+            CodeGenEnum::IteratorToArray,
             $this->routingMock->model[0]->getCodeGenType()
         );
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_ITERATOR_TO_ARRAY,
+            CodeGenEnum::IteratorToArray,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_ITERATOR_TO_ARRAY,
+            CodeGenEnum::IteratorToArray,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getCodeGenType()
         );
 

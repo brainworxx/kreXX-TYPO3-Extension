@@ -40,6 +40,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Comment\Comment;
@@ -216,7 +217,7 @@ class ThroughProperties extends AbstractCallback implements
                 refProperty: $refProperty,
                 ref: $this->parameters[static::PARAM_REF]
             ))->setConnectorType(type: $this->retrieveConnector(refProperty: $refProperty))
-            ->setCodeGenType(codeGenType: $refProperty->isPublic() ? static::CODEGEN_TYPE_PUBLIC : '');
+            ->setCodeGenType(codeGenType: $refProperty->isPublic() ? CodeGenEnum::Public : null);
     }
 
     /**

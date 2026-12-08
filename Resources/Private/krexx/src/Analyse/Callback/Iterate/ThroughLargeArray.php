@@ -40,6 +40,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
@@ -91,7 +92,7 @@ class ThroughLargeArray extends AbstractCallback implements
             /** @var Model $model */
             $model = $this->pool->createClass(classname: Model::class)->setCodeGenType(
                 codeGenType: $this->parameters[static::PARAM_MULTILINE] ?
-                    static::CODEGEN_TYPE_ITERATOR_TO_ARRAY : static::CODEGEN_TYPE_PUBLIC
+                    CodeGenEnum::IteratorToArray : CodeGenEnum::Public
             );
 
             // Handling string keys of the array.

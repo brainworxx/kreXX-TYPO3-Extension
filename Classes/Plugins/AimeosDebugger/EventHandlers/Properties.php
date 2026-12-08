@@ -47,6 +47,7 @@ use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughProperties;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\EventHandlerInterface;
@@ -176,7 +177,7 @@ class Properties extends AbstractAimeosHelper implements
                     ->setData(data: $value)
                     ->setName(name: $key)
                     ->setConnectorType(type: $connectorType)
-                    ->setCodegenType(codeGenType: static::CODEGEN_TYPE_PUBLIC)
+                    ->setCodegenType(codeGenType: CodeGenEnum::Public)
                     ->addJsonHint(hint: $this->pool->messages->getHelp(key: 'aimeosMagicProp'))
             );
         }

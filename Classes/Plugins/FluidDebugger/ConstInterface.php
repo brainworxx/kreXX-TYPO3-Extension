@@ -52,6 +52,9 @@ interface ConstInterface
     /**
      * Constant identifier for the multiline code generation for fluid
      *
+     * @deprecated
+     *   Since 7.0.0, use VhsCodeGenEnum::VhsCallViewHelper instead.
+     *
      * @var string
      */
     public const VHS_CALL_VIEWHELPER = 'vhsCallViewhelper';

@@ -39,6 +39,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Analyse\Objects;
 
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Debug;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Config\ConfigConstInterface;
@@ -102,7 +103,7 @@ class DebugMethods extends AbstractObjectAnalysis implements
                         model: $this->pool->createClass(classname: Model::class)
                             ->setName(name: $funcName)
                             ->setType(type: $this->pool->messages->getHelp(key: 'debugMethod'))
-                            ->setCodeGenType(codeGenType: static::CODEGEN_TYPE_PUBLIC)
+                            ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                             ->setNormal(normal: static::UNKNOWN_VALUE)
                             ->setHelpid(helpId: $funcName)
                             ->setConnectorType(type: static::CONNECTOR_METHOD)

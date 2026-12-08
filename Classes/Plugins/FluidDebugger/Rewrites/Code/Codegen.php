@@ -38,7 +38,9 @@ declare(strict_types=1);
 namespace Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Code;
 
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\ConstInterface;
+use Brainworxx\Includekrexx\Plugins\FluidDebugger\VhsCodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\Codegen as OrgCodegen;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 
@@ -90,7 +92,7 @@ class Codegen extends OrgCodegen implements ConstInterface, ProcessConstInterfac
             $model->setName(name: 'properties');
         } elseif ($this->isUnknownType(model: $model)) {
             return static::UNKNOWN_VALUE;
-        } elseif ($model->getCodeGenType() === static::VHS_CALL_VIEWHELPER) {
+        } elseif ($model->getCodeGenType() === VhsCodeGenEnum::VhsCallViewHelper) {
             // Check for VHS values.
             return $this->generateVhsCall(model: $model);
         }
@@ -119,11 +121,11 @@ class Codegen extends OrgCodegen implements ConstInterface, ProcessConstInterfac
         // only be visible inside the viewhelper scope. And adding a
         // {v:variable.set()} inside that scope would make the code generation
         // really complicated.
-        $isIteratorToArray = $model->getCodeGenType() === static::CODEGEN_TYPE_ITERATOR_TO_ARRAY;
+        $isIteratorToArray = $model->getCodeGenType() === CodeGenEnum::IteratorToArray;
         // There is no JSON decoding in native fluid, but in VHS.
         // Again, adding a {v:format.json.decode()} inside the scope of the new
         // variable would make the code generation really complicated.
-        $isJsonDecode = $model->getCodeGenType() === static::CODEGEN_TYPE_JSON_DECODE;
+        $isJsonDecode = $model->getCodeGenType() === CodeGenEnum::JsonDecode;
 
         return $isNotReachable || $isDebugMethod || $isIteratorToArray || $isJsonDecode;
     }

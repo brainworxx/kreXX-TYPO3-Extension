@@ -40,6 +40,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Comment\Methods;
@@ -143,7 +144,7 @@ class ThroughMethods extends AbstractCallback implements
                     ) . $messages->getHelp('methodType'))
                     ->setConnectorType(type: $this->retrieveConnectorType(reflectionMethod: $refMethod))
                     ->addParameter(name: static::PARAM_DATA, value: $methodData)
-                    ->setCodeGenType(codeGenType: $refMethod->isPublic() ? static::CODEGEN_TYPE_PUBLIC : '')
+                    ->setCodeGenType(codeGenType: $refMethod->isPublic() ? CodeGenEnum::Public : null)
                     ->setReturnType(returnType: $methodData[$this->pool->messages->getHelp(key: 'metaReturnType')])
                     ->injectCallback(object: $this->pool->createClass(classname: ThroughMeta::class))
             ));

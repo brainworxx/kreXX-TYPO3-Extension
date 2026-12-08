@@ -39,6 +39,9 @@ namespace Brainworxx\Krexx\Analyse\Code;
 
 /**
  * Constants for the code generation.
+ *
+ * @deprecated
+ *   Since 7.0.0, will be removed. Use the CodeGenEnum instead.
  */
 interface CodegenConstInterface
 {

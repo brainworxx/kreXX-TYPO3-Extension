@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Analyse\Scalar\String;
 
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
 
@@ -46,7 +47,7 @@ class Base64 extends AbstractScalarAnalysis implements CodegenConstInterface
      *
      * @var string
      */
-    protected string $codeGenType = self::CODEGEN_TYPE_BASE64_DECODE;
+    protected ?CodeGenEnum $codeGenType = CodeGenEnum::Base64Decode;
 
     /**
      * The decoded string.

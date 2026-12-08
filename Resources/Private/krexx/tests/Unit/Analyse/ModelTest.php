@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Tests\Unit\Analyse;
 
 use Brainworxx\Krexx\Analyse\Code\Codegen;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\Connectors;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -557,10 +558,10 @@ class ModelTest extends AbstractHelper
      */
     public function testSetCodeGenType(): void
     {
-        $data = 'some constant';
+        $data = CodeGenEnum::MetaConstants;
 
         $this->assertEquals($this->model, $this->model->setCodeGenType($data));
-        $this->model->setCodeGenType('');
+        $this->model->setCodeGenType(null);
         $this->assertEquals($data, $this->model->getCodeGenType(), 'The value must not get overwritten');
     }
 
@@ -569,10 +570,10 @@ class ModelTest extends AbstractHelper
      */
     public function testGetCodeGenType(): void
     {
-        $data = 'Another constant';
+        $data = CodeGenEnum::JsonDecode;
 
         $this->assertEquals(
-            Codegen::CODEGEN_TYPE_EMPTY,
+            CodeGenEnum::Empty,
             $this->model->getCodeGenType(),
             'Nothing was set so far. Fallback to empty.'
         );
@@ -585,7 +586,7 @@ class ModelTest extends AbstractHelper
         );
 
         $this->model->setCodeGenType($data);
-        $this->assertEquals($data, $this->model->getCodeGenType(), 'Standard handling.');
+        $this->assertEquals(CodeGenEnum::JsonDecode, $this->model->getCodeGenType(), 'Standard handling.');
     }
 
     /**

@@ -41,6 +41,7 @@ use Brainworxx\Includekrexx\Tests\Unit\Plugins\AimeosDebugger\AimeosTestTrait;
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Objects\PublicProperties;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Factory\Event;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
@@ -123,7 +124,7 @@ class PropertiesTest extends AbstractHelper
             $this->assertEquals($data, $models[$count]->getData());
             $this->assertEquals('->{\'', $models[$count]->getConnectorLeft());
             $this->assertEquals('\'}', $models[$count]->getConnectorRight());
-            $this->assertEquals(CodegenConstInterface::CODEGEN_TYPE_PUBLIC, $models[$count]->getCodeGenType());
+            $this->assertEquals(CodeGenEnum::Public, $models[$count]->getCodeGenType());
             ++$count;
         }
 
@@ -133,7 +134,7 @@ class PropertiesTest extends AbstractHelper
             $this->assertEquals($dynamicValue, $models[$count]->getData());
             $this->assertEquals('->', $models[$count]->getConnectorLeft());
             $this->assertEquals('', $models[$count]->getConnectorRight());
-            $this->assertEquals(CodegenConstInterface::CODEGEN_TYPE_PUBLIC, $models[$count]->getCodeGenType());
+            $this->assertEquals(CodeGenEnum::Public, $models[$count]->getCodeGenType());
         }
     }
 
@@ -182,6 +183,6 @@ class PropertiesTest extends AbstractHelper
         $this->assertEquals($dynamicValue, $model->getData());
         $this->assertEquals('->', $model->getConnectorLeft());
         $this->assertEquals('', $model->getConnectorRight());
-        $this->assertEquals(CodegenConstInterface::CODEGEN_TYPE_PUBLIC, $model->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::Public, $model->getCodeGenType());
     }
 }

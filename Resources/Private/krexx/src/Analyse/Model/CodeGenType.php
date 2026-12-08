@@ -37,6 +37,8 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Model;
 
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnumInterface;
 use Brainworxx\Krexx\Analyse\Model;
 
 /**
@@ -47,27 +49,27 @@ trait CodeGenType
     /**
      * The code generation type.
      *
-     * @var string
+     * @var ?CodeGenEnumInterface
      */
-    protected string $codeGenType = '';
+    protected ?CodeGenEnumInterface $codeGenType = null;
 
     /**
      * Getter for the code generation type.
      *
-     * @return string
+     * @return \Brainworxx\Krexx\Analyse\Code\CodeGenEnumInterface|null
      *   The string, representing the type.
      */
-    public function getCodeGenType(): string
+    public function getCodeGenType(): ?CodeGenEnumInterface
     {
         if (
-            $this->codeGenType === '' &&
+            empty($this->codeGenType) &&
             $this->getConnectorLeft() === '' &&
             $this->getConnectorRight() === ''
         ) {
             // No connectors, no nothing.
             // Normal meta stuff.
             // We will ignore this one.
-            return static::CODEGEN_TYPE_EMPTY;
+            return CodeGenEnum::Empty;
         }
 
         return $this->codeGenType;
@@ -76,15 +78,15 @@ trait CodeGenType
     /**
      * Setter for the code generation type
      *
-     * @param string $codeGenType
+     * @param ?CodeGenEnum $codeGenType
      *   The string, representing the type.
      *
      * @return Model
      *   For chaining.
      */
-    public function setCodeGenType(string $codeGenType): Model
+    public function setCodeGenType(?CodeGenEnumInterface $codeGenType): Model
     {
-        if ($codeGenType !== '') {
+        if ($codeGenType !== null) {
             $this->codeGenType = $codeGenType;
         }
 

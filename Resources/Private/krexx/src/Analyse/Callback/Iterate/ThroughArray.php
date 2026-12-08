@@ -40,6 +40,7 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
@@ -80,7 +81,7 @@ class ThroughArray extends AbstractCallback implements
 
         // Are we dealing with multiline code generation?
         $multilineCodeGen = $this->parameters[static::PARAM_MULTILINE] ?
-            static::CODEGEN_TYPE_ITERATOR_TO_ARRAY : static::CODEGEN_TYPE_PUBLIC;
+            CodeGenEnum::IteratorToArray : CodeGenEnum::Public;
 
         $array = $this->parameters[static::PARAM_DATA];
         // Iterate through.
@@ -107,7 +108,7 @@ class ThroughArray extends AbstractCallback implements
      * @return Model
      *   The prepared model.
      */
-    protected function prepareModel(int|string $key, mixed $value, string $multilineCodeGen): Model
+    protected function prepareModel(int|string $key, mixed $value, ?CodeGenEnum $multilineCodeGen): Model
     {
         /** @var Model $model */
         $model = $this->pool

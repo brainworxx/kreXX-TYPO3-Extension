@@ -36,6 +36,8 @@
 namespace Brainworxx\Includekrexx\Tests\Unit\Plugins\FluidDebugger\Rewrites\Code;
 
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\Rewrites\Code\Codegen;
+use Brainworxx\Includekrexx\Plugins\FluidDebugger\VhsCodeGenEnum;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Krexx;
@@ -91,7 +93,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('bluRay');
-        $model->setCodeGenType($codeGen::VHS_CALL_VIEWHELPER);
+        $model->setCodeGenType(VhsCodeGenEnum::VhsCallViewHelper);
         $fixture = [
             'play' => 'dvd',
             'stop' => 'HD',
@@ -108,7 +110,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('webem');
-        $model->setCodeGenType($codeGen::VHS_CALL_VIEWHELPER);
+        $model->setCodeGenType(VhsCodeGenEnum::VhsCallViewHelper);
         $model->addParameter(Codegen::PARAM_ARRAY, []);
         $this->assertEquals(
             ' -> v:call(method: \'webem\')',
@@ -139,7 +141,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('somIteratorClass');
-        $model->setCodeGenType(Codegen::CODEGEN_TYPE_ITERATOR_TO_ARRAY);
+        $model->setCodeGenType(CodeGenEnum::IteratorToArray);
         $this->assertEquals($codeGen::UNKNOWN_VALUE, $codeGen->generateSource($model));
 
         // Json deconding, which also does not exist.
@@ -147,7 +149,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('somIteratorClass');
-        $model->setCodeGenType(Codegen::CODEGEN_TYPE_JSON_DECODE);
+        $model->setCodeGenType(CodeGenEnum::JsonDecode);
         $this->assertEquals($codeGen::UNKNOWN_VALUE, $codeGen->generateSource($model));
 
         // And finally, some normal generation.
