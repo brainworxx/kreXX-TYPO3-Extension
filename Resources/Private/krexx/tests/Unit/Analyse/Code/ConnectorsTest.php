@@ -47,6 +47,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Connectors::class, 'getConnectorRight')]
 #[CoversMethod(Connectors::class, 'setCustomConnectorLeft')]
 #[CoversMethod(Connectors::class, 'getLanguage')]
+#[CoversMethod(Connectors::class, '__construct')]
 class ConnectorsTest extends AbstractHelper
 {
     public const  TEST_STRING = 'test me';
