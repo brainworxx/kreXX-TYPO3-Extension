@@ -238,7 +238,7 @@ class Kdt {
   }
 
   /**
-   * Wrapper to parse a json, without the danger of an error.
+   * Wrapper to parse a JSON, without the danger of an error.
    *
    * @param {string} string
    * @returns {Object|boolean}

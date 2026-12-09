@@ -142,7 +142,7 @@ class Encoding
     }
 
     /**
-     * Sanitizes a string, by completely encoding it.
+     * Sanitises a string, by completely encoding it.
      *
      * Should work with mixed encoding.
      *
@@ -167,7 +167,7 @@ class Encoding
             return $this->pool->messages->getHelp(key: 'stringTooLargeNormal');
         }
 
-        // Initialize the encoding configuration.
+        // Initialise the encoding configuration.
         if ($code) {
             // We are encoding @, because we need them for our chunks.
             // The { are needed in the marker of the skin.

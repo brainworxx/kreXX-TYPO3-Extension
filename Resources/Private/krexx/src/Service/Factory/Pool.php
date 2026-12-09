@@ -162,7 +162,7 @@ class Pool extends AbstractFactory
     protected int $processId;
 
     /**
-     * Initializes all needed classes.
+     * Initialises all needed classes.
      *
      * @param string[] $rewrite
      *   The rewrites we are using for the classes.
@@ -173,29 +173,29 @@ class Pool extends AbstractFactory
 
         $this->rewrite = $rewrite;
 
-        // Initializes the file service.
+        // Initialises the file service.
         $this->createClass(classname: File::class);
-        // Initializes the messages.
+        // Initialises the messages.
         $this->createClass(classname: Messages::class);
-        // Initialize the encoding service.
+        // Initialise the encoding service.
         $this->createClass(classname: Encoding::class);
         // Initializes the configuration.
         $this->createClass(classname: Config::class);
-        // Initialize the emergency handler.
+        // Initialise the emergency handler.
         $this->createClass(classname: Emergency::class);
-        // Initialize the recursionHandler.
+        // Initialise the recursionHandler.
         $this->createClass(classname: Recursion::class);
-        // Initialize the code generation.
+        // Initialise the code generation.
         $this->createClass(classname: Codegen::class);
-        // Initializes the chunks' handler.
+        // Initialises the chunks' handler.
         $this->createClass(classname: Chunks::class);
-        // Initializes the scope analysis.
+        // Initialises the scope analysis.
         $this->createClass(classname: Scope::class);
-        // Initializes the routing.
+        // Initialises the routing.
         $this->createClass(classname: Routing::class);
-        // Initialize the event handler.
+        // Initialise the event handler.
         $this->createClass(classname: Event::class);
-        // Initializes the render class.
+        // Initialises the render class.
         $this->createClass(classname: $this->config->getSkinClass());
         // Create the registry
         $this->createClass(classname: Registry::class);
@@ -249,7 +249,7 @@ class Pool extends AbstractFactory
         // the content of classes might change with another run.
         $this->createClass(classname: Recursion::class);
 
-        // Initialize the code generation.
+        // Initialise the code generation.
         $this->createClass(classname: Codegen::class);
         $this->createClass(classname: Scope::class);
 
@@ -263,7 +263,7 @@ class Pool extends AbstractFactory
             $this->processId = getmypid();
         }
 
-        // We also initialize emergency handler timer.
+        // We also initialise emergency handler timer.
         $this->emergencyHandler->initTimer();
     }
 }

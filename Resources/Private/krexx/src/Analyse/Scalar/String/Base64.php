@@ -42,9 +42,9 @@ use Brainworxx\Krexx\Service\Factory\Pool;
 class Base64 extends AbstractScalarAnalysis
 {
     /**
-     * Code generation for this one is the json encoder.
+     * Code generation for this one is the JSON encoder.
      *
-     * @var string
+     * @var ?CodeGenEnum
      */
     protected ?CodeGenEnum $codeGenType = CodeGenEnum::Base64Decode;
 
@@ -109,7 +109,7 @@ class Base64 extends AbstractScalarAnalysis
     }
 
     /**
-     * Add the decoded json and a pretty-print-json to the output.
+     * Add the decoded JSON and a pretty-print-json to the output.
      *
      * @return string[]
      *   The array for the meta callback.

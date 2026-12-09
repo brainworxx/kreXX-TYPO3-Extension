@@ -122,15 +122,15 @@ class Krexx
     /**
      * Starts the analysis of a variable.
      *
-     * @api
-     *
      * @param mixed $data
      *   The variable we want to analyse.
-     * @param string|null $title
+     * @param string|int|float|null $title
      *   An optional title for the analysis.
      *
      * @return mixed
      *   Return the original analysis value.
+     * @api
+     *
      */
     public static function open(mixed $data = null, null|string|int|float $title = null): mixed
     {

@@ -70,7 +70,7 @@ class Xml extends AbstractScalarAnalysis
     protected DOMDocument $DOMDocument;
 
     /**
-     * Inject the pool, initialize the parser.
+     * Inject the pool, initialise the parser.
      *
      * @param Pool $pool
      */
@@ -107,7 +107,7 @@ class Xml extends AbstractScalarAnalysis
         $metaStuff = $model->getJson();
         $mimeType = $this->pool->messages->getHelp(key: 'metaMimeTypeString');
         if (empty($metaStuff[$mimeType]) || !str_contains(haystack: $metaStuff[$mimeType], needle: 'xml;')) {
-            // Was not identified as xml before.
+            // Was not identified as XML before.
             // Early return.
             return false;
         }
@@ -118,7 +118,7 @@ class Xml extends AbstractScalarAnalysis
         $this->DOMDocument->loadXML(source: $string);
         restore_error_handler();
 
-        if ($this->error !== '' && $this->error !== '0') {
+        if ($this->error !== '') {
             $model->addToJson(key: $this->pool->messages->getHelp(key: 'xmlError'), value: $this->error);
             return false;
         }
@@ -133,6 +133,7 @@ class Xml extends AbstractScalarAnalysis
      * Generate the metadata from the XML-
      *
      * @return array
+     * @throws \DOMException
      */
     protected function handle(): array
     {

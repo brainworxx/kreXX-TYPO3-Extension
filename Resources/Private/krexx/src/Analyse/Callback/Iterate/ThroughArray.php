@@ -99,7 +99,7 @@ class ThroughArray extends AbstractCallback implements
      *   A current key.
      * @param mixed $value
      *   The value of that key that we are analysing
-     * @param string $multilineCodeGen
+     * @param \Brainworxx\Krexx\Analyse\Code\CodeGenEnum|null $multilineCodeGen
      *   The prepared code generation.
      *
      * @return Model

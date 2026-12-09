@@ -46,7 +46,7 @@ use Brainworxx\Krexx\Service\Factory\Pool;
 class Cleanup implements ConfigConstInterface
 {
     /**
-     * We only do a chunks cleanup once.
+     * We only do a chunks clean-up once.
      *
      * @var bool
      */
@@ -74,7 +74,7 @@ class Cleanup implements ConfigConstInterface
             return $this;
         }
 
-        // Cleanup old logfiles to prevent an overflow.
+        // Clean-up old logfiles to prevent an overflow.
         $logList = glob(pattern: $this->pool->config->getLogDir() . '*.Krexx.html');
         if ($logList === [] || $logList === false) {
             return $this;

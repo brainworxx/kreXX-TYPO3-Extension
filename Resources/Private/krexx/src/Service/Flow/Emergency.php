@@ -264,7 +264,7 @@ class Emergency implements ConfigConstInterface
     }
 
     /**
-     * Initialize the timer.
+     * Initialise the timer.
      *
      * When a certain time has passed, kreXX will use an emergency break to
      * prevent too large output (or no output at all (WSOD)).

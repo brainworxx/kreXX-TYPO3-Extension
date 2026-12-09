@@ -33,7 +33,7 @@
 
 class Draxx {
   /**
-   * The selector, where we initialize the draXX
+   * The selector, where we initialise the draXX
    *
    * @var {string}
    */

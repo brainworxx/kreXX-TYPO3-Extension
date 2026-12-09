@@ -38,8 +38,6 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Getter;
 
 use Brainworxx\Krexx\Service\Factory\Pool;
-use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
-use ReflectionMethod;
 use ReflectionProperty;
 
 abstract class AbstractGetter implements GetterInterface

@@ -78,7 +78,7 @@ trait Help
         // We have at least something to display here.
         $helpContent = '';
 
-        // Add the stuff from the json after the help text, if any.
+        // Add the stuff from the JSON after the help text, if any.
         foreach ($data as $title => $text) {
             $helpContent .= str_replace(
                 search: $this->markerHelpRow,

@@ -37,9 +37,11 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Declaration;
 
+use PropertyHookType;
 use ReflectionClass;
 use ReflectionProperty;
 use Reflector;
+use Throwable;
 
 class PropertyDeclaration extends AbstractDeclaration
 {
@@ -54,9 +56,9 @@ class PropertyDeclaration extends AbstractDeclaration
     public function retrievePropertyHookWording(ReflectionProperty $refProperty): string
     {
         try {
-            $set = $refProperty->getHook(\PropertyHookType::Set);
-            $get = $refProperty->getHook(\PropertyHookType::Get);
-        } catch (\Throwable) {
+            $set = $refProperty->getHook(PropertyHookType::Set);
+            $get = $refProperty->getHook(PropertyHookType::Get);
+        } catch (Throwable) {
             // We cannot retrieve the property hook.
             // Just skip it.
             return '';

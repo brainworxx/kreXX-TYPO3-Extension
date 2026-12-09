@@ -221,10 +221,9 @@ class Messages
      */
     public function getTsTranslations(): string
     {
-        $translations = [];
-        foreach ($this->helpArray as $key => $value) {
-            $translations[$key] = $value;
-        }
+        $translations = array_map(function ($value) {
+            return $value;
+        }, $this->helpArray);
 
         return htmlspecialchars(json_encode($translations));
 

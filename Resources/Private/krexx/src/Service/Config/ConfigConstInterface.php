@@ -92,7 +92,7 @@ interface ConfigConstInterface
     public const SECTION_OUTPUT = 'output';
 
     /**
-     * Array key. Contains the config of the behavior section.
+     * Array key. Contains the config of the behaviour section.
      *
      * @var string
      */

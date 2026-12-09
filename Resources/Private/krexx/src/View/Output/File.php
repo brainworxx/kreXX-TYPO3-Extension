@@ -43,7 +43,7 @@ namespace Brainworxx\Krexx\View\Output;
 class File extends AbstractOutput
 {
     /**
-     * Run the cleanup service.
+     * Run the clean-up service.
      */
     protected function destruct(): void
     {

@@ -63,7 +63,7 @@ class DumpController extends AbstractController implements BacktraceConstInterfa
      * @return $this
      *   Return $this for chaining.
      */
-    public function dumpAction(mixed &$data, string $message = '', string $level = 'debug'): DumpController
+    public function dumpAction(mixed $data, string $message = '', string $level = 'debug'): DumpController
     {
         if ($this->pool->emergencyHandler->checkMaxCall()) {
             // Called too often, we might get into trouble here!

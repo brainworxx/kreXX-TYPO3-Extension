@@ -80,7 +80,7 @@ abstract class AbstractOutput
     }
 
     /**
-     * Cleanup stuff, after all is said and done.
+     * Clean-up stuff, after all is said and done.
      */
     protected function destruct(): void
     {

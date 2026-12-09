@@ -102,7 +102,7 @@ class ThroughGetter extends AbstractCallback implements CallbackConstInterface {
     protected MethodDeclaration $methodDeclaration;
 
     /**
-     * Injects the pool and initializes the comment analysis.
+     * Injects the pool and initialises the comment analysis.
      *
      * @param Pool $pool
      */
@@ -221,28 +221,21 @@ class ThroughGetter extends AbstractCallback implements CallbackConstInterface {
         /** @var ReflectionClass $reflectionClass */
         $reflectionClass = $this->parameters[static::PARAM_REF];
         $currentPrefix = $this->parameters[static::CURRENT_PREFIX];
+        /** @var GetterRouting $routing */
         $routing = $this->pool->createClass(classname: GetterRouting::class);
-        $routing->retrieveIt(
+        $result = $routing->retrieveIt(
             reflectionMethod: $reflectionMethod,
             reflectionClass: $reflectionClass,
             currentPrefix: $currentPrefix
         );
         if ($routing->hasResult()) {
             $this->prepareParameters(
-                value: $routing->retrieveIt(
-                    reflectionMethod: $reflectionMethod,
-                    reflectionClass: $reflectionClass,
-                    currentPrefix: $currentPrefix
-                ),
+                value: $result,
                 reflectionMethod: $reflectionMethod
             );
             $this->prepareModel(
                 model: $model,
-                value: $routing->retrieveIt(
-                    reflectionMethod: $reflectionMethod,
-                    reflectionClass: $reflectionClass,
-                    currentPrefix: $currentPrefix
-                )
+                value: $result
             );
         }
 

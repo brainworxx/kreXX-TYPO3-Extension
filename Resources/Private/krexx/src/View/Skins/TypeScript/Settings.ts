@@ -70,13 +70,13 @@ class Settings {
   }
 
   /**
-   * Adds the value from a html element to the local cookie settings.
+   * Adds the value from a HTML element to the local cookie settings.
    *
    * @event change
    * @param {Event} event
    */
   public set = (event: Event): void => {
-    // Prevents the default event behavior (ie: click).
+    // Prevents the default event behaviour (ie: click).
     event.preventDefault();
     // Prevents the event from propagating (ie: "bubbling").
     event.stopPropagation();

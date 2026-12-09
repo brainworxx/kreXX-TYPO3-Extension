@@ -176,8 +176,6 @@ class Getter extends AbstractObjectAnalysis
 
         // Sort them.
         usort(array: $methodList, callback: [$this, static::REFLECTION_SORTING]);
-
-        /** @var \ReflectionMethod $method */
         foreach ($methodList as $method) {
             $this->populateGetterLists(method: $method, ref: $ref);
         }

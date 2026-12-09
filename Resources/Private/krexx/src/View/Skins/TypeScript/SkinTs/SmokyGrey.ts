@@ -74,7 +74,7 @@ class SmokyGrey extends Hans {
   }
 
   /**
-   * Initialize the draggable.
+   * Initialise the draggable.
    */
   protected initDraxx = (): void => {
     this.draxx = new Draxx('.kwrapper', '.khandle', function () {
@@ -125,7 +125,7 @@ class SmokyGrey extends Hans {
       const wrapper: HTMLElement = (kdt.getParents(element, '.kwrapper')[0] as HTMLElement);
       if (typeof wrapper === 'undefined') {
         // This only happens, when we are facing a recursion. There is no
-        // additional json data, anyway.
+        // additional JSON data, anyway.
         return;
       }
 

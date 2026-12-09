@@ -63,7 +63,7 @@ class CheckOutput
     /**
      * Check for an ajax request.
      *
-     * Appending stuff after an ajax request will most likely cause a js error.
+     * Appending stuff after an ajax request will most likely cause a JS error.
      * But there are moments when you actually want to do this.
      *
      * @return bool
@@ -96,7 +96,7 @@ class CheckOutput
      */
     public function isOutputHtml(): bool
     {
-        // When we have dispatched a PDF or Json, the browser will not be
+        // When we have dispatched a PDF or JSON, the browser will not be
         // able to render the HTML output correctly.
         foreach (headers_list() as $header) {
             $header = strtolower(string: $header);
@@ -104,7 +104,7 @@ class CheckOutput
                 str_contains(haystack: $header, needle: 'content-type')
                 && !str_contains(haystack: $header, needle: 'html')
             ) {
-                // We do have none html content type.
+                // We do have none HTML content type.
                 return false;
             }
         }

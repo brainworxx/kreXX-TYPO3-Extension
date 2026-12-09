@@ -122,7 +122,7 @@ class SearchEventBinder {
    * @event keyUp
    */
   public searchfieldReturn = (event: KeyboardEvent): void => {
-    // Prevents the default event behavior (ie: click).
+    // Prevents the default event behaviour (ie: click).
     event.preventDefault();
     // Prevents the event from propagating (ie: "bubbling").
     event.stopPropagation();

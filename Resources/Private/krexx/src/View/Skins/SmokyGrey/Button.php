@@ -57,7 +57,7 @@ trait Button
      */
     public function renderButton(Model $model): string
     {
-        // Prepare the json. Not much do display for form elements.
+        // Prepare the JSON. Not much do display for form elements.
         return str_replace(
             search: $this->markerSingleButton,
             replace: [

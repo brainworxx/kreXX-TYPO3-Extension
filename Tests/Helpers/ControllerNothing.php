@@ -69,7 +69,7 @@ class ControllerNothing extends DumpController
      * @param string $level
      * @return \Brainworxx\Krexx\Controller\DumpController
      */
-    public function dumpAction(&$data, string $message = '', string $level = 'debug'): DumpController
+    public function dumpAction($data, string $message = '', string $level = 'debug'): DumpController
     {
         static::$data[static::$count] = $data;
         static::$message[static::$count] = $message;

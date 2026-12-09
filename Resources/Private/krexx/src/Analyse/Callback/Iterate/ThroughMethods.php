@@ -187,7 +187,7 @@ class ThroughMethods extends AbstractCallback implements CallbackConstInterface
      * @param \ReflectionMethod $reflectionMethod
      *   The reflection method.
      *
-     * @return string
+     * @return \Brainworxx\Krexx\Analyse\Code\ConnectorsEnumInterface
      *   The connector type,
      */
     protected function retrieveConnectorType(ReflectionMethod $reflectionMethod): ConnectorsEnumInterface

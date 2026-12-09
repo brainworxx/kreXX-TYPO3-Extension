@@ -172,10 +172,10 @@ abstract class AbstractController implements ConfigConstInterface
         }
         static::$jsCssSend[$this->destination . getmypid()] = true;
 
-        // Adding the js to the output.
+        // Adding the JS to the output.
         $skinDirectory = $this->pool->config->getSkinDirectory();
         if ($this->pool->fileService->fileIsReadable(filePath: KREXX_DIR . 'resources/jsLibs/kdt.min.js')) {
-            // The js works only if everything is minified.
+            // The JS works only if everything is minified.
             $jsCode = $this->pool->fileService->getFileContents(filePath: KREXX_DIR . 'resources/jsLibs/kdt.min.js') .
                 $this->pool->fileService->getFileContents(filePath: $skinDirectory . 'krexx.min.js');
         } else {
@@ -183,7 +183,7 @@ abstract class AbstractController implements ConfigConstInterface
                 $this->pool->fileService->getFileContents(filePath: $skinDirectory . 'krexx.js');
         }
 
-        // Get the css file.
+        // Get the CSS file.
         if ($this->pool->fileService->fileIsReadable(filePath: $skinDirectory . 'skin.min.css')) {
             $css = $this->pool->fileService->getFileContents(filePath: $skinDirectory . 'skin.min.css');
         } else {

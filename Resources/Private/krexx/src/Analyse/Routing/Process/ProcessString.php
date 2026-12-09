@@ -85,7 +85,7 @@ class ProcessString extends AbstractRouting implements
     protected int $bufferInfoThreshold = 20;
 
     /**
-     * Inject the pool and initialize the buffer-info class.
+     * Inject the pool and initialise the buffer-info class.
      *
      * @param Pool $pool
      */

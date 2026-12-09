@@ -39,7 +39,6 @@ namespace Brainworxx\Krexx\Analyse\Scalar\String;
 
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Factory\Pool;
-use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Throwable;
 use ReflectionException;
 
@@ -102,7 +101,7 @@ class ClassName extends AbstractScalarAnalysis
     }
 
     /**
-     * Add the decoded json and a pretty-print-json to the output.
+     * Add the decoded JSON and a pretty-print-json to the output.
      *
      * @return string[]
      *   The array for the meta callback.

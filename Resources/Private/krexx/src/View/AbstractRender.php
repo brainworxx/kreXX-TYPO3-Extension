@@ -46,14 +46,14 @@ use Brainworxx\Krexx\Service\Factory\Pool;
 abstract class AbstractRender implements RenderInterface
 {
     /**
-     * Css class name.
+     * CSS class name.
      *
      * @var string
      */
     protected const STYLE_HIDDEN = 'khidden';
 
     /**
-     * Css class name.
+     * CSS class name.
      *
      * @var string
      */
@@ -125,7 +125,7 @@ abstract class AbstractRender implements RenderInterface
     }
 
     /**
-     * Retrieve the css type classes form the model.
+     * Retrieve the CSS type classes form the model.
      *
      * @param Model $model
      *   The model.

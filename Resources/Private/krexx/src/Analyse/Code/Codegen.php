@@ -109,7 +109,7 @@ class Codegen implements CallbackConstInterface, ProcessConstInterface
     protected int $disableCount = 0;
 
     /**
-     * Initializes the code generation.
+     * Initialises the code generation.
      *
      * @param Pool $pool
      *   The pool, where we store the classes we need.

@@ -303,7 +303,7 @@ class Config extends Fallback
     }
 
      /**
-     * Get the path to the skin html files.
+     * Get the path to the skin HTML files.
      *
      * @return string
      */

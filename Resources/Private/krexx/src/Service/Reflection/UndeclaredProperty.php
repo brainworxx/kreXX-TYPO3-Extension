@@ -85,18 +85,12 @@ class UndeclaredProperty extends ReflectionProperty
      * Setting the necessary property's constructor.
      *
      * @param \ReflectionClass $declaringClass
-     *   The instance of the class with the property.
+     *   A reflection of the class, where the property was declared.
      * @param string|int $propertyName
      *   The name of the property.
      */
     public function __construct(
-        /**
-         * A reflection of the class, where the property was declared.
-         */
         protected ReflectionClass $declaringClass,
-        /**
-         * The name of the property.
-         */
         public string|int $propertyName
     )
     {

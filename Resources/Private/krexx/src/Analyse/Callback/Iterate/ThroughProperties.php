@@ -280,7 +280,7 @@ class ThroughProperties extends AbstractCallback implements CallbackConstInterfa
      * @param \ReflectionProperty $refProperty
      *   Reflection of the property we are analysing.
      *
-     * @return string
+     * @return \Brainworxx\Krexx\Analyse\Code\ConnectorsEnumInterface
      *   The connector-type.
      */
     protected function retrieveConnector(ReflectionProperty $refProperty): ConnectorsEnumInterface
@@ -382,7 +382,7 @@ class ThroughProperties extends AbstractCallback implements CallbackConstInterfa
      * Retrieve the value status of a property:
      *   - readonly
      *   - uninitialized (not yet with a value)
-     *   - unset (not with a value anymore)
+     *   - unset (not with a value any more)
      *
      * @param \ReflectionProperty $refProperty
      *   The reflection of the property we are analysing.

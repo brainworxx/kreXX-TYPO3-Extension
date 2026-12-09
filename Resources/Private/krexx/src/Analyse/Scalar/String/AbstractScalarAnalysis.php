@@ -51,7 +51,7 @@ abstract class AbstractScalarAnalysis extends AbstractCallback implements Callba
     /**
      * The code generation type constant assigned to the model.
      *
-     * @var string
+     * @var ?CodeGenEnum
      */
     protected ?CodeGenEnum $codeGenType = null;
 

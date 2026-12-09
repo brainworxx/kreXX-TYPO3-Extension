@@ -56,8 +56,8 @@ use Brainworxx\Krexx\Service\Plugin\SettingsGetter;
  * We also inject a callback for a deeper analysis for more complex stuff.
  *   - callback
  *   - absolute file path
- *   - json
- *   - xml
+ *   - JSON
+ *   - XML
  */
 class ScalarString extends AbstractScalar
 {

@@ -115,7 +115,7 @@ class Json extends AbstractScalarAnalysis
             return true;
         }
 
-        // The only way to test a valid json, is to decode it.
+        // The only way to test a valid JSON, is to decode it.
         // @deprecated This will be removed in PHP 8.3.
         $this->decodedJson = json_decode(json: $string);
         if (json_last_error() === JSON_ERROR_NONE || $this->decodedJson !== null) {

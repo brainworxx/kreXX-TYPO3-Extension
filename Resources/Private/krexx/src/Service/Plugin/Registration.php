@@ -154,7 +154,7 @@ class Registration implements ConfigConstInterface, PluginConstInterface
     protected static array $additionalGetterAnalysers = [];
 
     /**
-     * Add an additional getter analyser.
+     * Add a getter analyser.
      *
      * @param string $class
      */

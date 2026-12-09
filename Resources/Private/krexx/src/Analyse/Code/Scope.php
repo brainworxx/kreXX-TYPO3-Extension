@@ -67,7 +67,7 @@ class Scope implements CallbackConstInterface
     protected string $scope = '';
 
     /**
-     * Initializes the code generation.
+     * Initialises the code generation.
      *
      * @param Pool $pool
      *   The pool, where we store the classes we need.

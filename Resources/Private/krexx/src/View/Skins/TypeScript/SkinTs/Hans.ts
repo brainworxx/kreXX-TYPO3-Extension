@@ -112,7 +112,7 @@ class Hans {
   }
 
   /**
-   * Initialize the draggable.
+   * Initialise the draggable.
    */
   protected initDraxx = (): void => {
     this.draxx = new Draxx(
@@ -147,14 +147,14 @@ class Hans {
       return;
     }
 
-    // Initialize the draggable.
+    // Initialise the draggable.
     this.initDraxx();
 
     this.kdt.setJumpTo(this.jumpTo);
     this.eventHandler = new Eventhandler(this.selectors.eventHandler);
     this.search = new Search(this.eventHandler, this.jumpTo);
 
-    // In case we are handling a broken html structure, we must move everything
+    // In case we are handling a broken HTML structure, we must move everything
     // to the bottom.
     this.kdt.moveToBottom(this.selectors.moveToBottom);
 
@@ -180,7 +180,7 @@ class Hans {
      * Register functions for the local dev-settings.
      *
      * @event change
-     *   Changes on the kreXX html forms.
+     *   Changes on the kreXX HTML forms.
      *   All changes will automatically be written to the browser cookies.
      */
     this.eventHandler.addEvent(this.selectors.setSetting, 'change', this.settings.set);
@@ -329,7 +329,7 @@ class Hans {
     if (container === null) {
       return;
     }
-    // The html container may not accept any scrollTop value.
+    // The HTML container may not accept any scrollTop value.
     ++container.scrollTop;
     if (container.scrollTop === 0 || container.scrollHeight <= container.clientHeight) {
       container = document.querySelector('body');

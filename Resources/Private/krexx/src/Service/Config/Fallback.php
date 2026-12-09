@@ -194,7 +194,7 @@ abstract class Fallback implements ConfigConstInterface
     ];
 
     /**
-     * Render settings for a editable input field.
+     * Render settings for an editable input field.
      *
      * @var string[]
      */
@@ -245,7 +245,7 @@ abstract class Fallback implements ConfigConstInterface
     protected array $skinConfiguration = [];
 
     /**
-     * Initialize the fallback configuration, get the skins.
+     * Initialise the fallback configuration, get the skins.
      */
     public function __construct()
     {

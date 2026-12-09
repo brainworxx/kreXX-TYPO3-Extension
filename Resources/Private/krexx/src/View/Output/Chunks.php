@@ -204,7 +204,7 @@ class Chunks implements ConfigConstInterface
             $chunkPos = strpos(haystack: $string, needle: static::STRING_DELIMITER);
 
             while ($chunkPos !== false) {
-                // We have a chunk, we send the html part.
+                // We have a chunk, we send the HTML part.
                 echo substr(string: $string, offset: 0, length: $chunkPos);
                 ob_flush();
                 flush();
@@ -248,7 +248,7 @@ class Chunks implements ConfigConstInterface
         $chunkPos = strpos(haystack: $string, needle: static::STRING_DELIMITER);
 
         while ($chunkPos !== false) {
-            // We have a chunk, we save the html part.
+            // We have a chunk, we save the HTML part.
             $this->pool->fileService->putFileContents(
                 filePath: $filename,
                 string: substr(string: $string, offset: 0, length: $chunkPos)

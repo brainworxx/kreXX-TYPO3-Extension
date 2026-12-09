@@ -43,7 +43,7 @@ namespace Brainworxx\Krexx\Controller;
 class EditSettingsController extends AbstractController
 {
     /**
-     * Outputs the edit settings dialog, without any analysis.
+     * Outputs the edit settings dialogue, without any analysis.
      *
      * @return $this
      *   Return $this for chaining

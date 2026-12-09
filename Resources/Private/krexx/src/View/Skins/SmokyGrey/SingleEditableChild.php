@@ -56,7 +56,7 @@ trait SingleEditableChild
      */
     public function renderSingleEditableChild(Model $model): string
     {
-        // Prepare the json. Not much do display for form elements.
+        // Prepare the JSON. Not much do display for form elements.
         return str_replace(
             search: $this->markerSingleEditableChild,
             replace: $this->generateDataAttribute(

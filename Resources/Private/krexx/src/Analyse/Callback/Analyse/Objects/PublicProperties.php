@@ -99,7 +99,7 @@ class PublicProperties extends AbstractObjectAnalysis
 
         usort(array:$refProps, callback: [$this, static::REFLECTION_SORTING]);
         // Adding an HR to reflect that the following stuff are not public
-        // properties anymore.
+        // properties any more.
         return $output .
             $this->getReflectionPropertiesData(refProps: $refProps, ref: $ref) .
             $this->pool->render->renderSingeChildHr();

@@ -45,7 +45,7 @@ use Brainworxx\Krexx\Analyse\Model;
 trait Help
 {
     /**
-     * Do nothing. Help stuff is implemented via javascript json.
+     * Do nothing. Help stuff is implemented via JS JSON.
      *
      * @param Model $model
      * @return string
