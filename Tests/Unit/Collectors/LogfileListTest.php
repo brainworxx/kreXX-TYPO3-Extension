@@ -82,9 +82,8 @@ class LogfileListTest extends AbstractHelper
         $this->injectIntoGeneralUtility(UriBuilder::class, $beUriBuilderMock);
 
         // Mock the filetime, because it may change in the CI server.
-        $filemTimeMock = $this->getFunctionMock('\\Brainworxx\\Includekrexx\\Collectors\\', 'filemtime');
-        $filemTimeMock->expects($this->any())
-            ->willReturnOnConsecutiveCalls(100, 101, 102, 103, 104, 105, 106, 100, 101, 102, 103, 104, 105, 106);
+        $filemTimeMock = $this->getFunctionStub('\\Brainworxx\\Includekrexx\\Collectors\\', 'filemtime');
+        $filemTimeMock->willReturnOnConsecutiveCalls(100, 101, 102, 103, 104, 105, 106, 100, 101, 102, 103, 104, 105, 106);
 
         $expectation = [
             [

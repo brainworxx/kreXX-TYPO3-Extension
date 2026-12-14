@@ -68,8 +68,6 @@ class AbstractCallerFinderTest extends AbstractHelper
         $viewMock = $this->createMock(ModuleTemplate::class);
         $renderingStackRefMock = $this->createMock(\ReflectionProperty::class);
         // Mock the property reflection of the rendering context.
-        $renderingStackRefMock->method('setAccessible')
-            ->with(true);
         $renderingStackRefMock->expects($this->once())
             ->method('getValue')
             ->willReturn($renderingStack);

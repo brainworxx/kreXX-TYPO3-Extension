@@ -108,9 +108,8 @@ class IndexControllerTest extends AbstractHelper
     {
         $jsCssFileContent = 'file content';
 
-        $fileGetContents =  $this->getFunctionMock(static::CONTROLLER_NAMESPACE, 'file_get_contents');
-        $fileGetContents->expects($this->any())
-            ->willReturn($jsCssFileContent);
+        $fileGetContents =  $this->getFunctionStub(static::CONTROLLER_NAMESPACE, 'file_get_contents');
+        $fileGetContents->willReturn($jsCssFileContent);
 
         // Prepare a BE user.
         $this->mockBeUser();
@@ -152,8 +151,7 @@ class IndexControllerTest extends AbstractHelper
             ->method('assignData')
             ->with($moduleTemplateMock);
         $access = $this->createMock(AccessCheck::class);
-        $access->expects($this->any())
-            ->method('hasAccess')
+        $access->method('hasAccess')
             ->willReturn(true);
 
         // Inject it, like there is no tomorrow.

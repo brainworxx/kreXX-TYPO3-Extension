@@ -141,6 +141,7 @@ class ConfigurationTest extends AbstractHelper implements ConstInterface
     /**
      * Test the getting of the version, which is the same as the extension.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testGetVersion()
     {
         $metaData = $this->createMock(MetaData::class);
@@ -184,10 +185,10 @@ class ConfigurationTest extends AbstractHelper implements ConstInterface
                 [$pathSite . DIRECTORY_SEPARATOR . static::TX_INCLUDEKREXX . DIRECTORY_SEPARATOR . 'config']
             ))->willReturn(false);
 
-        $mkDir = $this->getFunctionMock('\\TYPO3\\CMS\\Core\\Utility\\', 'mkDir');
-        $mkDir->expects($this->any())->willReturn(false);
-        $pathinfo = $this->getFunctionMock('\\TYPO3\\CMS\\Core\\Utility\\', 'pathinfo');
-        $pathinfo->expects($this->any())->willReturn(['dirname' => '', 'basename' => false]);
+        $mkDir = $this->getFunctionStub('\\TYPO3\\CMS\\Core\\Utility\\', 'mkDir');
+        $mkDir->willReturn(false);
+        $pathinfo = $this->getFunctionStub('\\TYPO3\\CMS\\Core\\Utility\\', 'pathinfo');
+        $pathinfo->willReturn(['dirname' => '', 'basename' => false]);
 
         // Simulating the package
         $this->simulatePackage(Bootstrap::EXT_KEY, 'what/ever/');
@@ -204,8 +205,11 @@ class ConfigurationTest extends AbstractHelper implements ConstInterface
             $logClass = Log::class;
         }
 
-        $arrayReplaceRecursiveMock->expects($this->any())
-            ->with($this->anything(), [Configuration::KREXX => ['module' => $logClass, 'before' => [$log]]]);
+        $arrayReplaceRecursiveMock->expects($this->exactly(2))
+            ->with(
+                $this->anything(),
+                [Configuration::KREXX => ['module' => $logClass, 'before' => [$log]]]
+        );
         // You just have to love these large arrays inside the globals.
         $GLOBALS[Configuration::TYPO3_CONF_VARS][Configuration::EXTCONF]
             [Configuration::ADMIN_PANEL][Configuration::MODULES][Configuration::DEBUG]

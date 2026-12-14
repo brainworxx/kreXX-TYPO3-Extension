@@ -150,7 +150,6 @@ abstract class AbstractHelper extends KrexxAbstractHelper
     {
         $packageManagerMock = $this->createMock(UnitTestPackageManager::class);
         $packageManagerMock->method('isPackageActive')
-            ->with($extensionKey)
             ->willReturn(true);
         $this->setValueByReflection('packageManager', $packageManagerMock, ExtensionManagementUtility::class);
 
@@ -207,9 +206,7 @@ abstract class AbstractHelper extends KrexxAbstractHelper
     protected function mockBeUser()
     {
         $userMock = $this->createMock(BackendUserAuthentication::class);
-        $userMock->method('check')
-            ->with('modules', 'tools_IncludekrexxKrexxConfiguration')
-            ->willReturn(true);
+        $userMock->method('check')->willReturn(true);
 
         $userMock->uc = [];
         $GLOBALS['BE_USER'] = $userMock;

@@ -140,7 +140,7 @@ class FileWriterTest extends AbstractHelper implements BacktraceConstInterface, 
 
         $this->assertEquals(1, ControllerNothing::$count);
         $level = $fixture->getLevel();
-        if (is_integer($level)) {
+        if (is_int($level)) {
             $level = LogLevel::getName($level);
         }
         $this->assertEquals(strtolower($level), ControllerNothing::$level[0]);

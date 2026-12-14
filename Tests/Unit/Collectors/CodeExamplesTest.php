@@ -5,6 +5,7 @@ namespace Brainworxx\Includekrexx\Tests\Unit\Collectors;
 use Brainworxx\Includekrexx\Collectors\CodeExamples;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Includekrexx\Tests\Helpers\ModuleTemplate;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(CodeExamples::class, 'assignData')]
@@ -15,6 +16,7 @@ class CodeExamplesTest extends AbstractHelper
     /**
      * Test that the assignData method assigns the correct data to the view.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testAssignData()
     {
         $codeExamples = new CodeExamples();

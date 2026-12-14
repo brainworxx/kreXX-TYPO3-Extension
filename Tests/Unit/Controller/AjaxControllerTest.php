@@ -39,6 +39,7 @@ use Brainworxx\Includekrexx\Collectors\LogfileList;
 use Brainworxx\Includekrexx\Controller\AjaxController;
 use Brainworxx\Includekrexx\Service\AccessCheck;
 use Brainworxx\Includekrexx\Tests\Helpers\AbstractHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -51,6 +52,7 @@ class AjaxControllerTest extends AbstractHelper
     /**
      * Test the retrieval of the log file list.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testRefreshLoglistAction()
     {
         $logfileListMock = $this->createMock(LogfileList::class);
@@ -58,8 +60,7 @@ class AjaxControllerTest extends AbstractHelper
             ->method('retrieveFileList')
             ->willReturn(['file', 'list']);
         $access = $this->createMock(AccessCheck::class);
-        $access->expects($this->any())
-            ->method('hasAccess')
+        $access->method('hasAccess')
             ->willReturn(true);
         $response = new Response();
         $controller = new AjaxController($response, $logfileListMock, $access);
@@ -74,6 +75,7 @@ class AjaxControllerTest extends AbstractHelper
     /**
      * Testing the real deletion of a file.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testDeleteActionNormal()
     {
         $controllerNamespace = '\\Brainworxx\\Includekrexx\\Controller\\';
@@ -98,8 +100,7 @@ class AjaxControllerTest extends AbstractHelper
         $logfileListMock->expects($this->never())
             ->method('retrieveFileList');
         $access = $this->createMock(AccessCheck::class);
-        $access->expects($this->any())
-            ->method('hasAccess')
+        $access->method('hasAccess')
             ->willReturn(true);
         $controller = new AjaxController($response, $logfileListMock, $access);
 
@@ -112,6 +113,7 @@ class AjaxControllerTest extends AbstractHelper
     /**
      * Testing the real deletion of a file wit an error.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testDeleteActionError()
     {
         $this->mockBeUser();
@@ -125,8 +127,7 @@ class AjaxControllerTest extends AbstractHelper
         $logfileListMock->expects($this->never())
             ->method('retrieveFileList');
         $access = $this->createMock(AccessCheck::class);
-        $access->expects($this->any())
-            ->method('hasAccess')
+        $access->method('hasAccess')
             ->willReturn(true);
         $controller = new AjaxController($response, $logfileListMock, $access);
 
@@ -140,6 +141,7 @@ class AjaxControllerTest extends AbstractHelper
     /**
      * Testing the access check.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testNoAccess()
     {
         $response = new Response();

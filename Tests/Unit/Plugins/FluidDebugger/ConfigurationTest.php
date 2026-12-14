@@ -119,6 +119,7 @@ class ConfigurationTest extends AbstractHelper
     /**
      * Test the getting of the version, which is the same as the extension.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testGetVersion()
     {
         $metaData = $this->createMock(MetaData::class);
