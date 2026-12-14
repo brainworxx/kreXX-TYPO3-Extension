@@ -64,6 +64,25 @@ class AimeosGetterTest extends AbstractHelper
     }
 
     /**
+     * Test the normal getter analysis of an Aimeos object, with an internal class.
+     */
+    public function testRetrieveItInternal()
+    {
+        $this->skipIfAimeosIsNotInstalled();
+
+        $getter = new AimeosGetter(Krexx::$pool);
+        // Test with an empty item.
+        // Create a simple log item.
+        $item = new \Exception('Test exception for AimeosGetterTest::testRetrieveItInternal()');
+        $ref = \Krexx::$pool->createReflection($item);
+        $refProperty = new \ReflectionMethod($item, 'getMessage');
+
+        $result = $getter->retrieveIt($refProperty, $ref, 'get');
+        $this->assertNull($result, 'We have no result, because the class is not an Aimeos item.');
+        $this->assertFalse($getter->hasResult(), 'We have found nothing.');
+    }
+
+    /**
      * Test the normal getter analysis of an Aimeos object, with an empty object.
      */
     public function testRetrieveItEmpty()

@@ -74,6 +74,12 @@ class AimeosGetter extends AbstractAimeosHelper implements GetterInterface, Cons
         string $currentPrefix
     ): mixed {
         $this->foundSomething = false;
+        if (!$reflectionMethod->isUserDefined()) {
+            // We can not retrieve anything from this method, as it is not user defined.
+            // Early return.
+            return null;
+        }
+
         $values = $this->retrieveValueArray(
             reflectionClass: $reflectionClass,
             reflectionMethod: $reflectionMethod
