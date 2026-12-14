@@ -60,9 +60,8 @@ class TimerControllerTest extends AbstractController
 
         // Create a clean timer controller.
         $this->controller = new TimerController(Krexx::$pool);
-        $microtime = $this->getFunctionMock('\\Brainworxx\\Krexx\\Controller\\', 'microtime');
-        $microtime->expects($this->any())
-            ->willReturn(3000);
+        $microtime = $this->getFunctionStub('\\Brainworxx\\Krexx\\Controller\\', 'microtime');
+        $microtime->willReturn(3000);
     }
 
     protected function tearDown(): void

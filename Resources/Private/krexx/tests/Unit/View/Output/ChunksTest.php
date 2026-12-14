@@ -396,9 +396,8 @@ class ChunksTest extends AbstractHelper
         $this->setValueByReflection(static::CHUNK_DIR, $chunkDir, $chunks);
         $this->setValueByReflection(static::FILE_STAMP, $fileStamp, $chunks);
 
-        $globMock = $this->getFunctionMock('\\Brainworxx\\Krexx\\View\\Output\\', 'glob');
-        $globMock->expects($this->any())
-            ->willReturn($fileList);
+        $globMock = $this->getFunctionStub('\\Brainworxx\\Krexx\\View\\Output\\', 'glob');
+        $globMock->willReturn($fileList);
 
         $fileServiceMock = $this->createMock(File::class);
         $fileServiceMock->expects($this->exactly(count($fileList)))

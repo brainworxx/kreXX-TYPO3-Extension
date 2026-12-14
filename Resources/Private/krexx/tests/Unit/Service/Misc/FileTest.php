@@ -79,9 +79,8 @@ class FileTest extends AbstractHelper
         // Reset the writable cache in the file service.
         $this->setValueByReflection(static::IS_READABLE_CACHE, [], $this->file);
         // Mock the realpath of the not existing files.
-        $realpath = $this->getFunctionMock(static::MISC_NAMESPACE, 'realpath');
-        $realpath->expects($this->any())
-            ->willReturnArgument(1);
+        $realpath = $this->getFunctionStub(static::MISC_NAMESPACE, 'realpath');
+        $realpath->willReturnArgument(1);
     }
 
     /**

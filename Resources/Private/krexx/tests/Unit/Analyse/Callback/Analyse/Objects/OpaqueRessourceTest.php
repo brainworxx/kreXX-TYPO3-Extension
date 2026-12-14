@@ -170,12 +170,11 @@ hjJuL9EH
     {
         $this->mockEmergencyHandler();
 
-        $functionMock = $this->getFunctionMock(
+        $functionMock = $this->getFunctionStub(
             'Brainworxx\\Krexx\\Analyse\\Callback\\Analyse\\Objects',
             'function_exists'
         );
-        $functionMock->expects($this->any())
-            ->willReturn(false);
+        $functionMock->willReturn(false);
 
         $parcour = [];
         $parcour[] = [self::PARAM_DATA => curl_init()];

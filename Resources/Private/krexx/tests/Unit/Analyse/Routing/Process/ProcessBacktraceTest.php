@@ -57,28 +57,27 @@ class ProcessBacktraceTest extends AbstractHelper
     {
         $data = 'data';
         $someFile = 'some file';
-        $debugBacktrace = $this->getFunctionMock('\\Brainworxx\\Krexx\\Analyse\\Routing\\Process\\', 'debug_backtrace');
-        $debugBacktrace->expects($this->any())
-            ->willReturn(
+        $debugBacktrace = $this->getFunctionStub('\\Brainworxx\\Krexx\\Analyse\\Routing\\Process\\', 'debug_backtrace');
+        $debugBacktrace->willReturn(
+            [
                 [
-                    [
-                        BacktraceConstInterface::TRACE_FILE => KREXX_DIR . 'src' . DIRECTORY_SEPARATOR . 'blargh',
-                        $data => 'Step 1',
-                    ],
-                    [
-                        BacktraceConstInterface::TRACE_FILE => $someFile,
-                        $data => 'Step 2',
-                    ],
-                    [
-                        BacktraceConstInterface::TRACE_FILE => $someFile,
-                        $data => 'Step 3',
-                    ],
-                    [
-                        BacktraceConstInterface::TRACE_FILE => KREXX_DIR . 'src' . DIRECTORY_SEPARATOR . 'whatever',
-                        $data => 'Step 4',
-                    ],
-                ]
-            );
+                    BacktraceConstInterface::TRACE_FILE => KREXX_DIR . 'src' . DIRECTORY_SEPARATOR . 'blargh',
+                    $data => 'Step 1',
+                ],
+                [
+                    BacktraceConstInterface::TRACE_FILE => $someFile,
+                    $data => 'Step 2',
+                ],
+                [
+                    BacktraceConstInterface::TRACE_FILE => $someFile,
+                    $data => 'Step 3',
+                ],
+                [
+                    BacktraceConstInterface::TRACE_FILE => KREXX_DIR . 'src' . DIRECTORY_SEPARATOR . 'whatever',
+                    $data => 'Step 4',
+                ],
+            ]
+        );
     }
 
     /**

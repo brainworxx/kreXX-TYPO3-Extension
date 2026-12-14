@@ -42,6 +42,7 @@ use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Service\Plugin\Registration;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use stdClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
@@ -70,6 +71,7 @@ class AbstractFactoryTest extends AbstractHelper
     /**
      * Test the creation of a reflection class.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testCreateReflection(): void
     {
         $reflection = Krexx::$pool->createReflection(stdClass::class);

@@ -164,7 +164,6 @@ abstract class AbstractController extends AbstractHelper
 
         $messageMock = $this->createMock(Messages::class);
         $messageMock->method('getHelp')
-            ->with($this->anything())
             ->willReturn('some helpful description');
 
 

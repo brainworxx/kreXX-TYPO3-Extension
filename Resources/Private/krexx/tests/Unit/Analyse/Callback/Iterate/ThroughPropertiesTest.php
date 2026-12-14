@@ -674,6 +674,7 @@ class ThroughPropertiesTest extends AbstractHelper
         $this->assertFalse($this->throughProperties->isPropertyNameNormal('x' . "\xEF\xBB\xBF" . 'y'));
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testWithPropertyHook(): void
     {
         if (!method_exists(ReflectionProperty::class, 'getHook')) {

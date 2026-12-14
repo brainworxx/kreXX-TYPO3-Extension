@@ -86,6 +86,7 @@ class DumpControllerTest extends AbstractController
     /**
      * Testing a simple dump action.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testDumpAction()
     {
         $dumpController = new DumpController(Krexx::$pool);

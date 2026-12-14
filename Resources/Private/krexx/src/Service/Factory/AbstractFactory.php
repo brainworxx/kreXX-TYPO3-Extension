@@ -97,6 +97,17 @@ abstract class AbstractFactory
         return new $classname();
     }
 
+    /**
+     * Create a ReflectionClass object.
+     *
+     * @param string|object $data
+     *   The class name or object we want to reflect.
+     *
+     * @return ReflectionClass
+     *   The reflection object.
+     *
+     * @throws \ReflectionException
+     */
     public function createReflection(string|object $data): ReflectionClass
     {
         $classname = $this->rewrite[ReflectionClass::class] ?? ReflectionClass::class;

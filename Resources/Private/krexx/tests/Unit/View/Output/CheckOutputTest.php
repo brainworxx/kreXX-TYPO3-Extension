@@ -156,8 +156,8 @@ class CheckOutputTest extends AbstractHelper
     public function testIsAllowedIp(): void
     {
         // Disable CLI mode.
-        $sapiMock = $this->getFunctionMock(static::OUTPUT_NAMESPACE, static::PHP_SAPI_NAME);
-        $sapiMock->expects($this->any())->willReturn('browser');
+        $sapiMock = $this->getFunctionStub(static::OUTPUT_NAMESPACE, static::PHP_SAPI_NAME);
+        $sapiMock->willReturn('browser');
         $_SERVER['REMOTE_ADDR'] = '1.2.3.4';
         $checkOutput = new CheckOutput(Krexx::$pool);
 

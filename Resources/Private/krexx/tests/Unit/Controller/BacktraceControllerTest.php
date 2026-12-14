@@ -48,6 +48,7 @@ use Brainworxx\Krexx\Service\Flow\Emergency;
 use Brainworxx\Krexx\Tests\Helpers\CallbackNothing;
 use Brainworxx\Krexx\View\Output\Browser;
 use Brainworxx\Krexx\View\Output\Chunks;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(BacktraceController::class, 'backtraceAction')]
@@ -103,6 +104,7 @@ class BacktraceControllerTest extends AbstractController
     /**
      * Testing a simple backtrace.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testBacktraceAction()
     {
         $this->callerFinderResult = [BacktraceConstInterface::TRACE_LEVEL => 'backtrace'];

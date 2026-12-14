@@ -135,6 +135,7 @@ class ManualIterationTest extends AbstractHelper
      *
      * @return void
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testCallMeError()
     {
         $manualIteration = new ManualIteration(Krexx::$pool);

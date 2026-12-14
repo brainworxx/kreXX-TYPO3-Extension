@@ -43,6 +43,7 @@ use Brainworxx\Krexx\Service\Factory\Event;
 use Brainworxx\Krexx\Service\Flow\Emergency;
 use Brainworxx\Krexx\Tests\Helpers\CallbackNothing;
 use Brainworxx\Krexx\View\Output\Browser;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(EditSettingsController::class, 'editSettingsAction')]
@@ -68,6 +69,7 @@ class EditSettingsControllerTest extends AbstractController
     /**
      * Normal call of the action, nothing special.
      */
+    #[AllowMockObjectsWithoutExpectations]
     public function testEditSettingsActionNormal()
     {
         $controller = new EditSettingsController(Krexx::$pool);

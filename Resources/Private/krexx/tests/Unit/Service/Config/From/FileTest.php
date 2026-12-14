@@ -65,7 +65,8 @@ class FileTest extends AbstractHelper
                 ConfigFromFile::SETTING_SKIN => ConfigFromFile::RENDER_TYPE_CONFIG_NONE,
                 ConfigFromFile::SETTING_NESTING_LEVEL => ConfigFromFile::RENDER_TYPE_CONFIG_FULL,
                 ConfigFromFile::SETTING_DEBUG_METHODS => ConfigFromFile::RENDER_TYPE_CONFIG_FULL,
-                ConfigFromFile::SETTING_ANALYSE_PRIVATE => 'garbage'
+                ConfigFromFile::SETTING_ANALYSE_PRIVATE => 'garbage',
+                ConfigFromFile::SETTING_ANALYSE_PROTECTED => ConfigFromFile::RENDER_TYPE_CONFIG_DISPLAY
             ]
         ];
     }
@@ -199,6 +200,15 @@ class FileTest extends AbstractHelper
             'Never! We ignore the setting completely.'
         );
         $this->assertEquals($none, $config->getFeConfigFromFile($config::SETTING_ANALYSE_PRIVATE), 'Fallback to do-not-edit');
+
+        $this->assertEquals(
+            [
+                ConfigFromFile::RENDER_TYPE => ConfigFromFile::RENDER_TYPE_SELECT,
+                ConfigFromFile::RENDER_EDITABLE => ConfigFromFile::VALUE_FALSE
+            ],
+            $config->getFeConfigFromFile($config::SETTING_ANALYSE_PROTECTED),
+            'Displaying stuff.'
+        );
     }
 
     /**

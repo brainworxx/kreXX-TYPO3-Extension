@@ -121,9 +121,7 @@ class ValidationTest extends AbstractHelper
     public function testEvaluateSetting(): void
     {
         $iniGet = $this->getFunctionMock('\\Brainworxx\\Krexx\\Service\\Config\\', 'ini_get');
-        $iniGet->expects($this->any())
-            ->with('max_execution_time')
-            ->willReturn('123');
+        $iniGet->expects($this->never());
 
         Registration::addMethodToDebugBlacklist('forbiddenclass', 'forbiddenOne');
         $validation = new Validation(Krexx::$pool);

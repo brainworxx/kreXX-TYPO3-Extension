@@ -246,8 +246,8 @@ abstract class AbstractHelper extends TestCase
      */
     protected function mockPhpSapiNameStandard()
     {
-        $phpSapiNameMock = $this->getFunctionMock('\\Brainworxx\\Krexx\\View\\Output\\', 'php_sapi_name');
-        $phpSapiNameMock->expects($this->any())->willReturn('whatever');
+        $phpSapiNameMock = $this->getFunctionStub('\\Brainworxx\\Krexx\\View\\Output\\', 'php_sapi_name');
+        $phpSapiNameMock->willReturn('whatever');
     }
 
     /**
