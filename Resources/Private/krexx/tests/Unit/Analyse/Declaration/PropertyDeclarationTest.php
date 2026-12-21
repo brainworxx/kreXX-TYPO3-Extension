@@ -53,6 +53,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractDeclaration::class, 'retrieveDeclaration')]
 #[CoversMethod(PropertyDeclaration::class, 'retrieveDeclaringClassFromTraits')]
 #[CoversMethod(PropertyDeclaration::class, 'retrievePropertyHookWording')]
+#[CoversMethod(PropertyDeclaration::class, 'retrieveDeclaration')]
 class PropertyDeclarationTest extends AbstractHelper
 {
     /**

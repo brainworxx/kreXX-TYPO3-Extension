@@ -98,6 +98,7 @@ class Json extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         // Get a fist impression.
         $first = substr(string: $string, offset: 0, length: 1);
         if (!($first === '{' xor $first === '[')) {
@@ -108,15 +109,38 @@ class Json extends AbstractScalarAnalysis
         $this->decodedJson = null;
 
         // @deprecated Will be removed once we drop 8.3 support.
+        if (!function_exists(function: 'json_validate')) {
+            return $this->testJson82(string: $string, model: $model);
+        }
+
         if (function_exists(function: 'json_validate') && json_validate(json: $string)) {
             // Doing it the PHP 8.3 way.
             $this->model = $model;
-            $this->handledValue = $string;
             return true;
         }
 
-        // The only way to test a valid JSON, is to decode it.
-        // @deprecated This will be removed in PHP 8.3.
+        return false;
+    }
+
+    /**
+     * Test, if this is a json, and if we can decode it.
+     *
+     * @param string $string
+     *   The string we want to take a look at.
+     * @param Model $model
+     *   The model, so far.
+     *
+     * @deprecated
+     *   Will be removed in PHP 8.3, once we drop support for it.
+     * @codeCoverageIgnore
+     *   We do not test deprecated methods.
+     *   (Well, we do test this one, but we do not upload the coverage for it)
+     *
+     * @return bool
+     *   Well? Can we handle it?
+     */
+    protected function testJson82(string $string, Model $model): bool
+    {
         $this->decodedJson = json_decode(json: $string);
         if (json_last_error() === JSON_ERROR_NONE || $this->decodedJson !== null) {
             $this->model = $model;

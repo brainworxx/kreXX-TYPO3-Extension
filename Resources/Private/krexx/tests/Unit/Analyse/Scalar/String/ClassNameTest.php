@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Scalar\String;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Analyse\Scalar\String\AbstractScalarAnalysis;
 use Brainworxx\Krexx\Analyse\Scalar\String\ClassName;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
@@ -51,6 +52,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(ClassName::class, 'canHandle')]
 #[CoversMethod(ClassName::class, 'isActive')]
 #[CoversMethod(ClassName::class, '__construct')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class ClassNameTest extends AbstractHelper
 {
     /**
@@ -119,6 +121,7 @@ class ClassNameTest extends AbstractHelper
 
         $this->mockEmergencyHandler();
         $this->mockEventService(
+            [ClassName::class . '::canHandle', $className],
             [ClassName::class . PluginConfigInterface::START_EVENT, $className],
             [ClassName::class . '::callMe' . CallbackConstInterface::EVENT_MARKER_END, $className]
         );

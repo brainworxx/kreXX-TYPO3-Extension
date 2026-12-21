@@ -56,6 +56,7 @@ class ExtFilePath extends FilePath
      */
     public function canHandle($string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         if (!str_starts_with(haystack: $string, needle: 'EXT:')) {
             // Does not start with EXT:
             // Nothing to do here.

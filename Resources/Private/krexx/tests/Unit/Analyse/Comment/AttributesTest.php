@@ -47,6 +47,24 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Attributes::class, 'indent')]
 class AttributesTest extends AbstractHelper
 {
+    /**
+     * Triggering errors in the getAttributes.
+     */
+    public function testGetAttributesWithErrors()
+    {
+        $attributes = new Attributes();
+        $reflectionClass = $this->createMock(\ReflectionClass::class);
+        $faultyAttributes = $this->createMock(\ReflectionAttribute::class);
+        $faultyAttributes->expects($this->once())
+            ->method('getName')
+            ->willThrowException(new \ReflectionException('Test exception'));
+        $reflectionClass->expects($this->once())
+            ->method('getAttributes')
+            ->willReturn([$faultyAttributes]);
+        $result = $attributes->getAttributes($reflectionClass);
+        $this->assertStringContainsString('', $result);
+    }
+
     public function testGetAttributes(): void
     {
         $attributes = new Attributes();

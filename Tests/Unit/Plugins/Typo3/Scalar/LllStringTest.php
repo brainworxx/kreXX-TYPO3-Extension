@@ -101,6 +101,10 @@ class LllStringTest extends AbstractHelper
     public function testHandle()
     {
         $lllString = new LllString(\Krexx::$pool);
+        $this->assertFalse($lllString->canHandle(
+            '',
+            new Model(\Krexx::$pool)
+        ));
         $this->assertEquals('', $lllString->callMe());
     }
 

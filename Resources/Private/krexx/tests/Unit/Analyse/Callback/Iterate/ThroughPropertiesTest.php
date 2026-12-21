@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Tests\Unit\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughProperties;
+use Brainworxx\Krexx\Analyse\Comment\Attributes;
 use Brainworxx\Krexx\Analyse\Declaration\PropertyDeclaration;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
@@ -70,6 +71,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(ThroughProperties::class, '__construct')]
 #[CoversMethod(ThroughProperties::class, 'resolvePropertyHook')]
 #[CoversMethod(PropertyDeclaration::class, 'retrievePropertyHookWording')]
+#[CoversMethod(Attributes::class, 'getAttributes')]
 class ThroughPropertiesTest extends AbstractHelper
 {
     public const PUBLIC_STRING_PROPERTY = 'publicStringProperty';

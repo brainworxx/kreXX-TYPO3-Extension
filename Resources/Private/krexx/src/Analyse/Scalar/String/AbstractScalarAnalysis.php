@@ -42,6 +42,7 @@ use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 
 /**
  * Prepare everything for a deeper string analysis.
@@ -63,7 +64,7 @@ abstract class AbstractScalarAnalysis extends AbstractCallback implements Callba
     protected string $iteratorRenderer = ThroughMeta::class;
 
     /**
-     * The value that we are handling. Must be set by the canHandle method.
+     * The value that we are handling.
      *
      * @var string|int|float
      */
@@ -90,6 +91,45 @@ abstract class AbstractScalarAnalysis extends AbstractCallback implements Callba
      * @return bool
      */
     abstract public static function isActive(): bool;
+
+    /**
+     * Dispatch the canHandle event.
+     *
+     * We also set the handled value here, because we need it later on.
+     *
+     * @param string|int|bool $string
+     * @param \Brainworxx\Krexx\Analyse\Model $model
+     * @return void
+     */
+    protected function dispatchCanHandleEvent(string|int|bool $string, Model $model): void
+    {
+        $this->parameters[static::PARAM_DATA] = $string;
+        $this->pool->eventService->dispatch(
+            name: static::class . '::canHandle',
+            callback: $this,
+            model: $model
+        );
+        $this->handledValue = $this->parameters[static::PARAM_DATA];
+    }
+
+    /**
+     * We need to do something special here, because there is currently no data
+     * in the parameters. We need to mitigate this by setting some.
+     *
+     * {@inheritDoc}
+     *
+     */
+    protected function dispatchStartEvent(): string
+    {
+        $this->parameters[static::PARAM_DATA] = $this->handledValue;
+        parent::dispatchStartEvent();
+        $this->handledValue = $this->parameters[static::PARAM_DATA];
+
+        // We do not render anything here, because the rendering will be done by
+        // the model later on. We just need to make sure that the parameters are
+        // set correctly.
+        return '';
+    }
 
     /**
      * Retrieve the meta array and render it.

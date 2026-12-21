@@ -40,6 +40,15 @@ use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\AbstractRouting;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessString;
+use Brainworxx\Krexx\Analyse\Scalar\String\AbstractScalarAnalysis;
+use Brainworxx\Krexx\Analyse\Scalar\String\Base64;
+use Brainworxx\Krexx\Analyse\Scalar\String\Callback;
+use Brainworxx\Krexx\Analyse\Scalar\String\ClassName;
+use Brainworxx\Krexx\Analyse\Scalar\String\FilePath;
+use Brainworxx\Krexx\Analyse\Scalar\String\Json;
+use Brainworxx\Krexx\Analyse\Scalar\String\Serialized;
+use Brainworxx\Krexx\Analyse\Scalar\String\TimeStamp;
+use Brainworxx\Krexx\Analyse\Scalar\String\Xml;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Misc\FileinfoDummy;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
@@ -55,6 +64,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(ProcessString::class, 'retrieveLengthAndEncoding')]
 #[CoversMethod(AbstractRouting::class, 'dispatchProcessEvent')]
 #[CoversMethod(ProcessString::class, 'handleStringScalar')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class ProcessStringTest extends AbstractHelper
 {
 
@@ -279,7 +289,27 @@ class ProcessStringTest extends AbstractHelper
         $model->setData($fixture);
 
         $this->setValueByReflection(static::BUFFER_INFO, $fileinfoMock, $this->processString);
+        $scalarString = $this->retrieveValueByReflection('scalarString', $this->processString);
+        $analysers = $this->retrieveValueByReflection('classList', $scalarString);
+
+        $callback = $analysers[Callback::class];
+        $filePath = $analysers[FilePath::class];
+        $json = $analysers[Json::class];
+        $xml = $analysers[Xml::class];
+        $timeStamp = $analysers[TimeStamp::class];
+        $serialized = $analysers[Serialized::class];
+        $base64 = $analysers[Base64::class];
+        $className = $analysers[ClassName::class];
+
         $this->mockEventService(
+            [Callback::class . '::canHandle', $callback, $model],
+            [FilePath::class . '::canHandle', $filePath, $model],
+            [Json::class . '::canHandle', $json, $model],
+            [Xml::class . '::canHandle', $xml, $model],
+            [TimeStamp::class . '::canHandle', $timeStamp, $model],
+            [Serialized::class . '::canHandle', $serialized, $model],
+            [Base64::class . '::canHandle', $base64, $model],
+            [ClassName::class . '::canHandle', $className, $model],
             [ProcessString::class . PluginConfigInterface::START_PROCESS, null, $model]
         );
         $this->processString->canHandle($model);

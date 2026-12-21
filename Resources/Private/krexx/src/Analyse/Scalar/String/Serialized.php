@@ -82,11 +82,11 @@ class Serialized extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         // We only handle objects and arrays.
         // Everything else is not really pretty print worthy.
         $needle = substr(string: $string, offset: 0, length: 2);
         if (in_array(needle: $needle, haystack: ['o:', 'O:','a:', 'C:'], strict: true)) {
-            $this->handledValue = $string;
             $this->model = $model;
             return true;
         }

@@ -40,6 +40,7 @@ use Brainworxx\Krexx\Analyse\Getter\GetterRouting;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Plugin\Registration;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
+use Brainworxx\Krexx\Tests\Fixtures\DeepGetterFixture;
 use Brainworxx\Krexx\Tests\Fixtures\GetterFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -61,6 +62,22 @@ class GetterRoutingTest extends AbstractHelper
         $this->assertIsArray($router);
         $this->assertNotEmpty($router);
         $this->assertCount(5, $router, 'We need 5 getter analysers, as we added one additional analyser.');
+    }
+
+    /**
+     * Test the retrieveIt method when nothing is found.
+     */
+    public function testRetrieveItNothing()
+    {
+        $routing = new GetterRouting(\Krexx::$pool);
+        $fixture = new DeepGetterFixture();
+        $reflectionClass = Krexx::$pool->createReflection($fixture);
+        $reflectionMethod = $reflectionClass->getMethod('getLiterallyNoting');
+        $prefix = 'get';
+
+        $result = $routing->retrieveIt($reflectionMethod, $reflectionClass, $prefix);
+        $this->assertNull($result, 'There is nothing to be found.');
+        $this->assertFalse($routing->hasResult(), 'The routing should indicate that it has not found a result.');
     }
 
     /**

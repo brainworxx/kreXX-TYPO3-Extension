@@ -92,6 +92,7 @@ class Callback extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         if (!is_callable(value: $string)) {
             return false;
         }
@@ -109,7 +110,6 @@ class Callback extends AbstractScalarAnalysis
             return false;
         }
 
-        $this->handledValue = $string;
         return true;
     }
 

@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Scalar\String;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Analyse\Scalar\String\AbstractScalarAnalysis;
 use Brainworxx\Krexx\Analyse\Scalar\String\Base64;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
@@ -50,6 +51,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Base64::class, 'canHandle')]
 #[CoversMethod(Base64::class, 'handle')]
 #[CoversMethod(Base64::class, '__construct')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class Base64Test extends AbstractHelper
 {
     /**
@@ -94,6 +96,7 @@ class Base64Test extends AbstractHelper
 
         $this->mockEmergencyHandler();
         $this->mockEventService(
+            [Base64::class . '::canHandle', $base64],
             [Base64::class . PluginConfigInterface::START_EVENT, $base64],
             [Base64::class . '::callMe' . CallbackConstInterface::EVENT_MARKER_END, $base64]
         );

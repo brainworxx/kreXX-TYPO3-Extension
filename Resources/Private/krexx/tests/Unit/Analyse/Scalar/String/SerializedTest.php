@@ -51,6 +51,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractScalarAnalysis::class, 'callMe')]
 #[CoversMethod(Serialized::class, 'handle')]
 #[CoversMethod(Serialized::class, '__construct')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class SerializedTest extends AbstractHelper
 {
     /**
@@ -115,6 +116,7 @@ class SerializedTest extends AbstractHelper
 
         // Set up the event tests.
         $this->mockEventService(
+            [Serialized::class . '::canHandle', $serialized],
             [Serialized::class . PluginConfigInterface::START_EVENT, $serialized],
             [Serialized::class . '::callMe' . CallbackConstInterface::EVENT_MARKER_END, $serialized]
         );
@@ -154,6 +156,7 @@ class SerializedTest extends AbstractHelper
 
         // Set up the event tests.
         $this->mockEventService(
+            [Serialized::class . '::canHandle', $serialized],
             [Serialized::class . PluginConfigInterface::START_EVENT, $serialized]
         );
 

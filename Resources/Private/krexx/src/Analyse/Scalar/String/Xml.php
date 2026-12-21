@@ -103,6 +103,7 @@ class Xml extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         // Get a first impression, we check the mime type of the model.
         $metaStuff = $model->getJson();
         $mimeType = $this->pool->messages->getHelp(key: 'metaMimeTypeString');
@@ -124,7 +125,6 @@ class Xml extends AbstractScalarAnalysis
         }
 
         $this->model = $model;
-        $this->handledValue = $string;
 
         return true;
     }

@@ -132,13 +132,8 @@ abstract class AbstractCaller
      */
     protected function getType(string $headline, string $varname, mixed $data): string
     {
-        if ($headline === '' || $headline === '0') {
-            $type = get_debug_type($data);
-            if ($type === 'double') {
-                $type = 'float';
-            }
-
-            return $this->pool->messages->getHelp(key: 'analysisOf') . $varname . ', ' . $type;
+        if (empty($headline)) {
+            return $this->pool->messages->getHelp(key: 'analysisOf') . $varname . ', ' . get_debug_type($data);
         }
 
         // We already have a headline and will not touch it.

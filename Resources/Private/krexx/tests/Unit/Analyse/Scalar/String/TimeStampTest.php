@@ -36,6 +36,7 @@
 namespace Brainworxx\Krexx\Tests\Unit\Analyse\Scalar\String;
 
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Analyse\Scalar\String\AbstractScalarAnalysis;
 use Brainworxx\Krexx\Analyse\Scalar\String\TimeStamp;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -45,6 +46,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(TimeStamp::class, 'isActive')]
 #[CoversMethod(TimeStamp::class, 'canHandle')]
 #[CoversMethod(TimeStamp::class, '__construct')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class TimeStampTest extends AbstractHelper
 {
     /**

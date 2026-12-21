@@ -136,7 +136,7 @@ class MethodDeclaration extends AbstractDeclaration
      *   The original declaring class, the one with the traits.
      *
      * @return null|\ReflectionClass
-     *   false = unable to retrieve something.
+     *   null = unable to retrieve something.
      *   Otherwise, return a reflection class.
      */
     protected function retrieveDeclaringReflection(

@@ -133,6 +133,7 @@ class LllString extends AbstractScalarAnalysis
      */
     public function canHandle($string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         if (
             !str_contains(haystack: $string, needle: 'LLL:')
             && !$this->isDomainTranslation(string: $string)

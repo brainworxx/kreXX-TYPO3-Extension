@@ -91,6 +91,7 @@ class Base64 extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         if (
             strlen(string: $string) > 36
             && preg_match(
@@ -100,7 +101,6 @@ class Base64 extends AbstractScalarAnalysis
             && base64_encode($this->decodedString = base64_decode(string: $string, strict: true)) === $string
         ) {
             $this->model = $model;
-            $this->handledValue = $string;
 
             return true;
         }

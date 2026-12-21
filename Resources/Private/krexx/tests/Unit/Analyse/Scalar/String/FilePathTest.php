@@ -53,6 +53,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(FilePath::class, 'retrieveFileInfo')]
 #[CoversMethod(AbstractScalarAnalysis::class, 'callMe')]
 #[CoversMethod(AbstractScalarAnalysis::class, 'handle')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class FilePathTest extends AbstractHelper
 {
     /**
@@ -188,6 +189,8 @@ class FilePathTest extends AbstractHelper
         ];
 
         $filePath = new FilePath(Krexx::$pool);
+        $model = new Model(Krexx::$pool);
+        $filePath->canHandle('', $model);
         $filePath->callMe();
 
         $this->assertArrayNotHasKey(0, CallbackCounter::$staticParameters);

@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Scalar\String;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
 use Brainworxx\Krexx\Analyse\Callback\Iterate\ThroughMeta;
 use Brainworxx\Krexx\Analyse\Model;
+use Brainworxx\Krexx\Analyse\Scalar\String\AbstractScalarAnalysis;
 use Brainworxx\Krexx\Analyse\Scalar\String\Json;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -51,6 +52,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Json::class, 'canHandle')]
 #[CoversMethod(Json::class, 'isActive')]
 #[CoversMethod(Json::class, '__construct')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class JsonTest extends AbstractHelper
 {
     /**
@@ -114,6 +116,7 @@ class JsonTest extends AbstractHelper
 
         $this->mockEmergencyHandler();
         $this->mockEventService(
+            [Json::class . '::canHandle', $json],
             [Json::class . PluginConfigInterface::START_EVENT, $json],
             [Json::class . '::callMe' . CallbackConstInterface::EVENT_MARKER_END, $json]
         );

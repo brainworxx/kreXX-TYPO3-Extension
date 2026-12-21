@@ -76,6 +76,7 @@ class TimeStamp extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         // Get a first impression.
         $float  = (float) $string;
         if ($float < 946681200) {
