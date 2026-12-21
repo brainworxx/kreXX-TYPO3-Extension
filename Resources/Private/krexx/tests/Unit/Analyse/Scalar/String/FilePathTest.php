@@ -185,6 +185,8 @@ class FilePathTest extends AbstractHelper
         ];
 
         $filePath = new FilePath(Krexx::$pool);
+        $model = new Model(Krexx::$pool);
+        $filePath->canHandle('', $model);
         $filePath->callMe();
 
         $this->assertArrayNotHasKey(0, CallbackCounter::$staticParameters);

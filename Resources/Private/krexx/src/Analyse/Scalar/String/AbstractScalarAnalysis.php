@@ -91,6 +91,25 @@ abstract class AbstractScalarAnalysis extends AbstractCallback implements Callba
     abstract public static function isActive(): bool;
 
     /**
+     * We need to do something special here, because there is currently no data
+     * in the parameters. We need to mitigate this by setting some.
+     *
+     * {@inheritDoc}
+     *
+     */
+    protected function dispatchStartEvent(): string
+    {
+        $this->parameters[static::PARAM_DATA] = $this->handledValue;
+        parent::dispatchStartEvent();
+        $this->handledValue = $this->parameters[static::PARAM_DATA];
+
+        // We do not render anything here, because the rendering will be done by
+        // the model later on. We just need to make sure that the parameters are
+        // set correctly.
+        return '';
+    }
+
+    /**
      * Retrieve the meta array and render it.
      *
      * @return string

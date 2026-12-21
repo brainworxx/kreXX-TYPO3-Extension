@@ -1,3 +1,6 @@
+6.1.2
+- Bugfix: The scalar analysis start events do not have any data.
+
 6.1.1
 - Updated to PHP 8.6.
 - Bugfix: Prevent false negatives when testing if kreXX can write to

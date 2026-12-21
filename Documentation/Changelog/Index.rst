@@ -5,6 +5,14 @@ Changelog
 =============================================================
 
 :Version: 6.1.10
+:Date: tbd
+
+Changes:
+    * [Bugfix] The scalar analysis start events do not have any data.
+
+-----
+
+:Version: 6.1.10
 :Date: 2026.11.25
 
 Changes:
