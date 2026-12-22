@@ -136,7 +136,7 @@ class ManualIteration extends AbstractCallback implements CallbackConstInterface
         $messages = $this->pool->messages;
         /** @var Model $model */
         $model = $this->pool->createClass(classname: Model::class)
-            ->setType(type: $messages->getHelp(key: 'foreachType'))
+            ->addType(key: 'foreachType')
             ->addParameter(name: static::PARAM_DATA, value: $result)
             ->injectCallback(object: $this->pool->createClass(classname: ThroughArray::class))
             ->setNormal(normal: $messages->getHelp(key: $helpKey))

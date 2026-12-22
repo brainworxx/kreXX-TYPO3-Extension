@@ -728,7 +728,7 @@ $fontLight: lighter 10px tahoma, verdana;
       }
     }
 
-    .kclass {
+    .kclass, .kclassinternals {
       &::before {
         color: $object;
       }
@@ -742,7 +742,8 @@ $fontLight: lighter 10px tahoma, verdana;
       }
     }
 
-    .kmethod {
+    .kmethodtype,
+    .kdebugmethod {
       &::before {
         color: $object;
       }

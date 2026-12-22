@@ -485,17 +485,23 @@
     .kwrapper .kchild .kstring .kshort::after, .kfatalwrapper-outer .kchild .kstring .kshort::before,
     .kfatalwrapper-outer .kchild .kstring .kshort::after {
       content: '\27'; }
-    .kwrapper .kchild .kclass::before, .kfatalwrapper-outer .kchild .kclass::before {
+    .kwrapper .kchild .kclass::before, .kwrapper .kchild .kclassinternals::before, .kfatalwrapper-outer .kchild .kclass::before, .kfatalwrapper-outer .kchild .kclassinternals::before {
       color: #00AD00; }
-    .kwrapper .kchild .kclass em, .kfatalwrapper-outer .kchild .kclass em {
+    .kwrapper .kchild .kclass em, .kwrapper .kchild .kclassinternals em, .kfatalwrapper-outer .kchild .kclass em, .kfatalwrapper-outer .kchild .kclassinternals em {
       color: #00AD00; }
-    .kwrapper .kchild .kclass span.kname, .kfatalwrapper-outer .kchild .kclass span.kname {
+    .kwrapper .kchild .kclass span.kname, .kwrapper .kchild .kclassinternals span.kname, .kfatalwrapper-outer .kchild .kclass span.kname, .kfatalwrapper-outer .kchild .kclassinternals span.kname {
       color: #00AD00; }
-    .kwrapper .kchild .kmethod::before, .kfatalwrapper-outer .kchild .kmethod::before {
+    .kwrapper .kchild .kmethodtype::before,
+    .kwrapper .kchild .kdebugmethod::before, .kfatalwrapper-outer .kchild .kmethodtype::before,
+    .kfatalwrapper-outer .kchild .kdebugmethod::before {
       color: #00AD00; }
-    .kwrapper .kchild .kmethod em, .kfatalwrapper-outer .kchild .kmethod em {
+    .kwrapper .kchild .kmethodtype em,
+    .kwrapper .kchild .kdebugmethod em, .kfatalwrapper-outer .kchild .kmethodtype em,
+    .kfatalwrapper-outer .kchild .kdebugmethod em {
       color: #00AD00; }
-      .kwrapper .kchild .kmethod em.kreturntype, .kfatalwrapper-outer .kchild .kmethod em.kreturntype {
+      .kwrapper .kchild .kmethodtype em.kreturntype,
+      .kwrapper .kchild .kdebugmethod em.kreturntype, .kfatalwrapper-outer .kchild .kmethodtype em.kreturntype,
+      .kfatalwrapper-outer .kchild .kdebugmethod em.kreturntype {
         color: #919191; }
     .kwrapper .kchild .kclosure::before, .kfatalwrapper-outer .kchild .kclosure::before {
       color: #00AD00; }

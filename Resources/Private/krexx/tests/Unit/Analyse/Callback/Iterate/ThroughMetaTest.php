@@ -239,7 +239,7 @@ class ThroughMetaTest extends AbstractHelper
         $model = $this->renderNothing->model[static::RENDER_EXPANDABLE_CHILD][0];
         $this->assertEquals($payload, $model->getData());
         $this->assertEquals($key, $model->getName());
-        $this->assertEquals('reflection', $model->getType());
+        $this->assertEquals(['reflectionType'], $model->getTypes());
         $this->assertEquals($this->throughMeta::UNKNOWN_VALUE, $model->getNormal());
         $this->assertTrue($model->hasExtra());
     }
@@ -297,7 +297,7 @@ class ThroughMetaTest extends AbstractHelper
         /** @var \Brainworxx\Krexx\Analyse\Model $model */
         $model = $this->renderNothing->model[static::RENDER_EXPANDABLE_CHILD][0];
         $this->assertEquals($key, $model->getName());
-        $this->assertEquals(Krexx::$pool->messages->getHelp('classInternals'), $model->getType());
+        $this->assertEquals(['classInternals'], $model->getTypes());
         $parameters = $model->getParameters();
         $this->assertEquals($payload, $parameters[$this->throughMeta::PARAM_DATA]);
     }

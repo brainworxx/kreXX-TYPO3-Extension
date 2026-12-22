@@ -64,8 +64,8 @@ class SingleEditableChildTest extends AbstractRenderHans
         $this->mockModel(static::GET_NORMAL, 'myNormal');
 
         $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn('Input');
+            ->method(static::GET_TYPES)
+            ->willReturn(['Input']);
 
         // A single input field mus not ask for a skin list.
         $configMock = $this->createMock(Config::class);
@@ -98,8 +98,8 @@ class SingleEditableChildTest extends AbstractRenderHans
             ->method(static::GET_DOMID)
             ->willReturn(Fallback::SETTING_SKIN);
         $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn(Fallback::RENDER_TYPE_SELECT);
+            ->method(static::GET_TYPES)
+            ->willReturn([Fallback::RENDER_TYPE_SELECT]);
 
         $configMock = $this->createMock(Config::class);
         $configMock->expects($this->once())
@@ -131,8 +131,8 @@ class SingleEditableChildTest extends AbstractRenderHans
             ->method(static::GET_DOMID)
             ->willReturn('barf!');
         $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn(Fallback::RENDER_TYPE_SELECT);
+            ->method(static::GET_TYPES)
+            ->willReturn([Fallback::RENDER_TYPE_SELECT]);
 
         $result = $this->renderHans->renderSingleEditableChild($this->modelMock);
         $this->assertStringContainsString('truetruefalsefalse', $result);
@@ -150,8 +150,8 @@ class SingleEditableChildTest extends AbstractRenderHans
             ->method(static::GET_DOMID)
             ->willReturn(Fallback::SETTING_LANGUAGE_KEY);
         $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn(Fallback::RENDER_TYPE_SELECT);
+            ->method(static::GET_TYPES)
+            ->willReturn([Fallback::RENDER_TYPE_SELECT]);
 
         $result = $this->renderHans->renderSingleEditableChild($this->modelMock);
         $this->assertStringContainsString('EnglishenDeutschde', $result);

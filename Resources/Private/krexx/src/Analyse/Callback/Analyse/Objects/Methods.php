@@ -101,7 +101,7 @@ class Methods extends AbstractObjectAnalysis implements ConfigConstInterface
                             ->setDomid(domid: $domId)
                             ->setNormal(normal: $metaMethods)
                             ->setName(name: $metaMethods)
-                            ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                            ->addType(key: 'classInternals')
                     )
                 );
         }
@@ -155,7 +155,7 @@ class Methods extends AbstractObjectAnalysis implements ConfigConstInterface
                 name: static::EVENT_MARKER_ANALYSES_END,
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp(key: 'metaMethods'))
-                    ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                    ->addType(key: 'classInternals')
                     ->addParameter(name: static::PARAM_DATA, value: $methods)
                     ->addParameter(name: static::PARAM_REF, value: $ref)
                     ->setDomId(domid: $domId)

@@ -64,8 +64,6 @@ use Brainworxx\Krexx\View\Messages;
 #[CoversMethod(Model\Normal::class, 'getNormal')]
 #[CoversMethod(Model\AdditionalType::class, 'setAdditional')]
 #[CoversMethod(Model\AdditionalType::class, 'getAdditional')]
-#[CoversMethod(Model\AdditionalType::class, 'setType')]
-#[CoversMethod(Model\AdditionalType::class, 'getType')]
 #[CoversMethod(Model\ConnectorService::class, 'getConnectorLeft')]
 #[CoversMethod(Model\ConnectorService::class, 'getConnectorRight')]
 #[CoversMethod(Model\DomId::class, 'setDomid')]
@@ -83,6 +81,10 @@ use Brainworxx\Krexx\View\Messages;
 #[CoversMethod(Model\Callback::class, 'isExpandable')]
 #[CoversMethod(Model\ConnectorService::class, 'setReturnType')]
 #[CoversMethod(Model\ConnectorService::class, 'getReturnType')]
+#[CoversMethod(Model\AdditionalType::class, 'addType')]
+#[CoversMethod(Model\AdditionalType::class, 'setTypes')]
+#[CoversMethod(Model\AdditionalType::class, 'getTypes')]
+#[CoversMethod(Model\AdditionalType::class, 'retrieveTranslatedTypes')]
 #[CoversMethod(Connectors::class, 'getReturnType')]
 #[CoversMethod(Connectors::class, 'setReturnType')]
 class ModelTest extends AbstractHelper
@@ -365,26 +367,6 @@ class ModelTest extends AbstractHelper
     }
 
     /**
-     * Testing the setter for the type value.
-     */
-    public function testSetType(): void
-    {
-        $data = 'some type';
-        $this->assertEquals($this->model, $this->model->setType($data));
-        $this->assertEquals($data, $this->model->getType());
-    }
-
-    /**
-     * Testing the getter for the type value.
-     */
-    public function testGetType(): void
-    {
-        $data = static::SOME_STRING_TO_PASS_THROUGH;
-        $this->setValueByReflection('type', $data, $this->model);
-        $this->assertEquals($data, $this->model->getType());
-    }
-
-    /**
      * Testing the getter for the left connector.
      */
     public function testGetConnectorLeft(): void
@@ -615,5 +597,22 @@ class ModelTest extends AbstractHelper
         $data = 'string';
         $this->assertEquals($this->model, $this->model->setReturnType($data));
         $this->assertEquals($data, $this->model->getReturnType(), 'Get of it out what you put in.');
+    }
+
+    /**
+     * Test the compoete type handling.
+     */
+    public function testTypes()
+    {
+        $this->model->setTypes(['some', 'types']);
+        $this->assertEquals(['some', 'types'], $this->model->getTypes());
+
+        $this->model->setTypes([]);
+        $this->model->addType('newType');
+        $this->assertEquals(['newType'], $this->model->getTypes());
+
+        $this->model->setTypes([]);
+        $this->model->addType('public')->addType('notTranslated');
+        $this->assertEquals('Public notTranslated', $this->model->retrieveTranslatedTypes());
     }
 }

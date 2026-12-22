@@ -70,7 +70,7 @@ class Getter extends OriginalGetter
             ->injectCallback($this->pool->createClass(classname: ThroughGetter::class))
             ->setName(name: $this->pool->messages->getHelp('getter'))
             ->setHelpid(helpId: 'getterHelpInfo')
-            ->setType(type: $this->pool->messages->getHelp('classInternals'))
+            ->addType(key:'classInternals')
             ->addParameter(name: static::PARAM_IS_GETTER, value: $this->isGetter)
             ->addParameter(name: static::PARAM_REF, value: $ref)
             ->addParameter(name: static::PARAM_NORMAL_GETTER, value: $this->normalGetter)

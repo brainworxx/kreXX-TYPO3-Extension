@@ -87,7 +87,7 @@ class AbstractProcessNoneScalarTest extends AbstractHelper
             'Maximum nesting level for the analysis was reached. I will not go any further.',
             $model->getNormal()
         );
-        $this->assertEquals(ProcessObject::TYPE_OBJECT, $model->getType());
+        $this->assertEquals([ProcessObject::TYPE_OBJECT], $model->getTypes());
         $this->assertTrue($model->hasExtra());
     }
 

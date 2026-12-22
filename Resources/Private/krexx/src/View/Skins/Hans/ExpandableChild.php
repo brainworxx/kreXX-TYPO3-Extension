@@ -96,7 +96,7 @@ trait ExpandableChild
             search: $this->markerExpandableChild,
             replace: [
                 $model->getName(),
-                $model->getType(),
+                $model->retrieveTranslatedTypes(),
                 $this->retrieveTypeClasses(model: $model),
                 $model->getNormal(),
                 $this->renderConnectorLeft(connector: $model->getConnectorLeft()),

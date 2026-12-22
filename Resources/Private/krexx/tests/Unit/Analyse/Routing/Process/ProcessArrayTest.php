@@ -41,6 +41,7 @@ use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\AbstractRouting;
 use Brainworxx\Krexx\Analyse\Routing\Process\AbstractProcessNoneScalar;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessArray;
+use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Service\Config\Fallback;
 use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
@@ -80,7 +81,7 @@ class ProcessArrayTest extends AbstractHelper
         $this->assertEquals(1, CallbackCounter::$counter);
         $this->assertFalse(CallbackCounter::$staticParameters[0][CallbackCounter::PARAM_MULTILINE]);
         $this->assertEquals($fixture, CallbackCounter::$staticParameters[0][CallbackCounter::PARAM_DATA]);
-        $this->assertEquals(CallbackCounter::TYPE_ARRAY, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_ARRAY], $model->getTypes());
         $this->assertEquals(count($fixture) . ' elements', $model->getNormal());
     }
 

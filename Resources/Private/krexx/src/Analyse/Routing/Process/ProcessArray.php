@@ -114,7 +114,7 @@ class ProcessArray extends AbstractProcessNoneScalar implements
         // Dumping all Properties.
         $result = $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setType(type: static::TYPE_ARRAY)
+                model: $this->model->addType(key: static::TYPE_ARRAY)
                     ->setNormal(normal: $count . $this->pool->messages->getHelp(key: 'countElements'))
                     ->addParameter(name: static::PARAM_DATA, value: $this->model->getData())
                     ->addParameter(name: static::PARAM_MULTILINE, value: false)

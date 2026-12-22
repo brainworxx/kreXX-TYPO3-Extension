@@ -98,7 +98,7 @@ class DebugMethods extends AbstractObjectAnalysis implements ConfigConstInterfac
                         name: $funcName,
                         model: $this->pool->createClass(classname: Model::class)
                             ->setName(name: $funcName)
-                            ->setType(type: $this->pool->messages->getHelp(key: 'debugMethod'))
+                            ->addType(key: 'debugMethod')
                             ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                             ->setNormal(normal: static::UNKNOWN_VALUE)
                             ->setHelpid(helpId: $funcName)

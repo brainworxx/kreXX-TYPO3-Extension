@@ -90,7 +90,7 @@ class ProcessBoolean extends AbstractRouting implements ProcessInterface, Proces
             model: $this->dispatchProcessEvent(
                 model: $this->model->setData(data: $data)
                     ->setNormal(normal: $data)
-                    ->setType(type: static::TYPE_BOOL)
+                    ->addType(key: static::TYPE_BOOL)
             )
         );
     }

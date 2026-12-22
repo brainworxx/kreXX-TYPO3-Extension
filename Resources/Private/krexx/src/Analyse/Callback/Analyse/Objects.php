@@ -124,11 +124,10 @@ class Objects extends AbstractCallback implements CallbackConstInterface, Config
     protected function generateDumperList(): array
     {
         $data = $this->parameters[static::PARAM_DATA];
-        $ref = $this->parameters[static::PARAM_REF] = $this->pool->createReflection(data: $data);
         $config = $this->pool->config;
         $stuffToDump = [PublicProperties::class];
         $hayStack = [stdClass::class, __PHP_Incomplete_Class::class];
-        if (in_array(needle: $ref->getName(), haystack: $hayStack, strict: true)) {
+        if (in_array(needle: $this->parameters[static::PARAM_REF]->getName(), haystack: $hayStack, strict: true)) {
             // We ignore everything else for these two types.
             return $stuffToDump;
         }

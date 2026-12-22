@@ -177,7 +177,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[0],
             $fixture[$this->throughMethods::PARAM_DATA][0]->name,
-            'Public Inherited method',
+            ['public', 'inherited', 'methodType'],
             '->',
             '()',
             '',
@@ -190,7 +190,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[1],
             $fixture[$this->throughMethods::PARAM_DATA][1]->name,
-            'Protected Inherited method',
+            ['protected', 'inherited', 'methodType'],
             '->',
             '()',
             '',
@@ -204,7 +204,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[2],
             $fixture[$this->throughMethods::PARAM_DATA][2]->name,
-            'Private method',
+            ['private', 'methodType'],
             '->',
             '()',
             '',
@@ -218,7 +218,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[3],
             $fixture[$this->throughMethods::PARAM_DATA][3]->name,
-            'Private Inherited method',
+            ['private', 'inherited', 'methodType'],
             '->',
             '()',
             '',
@@ -231,7 +231,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[4],
             $fixture[$this->throughMethods::PARAM_DATA][4]->name,
-            'Public Inherited method',
+            ['public', 'inherited', 'methodType'],
             '->',
             '(\someNotExistingClass $parameter)',
             '\someNotExistingClass $parameter',
@@ -244,7 +244,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[5],
             $fixture[$this->throughMethods::PARAM_DATA][5]->name,
-            'Public Final method',
+            ['public', 'final', 'methodType'],
             '->',
             '()',
             '',
@@ -257,7 +257,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[6],
             $fixture[$this->throughMethods::PARAM_DATA][6]->name,
-            'Public method',
+            ['public', 'methodType'],
             '->',
             '($parameter)',
             '$parameter',
@@ -270,7 +270,7 @@ class ThroughMethodsTest extends AbstractHelper
         $this->assertModelValues(
             $models[7],
             $fixture[$this->throughMethods::PARAM_DATA][7]->name,
-            'Protected method',
+            ['protected', 'methodType'],
             '->',
             '()',
             '',
@@ -332,7 +332,7 @@ class ThroughMethodsTest extends AbstractHelper
     protected function assertModelValues(
         Model $model,
         string $name,
-        string $type,
+        array $type,
         string $connectorLeft,
         string $connectorRight,
         string $connectorParameter,
@@ -341,7 +341,7 @@ class ThroughMethodsTest extends AbstractHelper
         string $declaredInClass
     ) {
         $this->assertEquals($name, $model->getName());
-        $this->assertEquals($type, $model->getType());
+        $this->assertEquals($type, $model->getTypes());
         $this->assertEquals($connectorLeft, $model->getConnectorLeft());
         $this->assertEquals($connectorRight, $model->getConnectorRight());
         $this->assertEquals($connectorParameter, $model->getConnectorParameters());

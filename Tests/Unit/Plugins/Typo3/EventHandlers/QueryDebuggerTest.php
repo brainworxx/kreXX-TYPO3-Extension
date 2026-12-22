@@ -114,9 +114,11 @@ class QueryDebuggerTest extends AbstractHelper implements CallbackConstInterface
      */
     public function testHandleNormalObject()
     {
+        $object = new stdClass();
         $fixture = [
-            static::PARAM_DATA => new StdClass(),
-            static::PARAM_NAME => 'whatever'
+            static::PARAM_DATA => $object,
+            static::PARAM_NAME => 'whatever',
+            static::PARAM_REF => Krexx::$pool->createReflection($object)
         ];
 
         $this->mockStrLen()->expects($this->never());
@@ -133,9 +135,11 @@ class QueryDebuggerTest extends AbstractHelper implements CallbackConstInterface
         $renderNothing = new RenderNothing(Krexx::$pool);
         Krexx::$pool->render = $renderNothing;
 
+        $object = $this->createQueryBuilderMock();
         $fixture = [
-            static::PARAM_DATA => $this->createQueryBuilderMock(),
-            static::PARAM_NAME => 'queryBuilder'
+            static::PARAM_DATA => $object,
+            static::PARAM_NAME => 'queryBuilder',
+            static::PARAM_REF => Krexx::$pool->createReflection($object)
         ];
 
         $objectAnalyser = new Objects(Krexx::$pool);
@@ -178,7 +182,8 @@ class QueryDebuggerTest extends AbstractHelper implements CallbackConstInterface
             );
         $fixture = [
             static::PARAM_DATA => $queryBuilderMock,
-            static::PARAM_NAME => 'queryBuilder'
+            static::PARAM_NAME => 'queryBuilder',
+            static::PARAM_REF => Krexx::$pool->createReflection($queryBuilderMock)
         ];
         $objectAnalyser = new Objects(Krexx::$pool);
         $objectAnalyser->setParameters($fixture)->callMe();
@@ -202,7 +207,8 @@ class QueryDebuggerTest extends AbstractHelper implements CallbackConstInterface
         $queryMock = $this->createMock(Query::class);
         $fixture = [
             static::PARAM_DATA => $queryMock,
-            static::PARAM_NAME => 'queryBuilder'
+            static::PARAM_NAME => 'queryBuilder',
+            static::PARAM_REF => Krexx::$pool->createReflection($queryMock)
         ];
 
         $queryParserMock = $this->createMock(Typo3DbQueryParser::class);
@@ -234,7 +240,8 @@ class QueryDebuggerTest extends AbstractHelper implements CallbackConstInterface
             ->willThrowException(new \RuntimeException($expectation));
         $fixture = [
             static::PARAM_DATA => $queryMock,
-            static::PARAM_NAME => 'queryBuilder'
+            static::PARAM_NAME => 'queryBuilder',
+            static::PARAM_REF => Krexx::$pool->createReflection($queryMock)
         ];
 
         $objectAnalyser = new Objects(Krexx::$pool);

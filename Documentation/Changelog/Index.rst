@@ -18,6 +18,7 @@ Changes:
     * [Feature] Allow plugins to register additional getter analysers.
     * [Feature] Added property hook analysis for the getter analysis.
     * [Feature] Added the canHandle event to the scalar analysis.
+    * [Feature] Allow the translation of types.
     * [Change] Dropped support for PHP 7.4, 8.0 and 8.1.
     * [Change] Removed deprecations.
     * [Change] Removed the following configuration settings: :literal:`[output]detectAjax`, :literal:`[properties]analyseScalar`, :literal:`[emergency]maxRuntime` and :literal:`[emergency]memoryLeft`
@@ -41,6 +42,7 @@ Changes:
 :Version: 6.1.11
 :Date: tbd
     * [Bugfix] The scalar analysis start events do not have any data.
+    * [Bugfix] Translated types change the colours of the output.
 
 Changes:
 

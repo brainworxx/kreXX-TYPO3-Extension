@@ -137,8 +137,7 @@ class ThroughLargeArray extends AbstractCallback implements
         $messages = $this->pool->messages;
         if (is_object(value: $value)) {
             // We will not go too deep here, and say only what it is.
-            $model->setType(type: $messages->getHelp(key: 'simpleClassType'))
-                ->setNormal(normal: $value::class);
+            $model->addType(key: 'simpleClassType')->setNormal(normal: $value::class);
 
             return $this->pool->render->renderExpandableChild(model: $model);
         }
@@ -146,7 +145,7 @@ class ThroughLargeArray extends AbstractCallback implements
         if (is_array(value: $value)) {
             // Adding another array to the output may be as bad as a
             // complete object analysis.
-            $model->setType(type: $messages->getHelp(key: 'simpleArrayType'))
+            $model->addType(key: 'simpleArrayType')
                 ->setNormal(normal: $messages->getHelp(key: 'count') . count(value: $value));
 
                 return $this->pool->render->renderExpandableChild(model: $model);

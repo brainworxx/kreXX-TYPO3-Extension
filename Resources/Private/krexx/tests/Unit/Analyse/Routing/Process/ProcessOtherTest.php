@@ -79,7 +79,7 @@ class ProcessOtherTest extends AbstractHelper
         $this->setValueByReflection('model', $model, $processor);
         $processor->handle();
 
-        $this->assertEquals('string', $model->getType());
+        $this->assertEquals(['string'], $model->getTypes());
         $this->assertEquals('Unhandled type: string', $model->getNormal());
         $this->assertArrayHasKey('Help', $model->getJson());
     }

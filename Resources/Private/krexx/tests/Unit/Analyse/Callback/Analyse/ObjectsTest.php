@@ -89,10 +89,13 @@ class ObjectsTest extends AbstractHelper
 
     protected function setUp(): void
     {
-        $this->fixture[CallbackConstInterface::PARAM_DATA] = new SimpleFixture();
-        $this->fixture[CallbackConstInterface::PARAM_NAME] = 'some string';
-
         parent::setUp();
+
+        $object = new SimpleFixture();
+        $this->fixture[CallbackConstInterface::PARAM_DATA] = $object;
+        $this->fixture[CallbackConstInterface::PARAM_NAME] = 'some string';
+        $this->fixture[CallbackConstInterface::PARAM_REF] = Krexx::$pool
+            ->createReflection($object);
 
         // Prevent the class from going deeper!
         Krexx::$pool->rewrite = [

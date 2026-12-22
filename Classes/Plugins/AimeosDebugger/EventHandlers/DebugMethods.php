@@ -148,7 +148,7 @@ class DebugMethods implements CallbackConstInterface
             return $this->pool->render->renderExpandableChild(
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $methodName)
-                    ->setType(type: $this->pool->messages->getHelp(key: 'debugMethod'))
+                    ->addType(key: 'debugMethod')
                     ->setNormal(normal: static::UNKNOWN_VALUE)
                     ->setHelpid(helpId: $methodName)
                     ->setConnectorType(type: ConnectorsEnum::Method)

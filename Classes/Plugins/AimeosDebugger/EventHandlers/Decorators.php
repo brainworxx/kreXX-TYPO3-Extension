@@ -116,7 +116,7 @@ class Decorators extends AbstractAimeosHelper implements EventHandlerInterface, 
             $result .= $this->pool->render->renderExpandableChild(
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp(key: 'aimeosUndecoratedMeth'))
-                    ->setType(type: 'class internals decorator')
+                    ->setTypes(keys: ['classInternals', 'decorator'])
                     ->addParameter(name: static::PARAM_DATA, value: $methods)
                     ->setHelpid(helpId: 'aimeosDecoratorsInfo')
                     ->injectCallback(
@@ -131,7 +131,7 @@ class Decorators extends AbstractAimeosHelper implements EventHandlerInterface, 
             $result .= $this->pool->render->renderExpandableChild(
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp('aimeosDecoratedObj'))
-                    ->setType(type: 'class internals decorator')
+                    ->setTypes(keys: ['classInternals', 'decorator'])
                     ->addParameter(name: static::PARAM_DATA, value: $allReceivers)
                     ->injectCallback(
                         object: $this->pool->createClass(classname: ThroughClassList::class)

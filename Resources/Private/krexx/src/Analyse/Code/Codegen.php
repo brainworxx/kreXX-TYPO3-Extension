@@ -187,7 +187,13 @@ class Codegen implements CallbackConstInterface, ProcessConstInterface
             return;
         }
 
-        $type = $model->getType() === static::TYPE_CLASS ? $model->getNormal() : $model->getType();
+        if (in_array(needle:  static::TYPE_CLASS, haystack: $model->getTypes(), strict: true)) {
+            // We have a class, so we can add a type hint.
+            $type = $model->getNormal();
+        } else {
+            // Stitch together the types, so we can add a type hint.
+            $type = implode(' ', $model->getTypes());
+        }
         foreach (static::TYPE_HINT_WHITE_LIST as $value) {
             if (str_contains(haystack: $name, needle: $value)) {
                 // We are analysing something like:

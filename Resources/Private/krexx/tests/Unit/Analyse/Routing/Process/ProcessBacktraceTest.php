@@ -143,8 +143,8 @@ class ProcessBacktraceTest extends AbstractHelper
             );
 
             $this->assertEquals(
-                CallbackCounter::TYPE_STACK_FRAME,
-                $model->getType(),
+                [CallbackCounter::TYPE_STACK_FRAME],
+                $model->getTypes(),
                 'Asserting the type type of a backtrace step.'
             );
             $this->assertEquals(
@@ -199,8 +199,8 @@ class ProcessBacktraceTest extends AbstractHelper
             );
 
             $this->assertEquals(
-                CallbackCounter::TYPE_STACK_FRAME,
-                $model->getType(),
+                [CallbackCounter::TYPE_STACK_FRAME],
+                $model->getTypes(),
                 'Asserting the type type of a backtrace step.'
             );
             $this->assertEquals(

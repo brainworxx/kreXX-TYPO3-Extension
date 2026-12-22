@@ -133,9 +133,6 @@ div.kwrapper {
 
 .kwrapper select {
     display: inline-block;
-    -webkit-appearance: menulist;
-    -moz-appearance: menulist;
-    -o-appearance: menulist;
     appearance: menulist;
 }
 
@@ -310,8 +307,6 @@ div.kwrapper {
 
 .kwrapper .kbg-wrapper.kfatal {
     background-color: #303030;
-    -webkit-border-radius: 15px;
-    -moz-border-radius: 15px;
     border-radius: 15px;
     padding: 15px 0;
     margin-bottom: 25px;
@@ -551,8 +546,6 @@ div.kwrapper {
     -webkit-linear-gradient(225deg, transparent 8px, #303030 10px),
     -webkit-linear-gradient(315deg, transparent 8px, #303030 10px);
     background-position: bottom left, bottom right, top right, top left;
-    -moz-background-size: 50% 50%;
-    -webkit-background-size: 50% 50%;
     background-size: 50% 50%;
     background-repeat: no-repeat;
     float: left;
@@ -625,19 +618,26 @@ div.kwrapper {
 }
 
 .kwrapper .kclass::before,
-.kwrapper .kmethod::before,
+.kwrapper .kclassinternals::before,
+.kwrapper .kdebugmethod::before,
+.kwrapper .kmethodtype::before,
 .kwrapper .kclosure::before {
     color: #a6e22a;
 }
 
 .kwrapper .kclass em,
-.kwrapper .kmethod em,
+.kwrapper .kclassinternals em,
+.kwrapper .kdebugmethod em,
+.kwrapper .kmethodtype em,
 .kwrapper .kclass span.kname,
+.kwrapper .kclassinternals span.kname,
 .kwrapper .kclosure em {
     color: #a6e22a;
 }
 
-.kwrapper .kmethod .karrow.ktype {
+.kwrapper .kdebugmethod .karrow.ktype,
+.kwrapper .kmethodtype .karrow.ktype
+{
     font-size: 10px;
 }
 
@@ -736,8 +736,6 @@ div.kwrapper {
     background-color: #fff;
     border: 1px solid #303030;
     color: #303030;
-    -webkit-border-radius: 8px;
-    -moz-border-radius: 8px;
     border-radius: 8px;
     padding: 4px;
     font: 14px tahoma, verdana;
@@ -821,11 +819,8 @@ div.kwrapper {
     color: #303030;
     background-color: #dbdbdb;
     padding: 5px;
-    margin: 5px;
-    -webkit-border-radius: 8px;
-    -moz-border-radius: 8px;
     border-radius: 8px;
-    margin-left: 15px;
+    margin: 5px 5px 5px 15px;
 }
 
 .kwrapper .kchild .kel .kodsp ::selection,

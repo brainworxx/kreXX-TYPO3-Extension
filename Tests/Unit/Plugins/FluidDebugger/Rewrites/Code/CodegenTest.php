@@ -77,7 +77,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('debugmethod');
-        $model->setType('Debug method');
+        $model->addType('debugMethod');
         $this->assertEquals($codeGen::UNKNOWN_VALUE, $codeGen->generateSource($model));
 
         // The special debug method getProperties
@@ -85,7 +85,7 @@ class CodegenTest extends AbstractHelper
         $codeGen->setCodegenAllowed(true);
         $model = new Model(Krexx::$pool);
         $model->setName('getProperties');
-        $model->setType('Debug method');
+        $model->addType('debugMethod');
         $this->assertEquals('properties', $codeGen->generateSource($model));
 
         // The VHS version.
@@ -128,7 +128,7 @@ class CodegenTest extends AbstractHelper
         // A child of _all. Sounds like a black metal song.
         $model = new Model(Krexx::$pool);
         $model->setName('child');
-        $model->setType(ProcessConstInterface::TYPE_ARRAY);
+        $model->addType(ProcessConstInterface::TYPE_ARRAY);
         $emergencyMock = $this->createMock(Emergency::class);
         $emergencyMock->expects($this->once())
             ->method('getNestingLevel')

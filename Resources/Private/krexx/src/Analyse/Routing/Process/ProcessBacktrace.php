@@ -117,7 +117,7 @@ class ProcessBacktrace extends AbstractCallback implements
             $output .= $this->pool->render->renderExpandableChild(
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $step)
-                    ->setType(type: static::TYPE_STACK_FRAME)
+                    ->addType(key: static::TYPE_STACK_FRAME)
                     ->addParameter(name: static::PARAM_DATA, value: $backtrace[$step - 1])
                     ->injectCallback(object: $this->pool->createClass(classname: BacktraceStep::class))
             );

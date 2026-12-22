@@ -134,11 +134,11 @@ class ThroughMethods extends AbstractCallback implements CallbackConstInterface
                     ->setConnectorParameters(params: rtrim(
                         string: $this->retrieveParameters(reflectionMethod: $refMethod, methodData: $methodData),
                         characters: ', '
-                    ))->setType(type: $this->getDeclarationKeywords(
+                    ))->setTypes(keys: $this->getDeclarationKeywords(
                         reflectionMethod: $refMethod,
                         declaringClass: $declaringClass,
                         reflectionClass: $refClass
-                    ) . $messages->getHelp('methodType'))
+                    ))
                     ->setConnectorType(type: $this->retrieveConnectorType(reflectionMethod: $refMethod))
                     ->addParameter(name: static::PARAM_DATA, value: $methodData)
                     ->setCodeGenType(codeGenType: $refMethod->isPublic() ? CodeGenEnum::Public : null)
@@ -231,27 +231,36 @@ class ThroughMethods extends AbstractCallback implements CallbackConstInterface
      * @param \ReflectionClass $reflectionClass
      *   The class that we are currently analysing.
      *
-     * @return string
+     * @return array
      *   All declaring keywords + the info if this method was inherited.
      */
     protected function getDeclarationKeywords(
         ReflectionMethod $reflectionMethod,
         ReflectionClass $declaringClass,
         ReflectionClass $reflectionClass
-    ): string {
-        $messages = $this->pool->messages;
+    ): array {
+        $result = [];
         if ($reflectionMethod->isPublic()) {
-            $result = $messages->getHelp(key: 'public');
+            $result[] = 'public';
         } elseif ($reflectionMethod->isProtected()) {
-            $result = $messages->getHelp(key: 'protected');
+            $result[] = 'protected';
         } else {
-            $result = $messages->getHelp(key: 'private');
+            $result[] = 'private';
         }
 
-        $result .= $declaringClass->getName() === $reflectionClass->getName() ? '' :
-            ' ' . $messages->getHelp(key: 'inherited');
-        $result .= $reflectionMethod->isStatic() ? ' ' . $messages->getHelp(key: 'static') : '';
-        $result .= $reflectionMethod->isFinal() ? ' ' . $messages->getHelp(key: 'final') : '';
+        if ($declaringClass->getName() !== $reflectionClass->getName()) {
+            $result[] = 'inherited';
+        }
+        if ($reflectionMethod->isAbstract()) {
+            $result[] = 'abstract';
+        }
+        if ($reflectionMethod->isFinal()) {
+            $result[] = 'final';
+        }
+        if ($reflectionMethod->isStatic()) {
+            $result[] = 'static';
+        }
+        $result[] = 'methodType';
 
         return $result;
     }

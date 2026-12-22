@@ -51,7 +51,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 class ThroughConstantsTest extends AbstractHelper
 {
     public const  SKIPPED_REASON = 'Skipped due to wrong PHP version.';
-    public const  PUBLIC_CONSTANT = 'Public constant ';
+    public const  PUBLIC_CONSTANT = ['publicConstant'];
     public const  STATIC_COLON_COLON = 'static::';
 
     /**
@@ -115,8 +115,8 @@ class ThroughConstantsTest extends AbstractHelper
         $this->assertCount(3, $models);
         $this->assertEquals(ConstantsFixture71::CONST_1, $models[0]->getData());
         $this->assertEquals(ConstantsFixture71::CONST_2, $models[1]->getData());
-        $this->assertEquals(static::PUBLIC_CONSTANT, $models[0]->getAdditional());
-        $this->assertEquals(static::PUBLIC_CONSTANT, $models[1]->getAdditional());
+        $this->assertEquals(static::PUBLIC_CONSTANT, $models[0]->getTypes());
+        $this->assertEquals(static::PUBLIC_CONSTANT, $models[1]->getTypes());
         $this->assertEquals('CONST_1', $models[0]->getName());
         $this->assertEquals('CONST_2', $models[1]->getName());
         $this->assertEquals('\\' . ConstantsFixture71::class . '::', $models[0]->getConnectorLeft());
@@ -143,10 +143,10 @@ class ThroughConstantsTest extends AbstractHelper
         $this->assertEquals(ConstantsFixture71::CONST_2, $models[1]->getData());
         $this->assertEquals('string', $models[2]->getData());
         $this->assertEquals(21, $models[3]->getData());
-        $this->assertEquals(static::PUBLIC_CONSTANT, $models[0]->getAdditional());
-        $this->assertEquals(static::PUBLIC_CONSTANT, $models[1]->getAdditional());
-        $this->assertEquals('Protected constant ', $models[2]->getAdditional());
-        $this->assertEquals('Private constant ', $models[3]->getAdditional());
+        $this->assertEquals(static::PUBLIC_CONSTANT, $models[0]->getTypes());
+        $this->assertEquals(static::PUBLIC_CONSTANT, $models[1]->getTypes());
+        $this->assertEquals(['protectedConstant'], $models[2]->getTypes());
+        $this->assertEquals(['privateConstant'], $models[3]->getTypes());
         $this->assertEquals('CONST_1', $models[0]->getName());
         $this->assertEquals('CONST_2', $models[1]->getName());
         $this->assertEquals('CONST_3', $models[2]->getName());

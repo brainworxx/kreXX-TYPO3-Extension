@@ -92,7 +92,7 @@ class ProcessOther extends AbstractRouting implements ProcessInterface
         $type = $this->pool->encodingService->encodeString(data: gettype(value: $this->model->getData()));
         return $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setType(type: $type)
+                model: $this->model->addType(key:  $type)
                     ->setNormal(normal: $this->pool->messages->getHelp(key: 'UnhandledType') . $type)
                     ->setHelpid(helpId: 'unhandedOtherHelp')
             )

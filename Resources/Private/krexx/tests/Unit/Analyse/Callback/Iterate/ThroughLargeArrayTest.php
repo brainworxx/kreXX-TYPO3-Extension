@@ -98,14 +98,14 @@ class ThroughLargeArrayTest extends AbstractHelper
         $this->assertTrue(count($this->routingMock->model) === 1);
 
         // Test the types of the model
-        $this->assertEquals('', $this->routingMock->model[0]->getType());
+        $this->assertEquals([], $this->routingMock->model[0]->getTypes());
         $this->assertEquals(
-            'Simplified array analysis',
-            $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getType()
+            ['simpleArrayType'],
+            $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getTypes()
         );
         $this->assertEquals(
-            'Simplified class analysis',
-            $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getType()
+            ['simpleClassType'],
+            $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getTypes()
         );
 
         // Test of the simple type got the right value

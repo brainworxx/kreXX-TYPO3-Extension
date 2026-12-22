@@ -91,7 +91,7 @@ class ErrorObject extends AbstractObjectAnalysis implements BacktraceConstInterf
                     ->setName(name: $this->pool->messages->getHelp(key: 'sourceCode'))
                     ->setNormal(normal: static::UNKNOWN_VALUE)
                     ->setHasExtra(value: true)
-                    ->setType(type: $this->pool->messages->getHelp(key: 'phpType'))
+                    ->addType(key: 'phpType')
             )
         );
     }
@@ -138,7 +138,7 @@ class ErrorObject extends AbstractObjectAnalysis implements BacktraceConstInterf
                     name: static::TRACE_BACKTRACE,
                     model: $this->pool->createClass(classname: Model::class)
                         ->setName(name: $this->pool->messages->getHelp(key: 'backTrace'))
-                        ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                        ->addType(key: 'classInternals')
                         ->addParameter(name: static::PARAM_DATA, value: $trace)
                         ->injectCallback(
                             object: $this->pool->createClass(classname: ProcessBacktrace::class)

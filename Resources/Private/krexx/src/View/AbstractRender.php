@@ -137,7 +137,7 @@ abstract class AbstractRender implements RenderInterface
     {
         $typeClasses = $model->isExpandable() ? 'kexpand ' : ' ';
 
-        foreach (explode(separator: ' ', string: $model->getType()) as $typeClass) {
+        foreach ($model->getTypes() as $typeClass) {
             $typeClasses .= 'k' . $typeClass . ' ';
         }
 

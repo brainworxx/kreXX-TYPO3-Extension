@@ -121,7 +121,7 @@ abstract class AbstractProcessNoneScalar extends AbstractRouting implements Proc
 
         $model->setData(data: $text)
             ->setNormal(normal: $this->pool->messages->getHelp(key: 'maximumLevelReached1'))
-            ->setType(type: is_array(value: $model->getData()) ? static::TYPE_ARRAY : static::TYPE_OBJECT)
+            ->addType(key: is_array(value: $model->getData()) ? static::TYPE_ARRAY : static::TYPE_OBJECT)
             ->setHasExtra(value: true);
 
         // Render it directly.

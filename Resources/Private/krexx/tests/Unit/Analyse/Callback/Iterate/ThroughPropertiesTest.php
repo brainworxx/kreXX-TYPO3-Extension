@@ -213,7 +213,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ->callMe();
 
         // Retrieve the result models and assert them.
-        $public = 'Public ';
+        $public = ['public'];
         $models = $routeNothing->model;
 
         $complexDeclarationString = DIRECTORY_SEPARATOR . 'tests' . DIRECTORY_SEPARATOR .
@@ -265,7 +265,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public Unset '
+            ['public', 'unset']
         );
 
         // protectedProperty
@@ -280,7 +280,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Protected '
+            ['protected']
         );
 
         // myProperty
@@ -294,7 +294,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Private '
+            ['private']
         );
 
         // longString
@@ -324,7 +324,7 @@ class ThroughPropertiesTest extends AbstractHelper
             $expectedJson,
             '::',
             '',
-            'Public Static '
+            ['public', 'static']
         );
 
         // myProperty
@@ -339,7 +339,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Private Inherited '
+            ['private', 'inherited']
         );
 
         // inheritedPublic
@@ -353,7 +353,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public Inherited '
+            ['public', 'inherited']
         );
 
         // inheritedNull
@@ -367,7 +367,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Protected Inherited '
+            ['protected', 'inherited']
         );
 
         // traitProperty
@@ -381,7 +381,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Protected '
+            ['protected']
         );
 
         // The special undeclared one.
@@ -395,7 +395,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->{\'',
             '\'}',
-            'Public Dynamic '
+            ['dynamic', 'public']
         );
 
         // A array default value.
@@ -410,7 +410,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public '
+            $public
         );
 
         // A float default value.
@@ -425,7 +425,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public '
+            $public
         );
 
 
@@ -441,7 +441,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Protected '
+            ['protected']
         );
     }
 
@@ -534,7 +534,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public Readonly Uninitialized '
+            ['public', 'readonly', 'uninitialized']
         );
     }
 
@@ -579,7 +579,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public '
+            ['public']
         );
     }
 
@@ -621,7 +621,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public '
+            ['public']
         );
     }
 
@@ -643,7 +643,7 @@ class ThroughPropertiesTest extends AbstractHelper
         array $json,
         string $conectorLeft,
         string $connectorRight,
-        string $additional
+        array $additional
     ) {
         // The declared in path may differ, depending where the kreXX lib is
         // installed. We only test the ends with part.
@@ -661,7 +661,7 @@ class ThroughPropertiesTest extends AbstractHelper
         $this->assertEquals($name, $model->getName());
         $this->assertEquals($conectorLeft, $model->getConnectorLeft());
         $this->assertEquals($connectorRight, $model->getConnectorRight());
-        $this->assertEquals($additional, $model->getAdditional(), $model->getName());
+        $this->assertEquals($additional, $model->getTypes(), $model->getName());
     }
 
     /**
@@ -712,7 +712,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public Uninitialized '
+            ['public', 'uninitialized']
         );
 
         // And now with a delegate container.
@@ -738,7 +738,7 @@ class ThroughPropertiesTest extends AbstractHelper
             ],
             '->',
             '',
-            'Public Uninitialized '
+            ['public', 'uninitialized']
         );
     }
 }

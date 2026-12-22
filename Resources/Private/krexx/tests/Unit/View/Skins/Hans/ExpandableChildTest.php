@@ -81,9 +81,9 @@ class ExpandableChildTest extends AbstractRenderHans
         $this->mockModel(static::GET_HAS_EXTRAS, true);
         $this->mockModel(static::GET_DATA, 'eXXtra');
 
-        $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn('Stringh In-Tee-Ger');
+        $this->modelMock->expects($this->exactly(1))
+            ->method(static::GET_TYPES)
+            ->willReturn(['Stringh', 'In-Tee-Ger']);
 
         $codegenMock = $this->createMock(Codegen::class);
         $codegenMock->expects($this->once())
@@ -103,8 +103,8 @@ class ExpandableChildTest extends AbstractRenderHans
         Krexx::$pool->chunks = $chunkMock;
 
         $result = $this->renderHans->renderExpandableChild($this->modelMock, true);
-        $this->assertStringContainsString('Stringh', $result);
-        $this->assertStringContainsString('In-Tee-Ger', $result);
+        $this->assertStringContainsString('kstringh', $result);
+        $this->assertStringContainsString('kin-tee-ger', $result);
         $this->assertStringContainsString('another name', $result);
         $this->assertStringContainsString('not normal', $result);
         $this->assertStringContainsString('some conn', $result);

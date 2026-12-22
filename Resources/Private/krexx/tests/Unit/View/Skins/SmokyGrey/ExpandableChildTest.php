@@ -69,9 +69,9 @@ class ExpandableChildTest extends AbstractRenderSmokyGrey
         $this->mockModel(static::GET_DOMID, 'passport');
         $this->mockModel(static::RENDER_ME, 'birdnest');
 
-        $this->modelMock->expects($this->exactly(2))
-            ->method(static::GET_TYPE)
-            ->willReturn('my type');
+        $this->modelMock->expects($this->exactly(1))
+            ->method('getTypes')
+            ->willReturn(['my', 'type']);
 
         $emergencyMock = $this->createMock(Emergency::class);
         $emergencyMock->expects($this->once())
@@ -97,8 +97,8 @@ class ExpandableChildTest extends AbstractRenderSmokyGrey
 
         $result = $this->renderSmokyGrey->renderExpandableChild($this->modelMock);
         $this->assertStringContainsString('Model name', $result);
-        $this->assertStringContainsString('my', $result);
-        $this->assertStringContainsString('type', $result);
+        $this->assertStringContainsString('kmy', $result);
+        $this->assertStringContainsString('ktype', $result);
         $this->assertStringContainsString('Turbo Pasquale', $result);
         $this->assertStringContainsString('I am not', $result);
         $this->assertStringContainsString('he who must not be pampered', $result);

@@ -248,7 +248,7 @@ class ThroughGetter extends AbstractCallback implements CallbackConstInterface {
             // We render this right away, without any routing.
             return $this->pool->render->renderExpandableChild(model: $this->dispatchEventWithModel(
                 name: __FUNCTION__ . static::EVENT_MARKER_END,
-                model: $model->setType(type: $messages->getHelp(key: 'getterValueUnknown'))
+                model: $model->addType(key: $messages->getHelp(key: 'getterValueUnknown'))
                     ->setNormal(normal: $messages->getHelp(key: 'getterValueUnknown'))
                     ->addJsonHint(hint: $messages->getHelp(key: 'getterUnknown'))
             ));

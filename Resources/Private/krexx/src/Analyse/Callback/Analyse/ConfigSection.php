@@ -108,7 +108,7 @@ class ConfigSection extends AbstractCallback implements CallbackConstInterface, 
                 model: $model->setData(data: $name)
                     ->setName(name: $value)
                     ->setNormal(normal: $setting->getSource())
-                    ->setType(type: $setting->getType())->setDomid(domid: $id)
+                    ->addType(key: $setting->getType())->setDomid(domid: $id)
             );
         }
 
@@ -116,7 +116,7 @@ class ConfigSection extends AbstractCallback implements CallbackConstInterface, 
             model: $model->setData(data: $value)
                 ->setName(name: $name)
                 ->setNormal(normal: $value)
-                ->setType(type: $setting->getSource())
+                ->addType(key: $setting->getSource())
         );
     }
 

@@ -53,7 +53,7 @@ abstract class AbstractRenderHans extends AbstractHelper
     public const GET_JSON = 'getJson';
     public const GET_HAS_EXTRAS = 'hasExtra';
     public const GET_DATA = 'getData';
-    public const GET_TYPE = 'getType';
+    public const GET_TYPES = 'getTypes';
     public const RENDER_ME = 'renderMe';
     public const GET_RETURN_TYPE = 'getReturnType';
 

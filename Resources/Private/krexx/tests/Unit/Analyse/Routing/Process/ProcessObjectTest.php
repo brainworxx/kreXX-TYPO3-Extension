@@ -38,6 +38,7 @@ namespace Brainworxx\Krexx\Tests\Unit\Analyse\Routing\Process;
 use Brainworxx\Krexx\Analyse\Model;
 use Brainworxx\Krexx\Analyse\Routing\AbstractRouting;
 use Brainworxx\Krexx\Analyse\Routing\Process\AbstractProcessNoneScalar;
+use Brainworxx\Krexx\Analyse\Routing\Process\ProcessConstInterface;
 use Brainworxx\Krexx\Analyse\Routing\Process\ProcessObject;
 use Brainworxx\Krexx\Krexx;
 use Brainworxx\Krexx\Service\Flow\Emergency;
@@ -45,6 +46,7 @@ use Brainworxx\Krexx\Service\Plugin\PluginConfigInterface;
 use Brainworxx\Krexx\Tests\Fixtures\SimpleFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Krexx\Tests\Helpers\RenderNothing;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use stdClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
@@ -91,12 +93,43 @@ class ProcessObjectTest extends AbstractHelper
         $processor->canHandle($model);
         $processor->handle();
 
-        $this->assertEquals(ProcessObject::TYPE_CLASS, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_CLASS], $model->getTypes());
         $this->assertEquals('\\' . SimpleFixture::class, $model->getNormal());
         $this->assertNotEmpty($model->getDomid());
         $parameters = $model->getParameters();
         $this->assertEquals($parameters[ProcessObject::PARAM_DATA], $fixture);
         $this->assertEquals('$myObject', $parameters[ProcessObject::PARAM_NAME]);
+    }
+
+    #[AllowMockObjectsWithoutExpectations]
+    public function testProcessWithProxy()
+    {
+        if (!method_exists(\ReflectionClass::class, 'newLazyGhost')) {
+            $this->markTestSkipped('Wrtong PHP version. This test requires PHP 8.4 or higher.');
+        }
+        Krexx::$pool->render = new RenderNothing(Krexx::$pool);
+        $this->mockEmergencyHandler();
+        $object = new SimpleFixture();
+        $reflection = new \ReflectionClass($object);
+        $fixture = $reflection->newLazyGhost(
+            static function ($proxy, $method, $parameters, &$initializer) use ($object) {
+                $initializer = null;
+                foreach (get_object_vars($object) as $name => $value) {
+                    $proxy->$name = $value;
+                }
+            }
+        );
+        $model = new Model(Krexx::$pool);
+        $model->setData($fixture);
+        $model->setName('$myObject');
+
+        $processor = new ProcessObject(Krexx::$pool);
+        $this->mockEventService(
+            [ProcessObject::class . PluginConfigInterface::START_PROCESS, null, $model]
+        );
+        $processor->canHandle($model);
+        $processor->handle();
+        $this->assertEquals(['lazy', ProcessConstInterface::TYPE_CLASS], $model->getTypes());
     }
 
     /**

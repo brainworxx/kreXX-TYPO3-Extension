@@ -55,15 +55,28 @@ trait AdditionalType
     /**
      * The type of the variable we are analysing, in a string.
      *
+     * @deprecated
+     *   Since 7.0.0. Use types instead.
+     *
      * @var string
      */
     protected string $type = '';
+
+    /**
+     * The translation strings for the types of the variable we are analysing.
+     *
+     * @var array
+     */
+    protected array $types = [];
 
     /**
      * Setter for additional.
      *
      * @param string $additional
      *   The long result of the analysis.
+     *
+     * @deprecated
+     *   Since 7.0.0. Use addType() instead.
      *
      * @return Model
      *   $this, for chaining.
@@ -77,6 +90,9 @@ trait AdditionalType
     /**
      * Getter for additional
      *
+     * @deprecated
+     *   Since 7.0.0. Will be removed.
+     *
      * @return string
      *   The long result of the analysis.
      */
@@ -86,10 +102,77 @@ trait AdditionalType
     }
 
     /**
+     * Setter for the types.
+     *
+     * @param string $key
+     *   Translation key for the type of the variable we are analysing.
+     *
+     * @return Model
+     *   $this, for chaining.
+     */
+    public function addType(string $key): Model
+    {
+        $this->types[] = $key;
+        return $this;
+    }
+
+    /**
+     * Setter for the types.
+     *
+     * @param array $keys
+     *   Translation keys for the types of the variable we are analysing.
+     *
+     * @return Model
+     *   $this, for chaining.
+     */
+    public function setTypes(array $keys): Model
+    {
+        $this->types = $keys;
+        return $this;
+    }
+
+    /**
+     * Getter for the types.
+     *
+     * @return array
+     *   The types of the variable we are analysing
+     */
+    public function getTypes(): array
+    {
+        return $this->types;
+    }
+
+    /**
+     * Getter for the translated types.
+     *
+     * @return string
+     *   The translated types of the variable we are analysing
+     */
+    public function retrieveTranslatedTypes(): string
+    {
+        $result = '';
+        $messages = $this->pool->messages;
+        foreach ($this->types as $type) {
+            $translation = $messages->getHelp($type);
+            if (empty($translation)) {
+                $translation = $type;
+            }
+            $result .= $translation . ' ';
+        }
+
+        return trim($result);
+    }
+
+    /**
      * Setter for the type.
      *
      * @param string $type
      *   The type of the variable we are analysing.
+     *
+     * @deprecated
+     *   Since 7.0.0. Use addType() instead.
+     * @codeCoverageIgnore
+     *   We do not test deprecated methods.
      *
      * @return Model
      *   $this, for chaining.
@@ -102,6 +185,11 @@ trait AdditionalType
 
     /**
      * Getter for the type.
+     *
+     * @deprecated
+     *   Since 7.0.0. Use getTypes() instead.
+     * @codeCoverageIgnore
+     *   We do not test deprecated methods.
      *
      * @return string
      *   The type of the variable we are analysing

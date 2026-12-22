@@ -114,7 +114,7 @@ class ProcessResource extends AbstractRouting implements ProcessInterface, Callb
         // Output metadata from the class.
         return $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setType(type: static::TYPE_RESOURCE)
+                model: $this->model->addType(key: static::TYPE_RESOURCE)
                     ->addParameter(name: static::PARAM_DATA, value: $meta)
                     ->setNormal(normal: $typeString)
                     ->injectCallback(object: $this->pool->createClass(classname: ThroughResource::class))
@@ -139,7 +139,7 @@ class ProcessResource extends AbstractRouting implements ProcessInterface, Callb
             model: $this->dispatchNamedEvent(
                 name: __FUNCTION__,
                 model: $model->setNormal(normal: gettype(value: $resource))
-                    ->setType(type: static::TYPE_RESOURCE)
+                    ->addType(key: static::TYPE_RESOURCE)
             )
         );
     }

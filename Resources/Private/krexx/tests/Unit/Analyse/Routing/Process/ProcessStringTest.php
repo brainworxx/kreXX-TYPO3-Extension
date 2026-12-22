@@ -68,9 +68,9 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 class ProcessStringTest extends AbstractHelper
 {
 
-    public const  BUFFER_INFO = 'bufferInfo';
-    public const  ENCODING = 'some encoding';
-    public const  ENCODING_PREFIX = 'encoded ';
+    public const BUFFER_INFO = 'bufferInfo';
+    public const ENCODING = 'some encoding';
+    public const ENCODING_PREFIX = 'encoded ';
 
     /**
      * @var ProcessString
@@ -142,7 +142,7 @@ class ProcessStringTest extends AbstractHelper
         $fixture = 'short string';
         $model = $this->prepareMocksAndRunTest($fixture . '<');
 
-        $this->assertEquals(ProcessConstInterface::TYPE_STRING, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_STRING], $model->getTypes());
         $this->assertEquals(13, $model->getJson()['Length']);
         $this->assertEquals($fixture . '&lt;', $model->getNormal());
         $this->assertEquals(false, $model->hasExtra());
@@ -158,7 +158,7 @@ class ProcessStringTest extends AbstractHelper
         $fixture = 'short string';
         $model = $this->prepareMocksAndRunTest($fixture . substr('üä', 1));
 
-        $this->assertEquals(ProcessConstInterface::TYPE_STRING, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_STRING], $model->getTypes());
         $this->assertEquals(14, $model->getJson()['Length']);
         $this->assertEquals('&#115;&#104;&#111;&#114;&#116;&#32;&#115;&#116;&#114;&#105;&#110;&#103;&#63;&#228;', $model->getNormal());
         $this->assertEquals('broken', $model->getJson()['Encoding']);
@@ -177,7 +177,7 @@ class ProcessStringTest extends AbstractHelper
         $fileInfo = 'some mimetype';
         $model = $this->prepareMocksAndRunTest($fixture, $fileInfo);
 
-        $this->assertEquals(ProcessConstInterface::TYPE_STRING, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_STRING], $model->getTypes());
         $this->assertEquals($length, $model->getJson()['Length']);
         $this->assertEquals($fixture, $model->getNormal());
         $this->assertEquals($fileInfo, $model->getJson()['Mimetype string']);
@@ -196,7 +196,7 @@ class ProcessStringTest extends AbstractHelper
         $fileInfo = 'some mimetype';
         $model = $this->prepareMocksAndRunTest('>' . $fixture . '<', $fileInfo);
 
-        $this->assertEquals(ProcessConstInterface::TYPE_STRING, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_STRING], $model->getTypes());
         $this->assertEquals($length, $model->getJson()['Length']);
         $this->assertEquals(
             '&gt;' . substr($fixture, 0, 49) .  CallbackConstInterface::UNKNOWN_VALUE,
@@ -217,7 +217,7 @@ class ProcessStringTest extends AbstractHelper
         $fixture = 'some' . PHP_EOL . 'string';
         $model = $this->prepareMocksAndRunTest($fixture . '&');
 
-        $this->assertEquals(ProcessConstInterface::TYPE_STRING, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_STRING], $model->getTypes());
         $this->assertEquals(strlen($fixture . '&'), $model->getJson()['Length']);
         $this->assertEquals(
             $fixture . '&amp;' . CallbackConstInterface::UNKNOWN_VALUE,

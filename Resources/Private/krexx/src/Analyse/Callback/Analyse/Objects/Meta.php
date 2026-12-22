@@ -89,7 +89,11 @@ class Meta extends AbstractObjectAnalysis
         $name = $this->parameters[static::PARAM_META_NAME] ?? $this->pool->messages->getHelp(key: 'metaClassData');
 
         // We need to check, if we have a meta recursion here.
-        $domId = $this->generateDomIdFromClassname(data: $ref->getName());
+        if ($ref->getLazyCallback() !== null) {
+            $domId = '';
+        } else {
+            $domId = $this->generateDomIdFromClassname(data: $ref->getName());
+        }
         if ($this->pool->recursionHandler->isInMetaHive(domId: $domId)) {
             // We have been here before.
             // We skip this one, and leave it to the js recursion handler!
@@ -102,7 +106,7 @@ class Meta extends AbstractObjectAnalysis
                             ->setDomid(domid: $domId)
                             ->setNormal(normal: $name)
                             ->setName(name: $name)
-                            ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                            ->addType(key: 'classInternals')
                     )
                 );
         }
@@ -132,7 +136,7 @@ class Meta extends AbstractObjectAnalysis
             model: $this->pool->createClass(classname: Model::class)
                 ->setName(name: $name)
                 ->setDomid(domid: $domId)
-                ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                ->addType(key: 'classInternals')
                 ->addParameter(name: static::PARAM_DATA, value: $this->generateMetaData($ref))
                 ->injectCallback(object: $this->pool->createClass(classname: ThroughMeta::class))
         ));

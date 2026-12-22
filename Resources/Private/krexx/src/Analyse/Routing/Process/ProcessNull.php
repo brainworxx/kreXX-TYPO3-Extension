@@ -88,7 +88,7 @@ class ProcessNull extends AbstractRouting implements ProcessInterface, ProcessCo
         $data = 'NULL';
         return $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setData(data: $data)->setNormal(normal: $data)->setType(type: static::TYPE_NULL)
+                model: $this->model->setData(data: $data)->setNormal(normal: $data)->addType(key: static::TYPE_NULL)
             )
         );
     }

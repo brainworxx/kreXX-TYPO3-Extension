@@ -148,7 +148,7 @@ abstract class AbstractController implements ConfigConstInterface
             caller: $caller,
             model: $this->pool->createClass(classname: Model::class)
                 ->setName(name: $path)
-                ->setType(type: $pathToConfig)
+                ->addType(key: $pathToConfig)
                 ->setHelpid(helpId: 'currentSettings')
                 ->injectCallback(
                     object: $this->pool->createClass(classname: ThroughConfig::class)

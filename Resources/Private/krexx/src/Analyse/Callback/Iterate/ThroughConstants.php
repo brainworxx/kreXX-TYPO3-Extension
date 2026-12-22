@@ -95,7 +95,7 @@ class ThroughConstants extends AbstractCallback implements CallbackConstInterfac
                 $output .= $this->pool->routing->analysisHub(
                     model: $this->pool->createClass(classname: Model::class)
                         ->setData(data: $constantValue)
-                        ->setAdditional(additional: $this->retrieveAdditionalData($reflectionConstant))
+                        ->addType(key: $this->retrieveAdditionalData($reflectionConstant))
                         ->setName(name: $constantName)
                         ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                         ->setCustomConnectorLeft(customConnectorLeft: $prefix . '::')
@@ -118,15 +118,15 @@ class ThroughConstants extends AbstractCallback implements CallbackConstInterfac
     protected function retrieveAdditionalData(ReflectionClassConstant $reflectionConstant): string
     {
         if ($reflectionConstant->isPublic()) {
-            return $this->pool->messages->getHelp(key: 'publicConstant');
+            return 'publicConstant';
         }
 
         if ($reflectionConstant->isProtected()) {
-            return $this->pool->messages->getHelp(key: 'protectedConstant');
+            return 'protectedConstant';
         }
 
         // It either is public, protected or private, and nothing else.
-        return $this->pool->messages->getHelp(key: 'privateConstant');
+        return 'privateConstant';
     }
 
     /**

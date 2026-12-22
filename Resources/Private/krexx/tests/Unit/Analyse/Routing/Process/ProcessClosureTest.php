@@ -111,7 +111,7 @@ class ProcessClosureTest extends AbstractHelper
         $processClosure->handle();
 
         // Run the tests, model.
-        $this->assertEquals(ProcessClosure::TYPE_CLOSURE, $model->getType());
+        $this->assertEquals([ProcessClosure::TYPE_CLOSURE], $model->getTypes());
         $this->assertEquals(
             ProcessClosure::UNKNOWN_VALUE,
             $model->getNormal(),

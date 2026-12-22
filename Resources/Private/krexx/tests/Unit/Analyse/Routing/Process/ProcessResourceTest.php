@@ -190,7 +190,7 @@ class ProcessResourceTest extends AbstractHelper
         $processor->canHandle($model);
         $processor->handle();
 
-        $this->assertEquals(ProcessConstInterface::TYPE_RESOURCE, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_RESOURCE], $model->getTypes());
         $this->assertEquals($normalExpectation, $model->getNormal());
         if (isset($dataExpectation)) {
             $this->assertEquals($dataExpectation, $model->getData());

@@ -209,7 +209,7 @@ class ProcessString extends AbstractRouting implements
             $this->model->addToJson(key: $messages->getHelp(key: 'metaEncoding'), value: $encoding);
         }
 
-        $this->model->setType(type: static::TYPE_STRING)
+        $this->model->addType(key: static::TYPE_STRING)
             ->addToJson(key: $messages->getHelp(key: 'metaLength'), value: (string)$length);
 
         return $length;

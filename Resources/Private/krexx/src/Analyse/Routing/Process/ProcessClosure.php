@@ -108,7 +108,7 @@ class ProcessClosure extends AbstractProcessNoneScalar implements
 
         $result = $this->retrieveMetaData(ref: $ref);
         return $this->pool->render->renderExpandableChild(model: $this->dispatchProcessEvent(
-            model: $this->model->setType(type: static::TYPE_CLOSURE)
+            model: $this->model->addType(key: static::TYPE_CLOSURE)
                 ->setNormal(normal: static::UNKNOWN_VALUE)
                 ->setConnectorParameters(params: $this->retrieveParameterList(ref: $ref, result: $result))
                 ->setDomid(domid: $this->generateDomIdFromObject(data: $data))

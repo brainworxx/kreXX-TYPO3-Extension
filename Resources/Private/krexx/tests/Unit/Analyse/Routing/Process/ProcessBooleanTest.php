@@ -88,10 +88,10 @@ class ProcessBooleanTest extends AbstractHelper
 
         $this->assertEquals('TRUE', $models[0]->getData());
         $this->assertEquals('TRUE', $models[0]->getNormal());
-        $this->assertEquals(ProcessBoolean::TYPE_BOOL, $models[0]->getType());
+        $this->assertEquals([ProcessBoolean::TYPE_BOOL], $models[0]->getTypes());
         $this->assertEquals('FALSE', $models[1]->getData());
         $this->assertEquals('FALSE', $models[1]->getNormal());
-        $this->assertEquals(ProcessBoolean::TYPE_BOOL, $models[1]->getType());
+        $this->assertEquals([ProcessBoolean::TYPE_BOOL], $models[1]->getTypes());
     }
 
     /**

@@ -162,4 +162,33 @@ class ManualIterationTest extends AbstractHelper
             'The callMe method should return an empty string when an error occurs.'
         );
     }
+
+    /**
+     * Test the manuel iteration with something that can not be iterated.
+     */
+    public function testCallMeError2()
+    {
+        $manualIteration = new ManualIteration(Krexx::$pool);
+
+        // We are expecting only the start event here, because the error will stop the iteration.
+        $this->mockEventService(
+            [ManualIteration::class . '::callMe::start', $manualIteration],
+        );
+
+        // Make sure the emergency handler is mocked, so we can test the nesting level.
+        $this->mockEmergencyHandler();
+        Krexx::$pool->emergencyHandler->expects($this->never())
+            ->method('upOneNestingLevel');
+        Krexx::$pool->emergencyHandler->expects($this->never())
+            ->method('downOneNestingLevel');
+
+        // Create a fixture that will trigger an error when iterated.
+        $fixture = new \stdClass;
+        $manualIteration->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
+
+        $this->assertEmpty(
+            $manualIteration->callMe(),
+            'The callMe method should return an empty string when an error occurs.'
+        );
+    }
 }

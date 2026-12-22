@@ -92,12 +92,17 @@ class ProcessObject extends AbstractProcessNoneScalar implements CallbackConstIn
         $this->pool->recursionHandler->addToHive(bee: $this->model->getData());
 
         $object = $this->model->getData();
+        $ref = $this->pool->createReflection(data: $object);
+        $types = $ref->getLazyCallback() !== null ?
+            ['lazy', static::TYPE_CLASS] :
+            [static::TYPE_CLASS];
         // Output data from the class.
         $result = $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setType(type: static::TYPE_CLASS)
+                model: $this->model->setTypes(keys: $types)
                     ->addParameter(name: static::PARAM_DATA, value: $object)
                     ->addParameter(name: static::PARAM_NAME, value: $this->model->getName())
+                    ->addParameter(name: static::PARAM_REF, value: $ref)
                     ->setNormal(normal: '\\' . $object::class)
                     ->setDomid(domid: $this->generateDomIdFromObject(data: $object))
                     ->injectCallback(object: $this->pool->createClass(classname: Objects::class))

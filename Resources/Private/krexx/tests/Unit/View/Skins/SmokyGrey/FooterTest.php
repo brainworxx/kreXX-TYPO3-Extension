@@ -57,8 +57,6 @@ class FooterTest extends AbstractRenderSmokyGrey
         $model->expects($this->exactly(2))
             ->method('getJson')
             ->willReturn([]);
-        $model->method('getType')
-            ->willReturn('');
         $model->method('getConnectorRight')
             ->willReturn('');
 

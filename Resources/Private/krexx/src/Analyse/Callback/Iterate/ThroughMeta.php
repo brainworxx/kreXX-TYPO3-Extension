@@ -123,7 +123,7 @@ class ThroughMeta extends AbstractCallback implements CallbackConstInterface
                         name: $key,
                         model: $this->pool->createClass(classname: Model::class)
                             ->setName(name: $key)
-                            ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                            ->addType(key:  'classInternals')
                             ->addParameter(name: static::PARAM_DATA, value: $metaData)
                             ->injectCallback(
                                 object: $this->pool->createClass(classname: ThroughMetaReflections::class)
@@ -152,13 +152,14 @@ class ThroughMeta extends AbstractCallback implements CallbackConstInterface
     protected function prepareModel(string $key, mixed $meta): Model
     {
         $messages = $this->pool->messages;
+
         /** @var Model $model */
         $model = $this->pool->createClass(classname: Model::class)
             ->setData(data: $meta)
             ->setName(name: $key)
-            ->setType(
-                type: $key === $messages->getHelp(key: 'metaPrettyPrint') ?
-                    $key : $messages->getHelp('reflectionType')
+            ->addType(
+                key: $key === $messages->getHelp(key: 'metaPrettyPrint') ?
+                    'metaPrettyPrint' : 'reflectionType'
             );
 
         if (isset($this->parameters[static::PARAM_CODE_GEN_TYPE])) {

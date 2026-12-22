@@ -86,7 +86,7 @@ trait SingleEditableChild
     {
         // For dropdown elements, we need to render the options.
         $options = '';
-        if ($model->getType() === static::RENDER_TYPE_SELECT) {
+        if (in_array(needle: static::RENDER_TYPE_SELECT, haystack: $model->getTypes(), strict: true)) {
             $options = $this->renderSelectOptions(model: $model);
         }
 
@@ -159,7 +159,7 @@ trait SingleEditableChild
                 $model->getDomid(),
                 $model->getName()
             ],
-            subject: $this->fileCache['single' . $model->getType()]
+            subject: $this->fileCache['single' . $model->getTypes()[0]]
         );
     }
 

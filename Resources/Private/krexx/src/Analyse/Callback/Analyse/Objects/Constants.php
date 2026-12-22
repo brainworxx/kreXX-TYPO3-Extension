@@ -88,7 +88,7 @@ class Constants extends AbstractObjectAnalysis
                 name: static::EVENT_MARKER_ANALYSES_END,
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp(key: 'metaConstants'))
-                    ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                    ->addType(key: 'classInternals')
                     ->setCodeGenType(codeGenType: CodeGenEnum::MetaConstants)
                     ->addParameter(name: static::PARAM_DATA, value: $listOfConstants)
                     ->addParameter(name: static::PARAM_REF, value: $ref)

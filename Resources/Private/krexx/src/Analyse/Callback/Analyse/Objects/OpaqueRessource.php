@@ -138,7 +138,7 @@ class OpaqueRessource extends AbstractCallback implements CallbackConstInterface
                         name: static::EVENT_MARKER_ANALYSES_END,
                         model: $this->pool->createClass(classname: Model::class)
                             ->setName(name: $this->pool->messages->getHelp(key: 'metaRessourceAnalysis'))
-                            ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                            ->addType(key: 'classInternals')
                             ->addParameter(name: static::PARAM_DATA, value: $this->$callback($data))
                             ->injectCallback(object: $this->pool->createClass(classname: ThroughMeta::class))
                     )

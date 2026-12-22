@@ -100,7 +100,7 @@ class CodegenTest extends AbstractHelper
         $this->setValueByReflection(static::FIRST_RUN, false, $this->codegenHandler);
 
         $this->fixture = new Model(Krexx::$pool);
-        $this->fixture->setName('name')->setType('class');
+        $this->fixture->setName('name')->setTypes(['class']);
 
         // Mock the connector service and inject it into the model.
         $this->connectorMock = $this->createMock(Connectors::class);
@@ -223,7 +223,7 @@ class CodegenTest extends AbstractHelper
         $this->fixture
             ->setName('$variable')
             ->setNormal(static::class)
-            ->setType('array');
+            ->setTypes(['array']);
 
         $this->codegenHandler->generateSource($this->fixture);
         $json = $this->fixture->getJson();
@@ -272,9 +272,7 @@ class CodegenTest extends AbstractHelper
     public function testGenerateSourceIsDebug(): void
     {
         $this->expectConnectorCalls(1, 1);
-        $this->fixture
-            ->setType('Debug method')
-            ->setCodeGenType(CodeGenEnum::Public);
+        $this->fixture->setCodeGenType(CodeGenEnum::Public);
         $this->assertEquals(
             static::CONCATENATED_CONNECTORS,
             $this->codegenHandler->generateSource($this->fixture)

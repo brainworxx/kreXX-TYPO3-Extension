@@ -210,10 +210,10 @@ class ThroughProperties extends AbstractCallback implements CallbackConstInterfa
                 key: $messages->getHelp(key: 'metaTypedValue'),
                 value: $this->propertyDeclaration->retrieveNamedPropertyType($refProperty)
             )
-            ->setAdditional(additional: $this->getAdditionalData(
-                refProperty: $refProperty,
-                ref: $this->parameters[static::PARAM_REF]
-            ))->setConnectorType(type: $this->retrieveConnector(refProperty: $refProperty))
+            ->setTypes(
+                keys: $this->getAdditionalData(refProperty: $refProperty, ref: $this->parameters[static::PARAM_REF])
+            )
+            ->setConnectorType(type: $this->retrieveConnector(refProperty: $refProperty))
             ->setCodeGenType(codeGenType: $refProperty->isPublic() ? CodeGenEnum::Public : null);
     }
 
@@ -339,43 +339,43 @@ class ThroughProperties extends AbstractCallback implements CallbackConstInterfa
      *
      * @return string
      */
-    protected function getAdditionalData(ReflectionProperty $refProperty, ReflectionClass $ref): string
+    protected function getAdditionalData(ReflectionProperty $refProperty, ReflectionClass $ref): array
     {
-        $messages = $this->pool->messages;
-        $additional = $messages->getHelp(key: 'public') . ' ';
-
         if (!empty($refProperty->isUndeclared)) {
             // The property 'isUndeclared' is not a part of the reflectionProperty.
             // @see \Brainworxx\Krexx\Analyse\Callback\Analyse\Objects
             // A dynamically declared property is always public, and nothing else.
-            return $additional . $messages->getHelp(key: 'dynamic') . ' ';
+            return ['dynamic', 'public'];
         }
 
+        $result = [];
         // Now that we have the key and the value, we can analyse it.
         // Stitch together our additional info about the data:
         // public access, protected access, private access, static declaration.
-        if ($refProperty->isProtected()) {
-            $additional = $messages->getHelp(key: 'protected') . ' ';
+        if ($refProperty->isPublic()) {
+            $result[] = 'public';
+        } elseif ($refProperty->isProtected()) {
+            $result[] = 'protected';
         } elseif ($refProperty->isPrivate()) {
-            $additional = $messages->getHelp(key: 'private') . ' ';
+           $result[] = 'private';
         }
 
         // Retrieve the value status of the property.
-        $additional .= $this->retrieveValueStatus(refProperty: $refProperty, ref: $ref);
+        $result = array_merge($result, $this->retrieveValueStatus(refProperty: $refProperty, ref: $ref));
 
         // Test if the property is inherited or not by testing the
         // declaring class
         if ($refProperty->getDeclaringClass()->getName() !== $ref->getName()) {
             // This one got inherited fom a lower level.
-            $additional .= $messages->getHelp(key: 'inherited') . ' ';
+            $result[] = 'inherited';
         }
 
         // Add the info, if this is static.
         if ($refProperty->isStatic()) {
-            $additional .= $messages->getHelp(key: 'static') . ' ';
+            $result[] = 'static';
         }
 
-        return $additional;
+        return $result;
     }
 
     /**
@@ -387,37 +387,38 @@ class ThroughProperties extends AbstractCallback implements CallbackConstInterfa
      * @param \ReflectionProperty $refProperty
      *   The reflection of the property we are analysing.
      *
-     * @return string
-     *   The human-readable result string.
+     * @return array
+     *   the additional types.
      */
-    protected function retrieveValueStatus(ReflectionProperty $refProperty, ReflectionClass $ref): string
+    protected function retrieveValueStatus(ReflectionProperty $refProperty, ReflectionClass $ref): array
     {
-        $additional = '';
-        $messages = $this->pool->messages;
+        $result = [];
 
         try {
             if ($refProperty->isReadOnly()) {
-                $additional .= $messages->getHelp(key: 'readonly') . ' ';
+                $result[] = 'readonly';
             }
         } catch (Throwable) {
             // Do nothing. We ignore this one.
         }
 
         if (!$ref->isPropertyUnset(reflectionProperty: $refProperty)) {
-            return $additional;
+            return $result;
         }
 
         if ($refProperty->hasType()) {
             // Typed properties where introduced in 7.4.
             // This one was either unset, or never received a value in the
             // first place. Either way, it's status is uninitialized.
-            return $additional . $messages->getHelp(key: 'uninitialized') . ' ';
+            $result[] = 'uninitialized';
+            return $result;
         }
 
         // This one was unset during runtime.
         // We need to tell the dev. Accessing an unset property may trigger
         // a warning.
-        return $additional . $messages->getHelp(key: 'unset') . ' ';
+        $result[] = 'unset';
+        return $result;
     }
 
     /**

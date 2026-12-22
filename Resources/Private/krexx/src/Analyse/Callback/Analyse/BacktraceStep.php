@@ -120,7 +120,7 @@ class BacktraceStep extends AbstractCallback implements
             ->setName(name: $this->pool->messages->getHelp(key: 'sourceCode'))
             ->setNormal(normal: static::UNKNOWN_VALUE)
             ->setHasExtra(value: true)
-            ->setType(type: $this->pool->messages->getHelp(key: 'phpType'));
+            ->addType(key: 'phpType');
 
         return $this->retrieveSource($model) . $this->pool->render->renderExpandableChild(
             model: $this->dispatchEventWithModel(
@@ -151,7 +151,7 @@ class BacktraceStep extends AbstractCallback implements
                     ->setData(data: $stepData[static::TRACE_LINE])
                     ->setName(name: $this->pool->messages->getHelp(key: 'lineNumber'))
                     ->setNormal(normal: $stepData[static::TRACE_LINE])
-                    ->setType(type: static::TYPE_INTEGER)
+                    ->addType(key: static::TYPE_INTEGER)
             );
 
             // Trying the read the sourcecode where it was called.
@@ -233,7 +233,7 @@ class BacktraceStep extends AbstractCallback implements
                         ->setData(data: $stepData[$type])
                         ->setName(name: $name)
                         ->setNormal(normal: $stepData[$type])
-                        ->setType(type: static::TYPE_STRING)
+                        ->addType(key: static::TYPE_STRING)
                 )
             );
         }

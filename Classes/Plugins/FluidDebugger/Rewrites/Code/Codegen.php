@@ -84,7 +84,7 @@ class Codegen extends OrgCodegen implements ConstInterface, ProcessConstInterfac
         }
 
         if (
-            $model->getType() === $this->pool->messages->getHelp(key:'debugMethod')
+            in_array(needle: 'debugMethod', haystack: $model->getTypes(), strict: true)
             && $model->getName() === 'getProperties'
         ) {
             // Doing special treatment for the getProperties debug method.
@@ -115,7 +115,7 @@ class Codegen extends OrgCodegen implements ConstInterface, ProcessConstInterfac
             && str_contains(haystack: $name, needle: '.')
             && $this->pool->scope->getScope() !== $name;
         // Disallowing code generation for configured debug methods.
-        $isDebugMethod = $model->getType() === $this->pool->messages->getHelp(key: 'debugMethod');
+        $isDebugMethod = in_array('debugMethod', $model->getTypes(), true);
         // There is no real iterator_to_array method in vanilla fluid or vhs.
         // The groupedFor viewhelper can be abused, but the new variable would
         // only be visible inside the viewhelper scope. And adding a
@@ -161,8 +161,11 @@ class Codegen extends OrgCodegen implements ConstInterface, ProcessConstInterfac
         // the first level and remove the dot there. But do this only if
         // we are analysing the {_all} at this time.
         $nestingLevel = $this->pool->emergencyHandler->getNestingLevel();
-        $type = $model->getType();
-        if ($type === static::TYPE_ARRAY || $type === static::TYPE_CLASS) {
+        $types = $model->getTypes();
+        if (
+            in_array(static::TYPE_ARRAY, $types, true)
+            || in_array(static::TYPE_CLASS, $types, true)
+        ) {
             --$nestingLevel;
         }
         if ($nestingLevel === 1) {

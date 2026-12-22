@@ -160,7 +160,7 @@ class ViewFactory extends AbstractAimeosHelper implements
                 $result = $this->pool->render->renderExpandableChild(
                     model: $this->pool->createClass(classname: Model::class)
                         ->setName(name: $this->pool->messages->getHelp('aimeosViewHelpers'))
-                        ->setType(type: 'class internals magical factory')
+                        ->setTypes(keys: ['classInternals', 'magical', 'factory'])
                         ->addParameter(name: static::PARAM_DATA, value: $this->helpers)
                         ->setHelpid(helpId: 'aimeosViewExisting')
                         ->injectCallback(object: $this->pool->createClass(classname: ThroughClassList::class))
@@ -209,7 +209,7 @@ class ViewFactory extends AbstractAimeosHelper implements
         return $this->pool->render->renderExpandableChild(
             $this->pool->createClass(classname: Model::class)
                 ->setName(name: $this->pool->messages->getHelp('aimeosViewFactory'))
-                ->setType(type: 'class internals view magic')
+                ->setTypes(keys: ['classInternals', 'view magic'])
                 ->addParameter(name: static::PARAM_DATA, value: $reflectionList)
                 // Tell the callback to pass on the factory name.
                 // Thanks to the magic factory, we must use this one.

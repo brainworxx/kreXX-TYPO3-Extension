@@ -81,14 +81,15 @@ class QueryDebugger implements EventHandlerInterface, CallbackConstInterface, Pr
             return '';
         }
 
-        $length = strlen(string: $sql);
+        $length = (string)strlen(string: $sql);
         $sqlEscaped = $this->pool->encodingService->encodeString(data: $sql);
         /** @var Model $model */
         $model = $this->pool->createClass(classname: Model::class)
             ->setData(data: $sqlEscaped)
             ->setHelpid(helpId: 'queryBuilderHelp')
             ->setName(name: 'SQL')
-            ->setType(type: static::TYPE_STRING . $length);
+            ->addType(key: static::TYPE_STRING)
+            ->addType(key: $length);
 
         if ($length > 50) {
             $cut = $this->pool->encodingService->encodeString(

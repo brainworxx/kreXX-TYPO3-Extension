@@ -135,9 +135,11 @@ class Scope implements CallbackConstInterface
             return false;
         }
 
-        $messages = $this->pool->messages;
-        $privateInherited = $messages->getHelp(key: 'private') . ' ' . $messages->getHelp(key: 'inherited');
-        if (str_contains(haystack: $model->getType(), needle:  $privateInherited)) {
+        $types = $model->getTypes();
+        if (
+            in_array(needle: 'private', haystack: $types, strict: true)
+            && in_array(needle: 'inherited', haystack: $types, strict: true)
+        ) {
             // Inherited private properties or methods are not accessible from the
             // $this scope. We need to make sure that we do not generate any code
             // for them.

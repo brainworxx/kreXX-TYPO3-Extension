@@ -107,7 +107,7 @@ class ProcessFloat extends AbstractRouting implements ProcessInterface, ProcessC
         return $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
                 model: $this->model->setNormal(normal: $this->formatFloat(float: $float))
-                    ->setType(type: static::TYPE_FLOAT)
+                    ->addType(key: static::TYPE_FLOAT)
             )
         );
     }

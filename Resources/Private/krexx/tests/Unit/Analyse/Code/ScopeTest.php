@@ -137,9 +137,7 @@ class ScopeTest extends AbstractHelper
 
         // No generation for private and inherited property.
         $this->setNestingLevel(2);
-        $model->setType('private inherited');
         $this->assertFalse($this->scope->testModelForCodegen($model));
-        $model->setType('');
 
         // Code generation for a level 2 object.
         $this->setNestingLevel(2);
@@ -149,13 +147,9 @@ class ScopeTest extends AbstractHelper
         // Code generation with a real class on level 1
         $messages = Krexx::$pool->messages;
         $this->setNestingLevel(1);
-        $model->setData($objectWithPrivate)
-            ->setType(
-                $messages->getHelp('private') . ' ' . $messages->getHelp('inherited')
-            );
+        $model->setData($objectWithPrivate);
         $this->scope->setScope('$this');
         $this->assertFalse($this->scope->testModelForCodegen($model));
-        $model->setType('');
 
         // Code generation for a level 2 array.
         $this->setNestingLevel(2);

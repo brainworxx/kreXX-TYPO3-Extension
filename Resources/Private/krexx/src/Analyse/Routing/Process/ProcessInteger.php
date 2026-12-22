@@ -104,7 +104,7 @@ class ProcessInteger extends AbstractRouting implements ProcessInterface, Proces
 
         return $this->pool->render->renderExpandableChild(
             model: $this->dispatchProcessEvent(
-                model: $this->model->setNormal(normal: $this->model->getData())->setType(type: static::TYPE_INTEGER)
+                model: $this->model->setNormal(normal: $this->model->getData())->addType(key: static::TYPE_INTEGER)
             )
         );
     }

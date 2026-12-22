@@ -110,7 +110,7 @@ class Getter extends AbstractObjectAnalysis
                 name: static::EVENT_MARKER_ANALYSES_END,
                 model: $this->pool->createClass(classname: Model::class)
                     ->setName(name: $this->pool->messages->getHelp(key: 'getter'))
-                    ->setType(type: $this->pool->messages->getHelp(key: 'classInternals'))
+                    ->addType(key: 'classInternals')
                     ->setHelpid(helpId: 'getterHelpInfo')
                     ->addParameter(name: static::PARAM_REF, value: $ref)
                     ->addParameter(name: static::PARAM_NORMAL_GETTER, value: $this->normalGetter)
