@@ -47,6 +47,7 @@ use StdClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(ThroughClassList::class, 'callMe')]
+#[CoversMethod(ThroughClassList::class, '__construct')]
 class ThroughClassListTest extends AbstractHelper
 {
     use AimeosTestTrait;

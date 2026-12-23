@@ -137,7 +137,9 @@ class ScopeTest extends AbstractHelper
 
         // No generation for private and inherited property.
         $this->setNestingLevel(2);
+        $model->setTypes(['private', 'inherited']);
         $this->assertFalse($this->scope->testModelForCodegen($model));
+        $model->setTypes([]);
 
         // Code generation for a level 2 object.
         $this->setNestingLevel(2);

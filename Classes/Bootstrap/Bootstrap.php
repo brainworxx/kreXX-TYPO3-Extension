@@ -79,16 +79,7 @@ class Bootstrap implements ConstInterface
         Registration::register(
             GeneralUtility::makeInstance(FluidConfiguration::class)
         );
-        // Register our debug-viewhelper globally, so people don't have to
-        // do it inside the template. 'krexx' as a namespace should be unique enough.
-        // Theoretically, this should be part of the fluid debugger plugin, but
-        // activating it in the viewhelper is too late, for obvious reason.
-        // @deprecated Will be removed as soon as we drop support for TYPO3 14.0.
-        $typo3Version = new Typo3Version();
-        if (version_compare(version1: '14.0', version2: $typo3Version->getVersion(), operator: '>')) {
-            $GLOBALS[static::TYPO3_CONF_VARS][static::SYS][static::FLUID]
-            [static::FLUID_NAMESPACE][static::KREXX][] = 'Brainworxx\\Includekrexx\\ViewHelpers';
-        }
+        $this->registerNameFluidSpace();
 
         // Register the Aimeos Magic plugin.
         /** @var AimeosConfiguration $aimeosConfiguration */
@@ -98,6 +89,28 @@ class Bootstrap implements ConstInterface
         // Check if we have the Aimeos shop available.
         if (ExtensionManagementUtility::isLoaded(key: 'aimeos')) {
             Registration::activatePlugin(configClass: $aimeosConfiguration::class);
+        }
+    }
+
+    /**
+     * Register our debug-viewhelper globally, so people don't have to do it
+     * inside the template. 'krexx' as a namespace should be unique enough.
+     * Theoretically, this should be part of the fluid debugger plugin, but
+     * activating it in the viewhelper is too late, for obvious reason.
+     *
+     * @deprecated
+     *   Will be removed as soon as we drop support for TYPO3 14.0.
+     * @codeCoverageIgnore
+     *   We do not test deprecated code.
+     *
+     * @return void
+     */
+    protected function registerNameFluidSpace()
+    {
+        $typo3Version = new Typo3Version();
+        if (version_compare(version1: '14.0', version2: $typo3Version->getVersion(), operator: '>')) {
+            $GLOBALS[static::TYPO3_CONF_VARS][static::SYS][static::FLUID]
+            [static::FLUID_NAMESPACE][static::KREXX][] = 'Brainworxx\\Includekrexx\\ViewHelpers';
         }
     }
 

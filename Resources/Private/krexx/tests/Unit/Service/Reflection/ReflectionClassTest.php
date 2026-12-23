@@ -36,6 +36,8 @@
 namespace Brainworxx\Krexx\Tests\Unit\Service\Reflection;
 
 use Brainworxx\Krexx\Krexx;
+use Brainworxx\Krexx\Service\Config\Config;
+use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Service\Reflection\HiddenProperty;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Service\Reflection\UndeclaredProperty;
@@ -46,7 +48,9 @@ use Brainworxx\Krexx\Tests\Fixtures\LazyFixture;
 use Brainworxx\Krexx\Tests\Fixtures\MagicMethods;
 use Brainworxx\Krexx\Tests\Fixtures\PublicFixture;
 use Brainworxx\Krexx\Tests\Fixtures\SimpleFixture;
+use Brainworxx\Krexx\Tests\Fixtures\TraitFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use ReflectionClass as OriginalReflectionClass;
 use stdClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -64,6 +68,8 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(ReflectionClass::class, 'getLazyCallback')]
 class ReflectionClassTest extends AbstractHelper
 {
+    use TraitFixture;
+
     /**
      * Testing the array casting of an object as well as creating the actual
      * reflection.
@@ -85,7 +91,50 @@ class ReflectionClassTest extends AbstractHelper
         $this->assertSame($fixture, $reflection->getData());
     }
 
-    public function testConstuctWithLazyGhost()
+    #[AllowMockObjectsWithoutExpectations]
+    public function testEverythingWithErrors()
+    {
+        // Triggger an error when retrieving the flags of the object.
+        $fixture = $this->createMock(\ArrayObject::class);
+        $fixture->expects($this->once())
+            ->method('getFlags')
+            ->willThrowException(new \Exception());
+        $reflection = Krexx::$pool->createReflection($fixture);
+        $this->assertEmpty($reflection->getObjectVars());
+
+        // Trigger an error when resolvong the lazy loading callback.
+        if (method_exists(OriginalReflectionClass::class, 'newLazyGhost')) {
+            $object = new LazyFixture(123);
+            $reflection = new \ReflectionClass($object);
+            $callback = function () {
+                throw new \RuntimeException();
+            };
+            $fixture = $reflection->newLazyGhost($callback);
+            $krexxReflection = Krexx::$pool->createReflection($fixture);
+            $this->assertSame($callback, $krexxReflection->getLazyCallback(), 'Unable to resolve the lazy loading callback.');
+
+
+        }
+
+        // Triggering errors when retrieving the parent class, interfaces and traits.
+        $poolMock = $this->createMock(Pool::class);
+        $poolMock->method('createReflection')
+            ->willThrowException(new \ReflectionException());
+        $configMock = $this->createMock(Config::class);
+        if (method_exists(OriginalReflectionClass::class, 'newLazyGhost')) {
+            $configMock->expects($this->once())->method('getSetting')->willReturn(true);
+        } else {
+            $configMock->expects($this->never())->method('getSetting');
+        }
+
+        $poolMock->config = $configMock;
+        $reflection = new ReflectionClass($this, $poolMock);
+        $this->assertFalse($reflection->getParentClass());
+        $this->assertEmpty($reflection->getInterfaces());
+        $this->assertEmpty($reflection->getTraits());
+    }
+
+    public function testConstructWithLazyGhost()
     {
         if (!method_exists(OriginalReflectionClass::class, 'newLazyGhost')) {
             $this->markTestSkipped('This test requires PHP 8.4 or higher.');

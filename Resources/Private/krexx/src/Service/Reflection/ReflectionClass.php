@@ -88,7 +88,9 @@ class ReflectionClass extends \ReflectionClass
     public function __construct(object|string $data, protected Pool $pool)
     {
         parent::__construct(objectOrClass: $data);
+
         // Retrieve the class variables.
+        $this->triggerLazyLoading(data: $data);
         if ($data instanceof ArrayObject) {
             try {
                 $flags = $data->getFlags();
@@ -99,7 +101,6 @@ class ReflectionClass extends \ReflectionClass
                 // Do nothing.
             }
         } else {
-            $this->triggerLazyLoading(data: $data);
             $this->objectArray = (array) $data;
         }
 

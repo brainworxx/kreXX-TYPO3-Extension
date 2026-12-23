@@ -60,6 +60,7 @@ class AjaxController implements ConstInterface, ControllerConstInterface
     /**
      * @param \TYPO3\CMS\Core\Http\Response $response
      * @param \Brainworxx\Includekrexx\Collectors\LogfileList $logfileList
+     * @param \Brainworxx\Includekrexx\Service\AccessCheck $accessCheck
      */
     public function __construct(
         protected Response $response,

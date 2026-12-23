@@ -74,6 +74,7 @@ use TYPO3\CMS\Core\Settings\Settings;
 #[CoversMethod(DynamicGetter::class, 'iterateResults')]
 #[CoversMethod(ContentBlocksRetriever::class, 'handle')]
 #[CoversMethod(DomainRecordRetriever::class, 'handle')]
+#[CoversMethod(DomainRecordRetriever::class, '__construct')]
 #[CoversMethod(RawRecordRetriever::class, 'handle')]
 #[CoversMethod(SettingsRetriever::class, 'handle')]
 #[CoversMethod(FlexFormRetriever::class, 'canHandle')]

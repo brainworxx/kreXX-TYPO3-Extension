@@ -50,6 +50,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Core\ApplicationContext;
 use TYPO3\CMS\Core\Core\Environment;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Http\ResponseFactory;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Imaging\IconFactory;
@@ -67,6 +68,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(IndexController::class, 'indexAction')]
 #[CoversMethod(AbstractController::class, 'checkProductiveSetting')]
 #[CoversMethod(AbstractController::class, 'moduleTemplateRender')]
+#[CoversMethod(IndexController::class, '__construct')]
 class IndexControllerTest extends AbstractHelper
 {
     protected const NO_MORE_MESSAGES = 'No more messages here.';
@@ -224,6 +226,19 @@ class IndexControllerTest extends AbstractHelper
     }
 
     /**
+     * Test the save action without settings.
+     */
+    #[AllowMockObjectsWithoutExpectations]
+    public function testSaveActionWithoutSettings()
+    {
+        $this->mockBeUser();
+        $this->prepareRedirect($this->indexController);
+
+        $result = $this->indexController->saveAction();
+        $this->assertInstanceOf(RedirectResponse::class, $result);
+    }
+
+    /**
      * Testing the saving of the ini file.
      */
     #[AllowMockObjectsWithoutExpectations]
@@ -253,10 +268,10 @@ class IndexControllerTest extends AbstractHelper
 
         try {
             $exceptionWasThrown = !empty($this->indexController->saveAction($settingsMock));
-        } catch (UnsupportedRequestTypeException $e) {
+        } catch (UnsupportedRequestTypeException) {
             // We expect this one.
             $exceptionWasThrown = true;
-        } catch (StopActionException $e) {
+        } catch (StopActionException) {
             // We expect this one.
             $exceptionWasThrown = true;
         }

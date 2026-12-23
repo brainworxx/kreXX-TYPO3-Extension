@@ -47,6 +47,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AjaxController::class, 'deleteAction')]
 #[CoversMethod(AjaxController::class, 'delete')]
 #[CoversMethod(AjaxController::class, 'refreshLoglistAction')]
+#[CoversMethod(AjaxController::class, '__construct')]
 class AjaxControllerTest extends AbstractHelper
 {
     /**

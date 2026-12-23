@@ -49,6 +49,7 @@ use ReflectionMethod;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(ThroughMethods::class, 'callMe')]
+#[CoversMethod(ThroughMethods::class, '__construct')]
 class ThroughMethodsTest extends AbstractHelper implements CallbackConstInterface
 {
     use AimeosTestTrait;
