@@ -51,6 +51,7 @@ use Brainworxx\Krexx\Tests\Fixtures\ContainerFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
 use Brainworxx\Includekrexx\Plugins\FluidDebugger\EventHandlers\DynamicGetter;
 use Brainworxx\Krexx\Tests\Helpers\RoutingNothing;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use ReflectionMethod;
 use stdClass;
@@ -262,6 +263,81 @@ class DynamicGetterTest extends AbstractHelper implements CallbackConstInterface
                     $this->fail('Unknown subject class: ' . $subjectClass);
             }
         }
+    }
+
+    /**
+     * We feed the DynamicGetters with thins that are either unsupported or
+     * cause errors. We expect that the DynamicGetter will not throw any exceptions,
+     * but will return an empty array instead.
+     */
+    #[AllowMockObjectsWithoutExpectations]
+    public function testHandleWithErrors()
+    {
+        // ContentAreaCollectionRetriever
+        $cacRetriever = new ContentAreaCollectionRetriever();
+        $wrongSubject = new stdClass();
+        $wrongRef = \Krexx::$pool->createReflection($wrongSubject);
+        $this->assertSame(
+            [],
+            $cacRetriever->handle($wrongRef),
+            'The ContentAreaCollectionRetriever should return an empty array for unsupported subjects.'
+        );
+        $cacErrorMock = $this->createMock(ReflectionClass::class);
+        $cacErrorMock->expects($this->exactly(2))
+            ->method('hasProperty')
+            ->willReturn(true);
+        $cacErrorMock->method('getData')
+            ->willThrowException(new \RuntimeException('This is a test error.'));
+        $this->assertSame(
+            [],
+            $cacRetriever->handle($cacErrorMock),
+            'The ContentAreaCollectionRetriever should return an empty array when an exception is thrown.'
+        );
+
+        // DomainPageRetriever
+        $dpRetriever = new DomainPageRetriever(\Krexx::$pool);
+        $this->assertSame(
+            [],
+            $dpRetriever->handle($wrongRef),
+            'The DomainPageRetriever should return an empty array for unsupported subjects.'
+        );
+
+        // DomainRecordRetriever
+        $drRetriever = new DomainRecordRetriever(\Krexx::$pool);
+        $this->assertSame(
+            [],
+            $drRetriever->handle($wrongRef),
+            'The DomainRecordRetriever should return an empty array for unsupported subjects.'
+        );
+        $refMock = $this->createMock(ReflectionClass::class);
+        $refMock->expects($this->exactly(2))
+            ->method('hasProperty')
+            ->willReturnOnConsecutiveCalls(false, true);
+        $rawRecordMock = $this->createMock(RawRecord::class);
+        $rawRecordMock->expects($this->once())
+            ->method('getFullType')
+            ->willThrowException(new \RuntimeException('This is a test error.'));
+        $refPropertyMock = $this->createMock(\ReflectionProperty::class);
+        $refMock->expects($this->once())
+            ->method('retrieveValue')
+            ->willReturn($rawRecordMock);
+        $refMock->expects($this->once())
+            ->method('getProperty')
+            ->willReturn($refPropertyMock);
+
+        $this->assertSame(
+            [],
+            $drRetriever->handle($refMock),
+            'The DomainRecordRetriever should return an empty array when an exception is thrown.'
+        );
+
+        // Settings retriever
+        $settingsRetriever = new SettingsRetriever();
+        $this->assertSame(
+            [],
+            $settingsRetriever->handle($wrongRef),
+            'The SettingsRetriever should return an empty array for unsupported subjects.'
+        );
     }
 
     /**

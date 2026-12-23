@@ -45,5 +45,6 @@ AbstractHelper::defineFunctionMock(
     'method_exists'
 );
 AbstractHelper::defineFunctionMock('\\Brainworxx\\Includekrexx\\Collectors\\', 'glob');
+AbstractHelper::defineFunctionMock('\\TYPO3\\CMS\\Core\\Utility\\', 'str_starts_with');
 
 include_once __DIR__ . '/../../Resources/Private/krexx/tests/Scripts/Bootstrap.php';

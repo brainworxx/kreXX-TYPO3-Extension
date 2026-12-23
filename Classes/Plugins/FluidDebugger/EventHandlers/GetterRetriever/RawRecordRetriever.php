@@ -76,8 +76,12 @@ class RawRecordRetriever extends AbstractGetterRetriever
             return [];
         }
 
-        return $this->processObjectValues(values: $ref->retrieveValue(
-            refProperty: $ref->getProperty(name: $this->propertyName))
+        return $this->processObjectValues(
+            values: $ref->retrieveValue(
+                refProperty: $ref->getProperty(
+                    name: $this->propertyName
+                )
+            )
         );
     }
 }

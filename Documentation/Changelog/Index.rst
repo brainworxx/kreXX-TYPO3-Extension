@@ -41,10 +41,10 @@ Changes:
 
 :Version: 6.1.11
 :Date: tbd
-    * [Bugfix] The scalar analysis start events do not have any data.
-    * [Bugfix] Translated types change the colours of the output.
 
 Changes:
+    * [Bugfix] The scalar analysis start events do not have any data.
+    * [Bugfix] Translated types change the colours of the output.
 
 -----
 

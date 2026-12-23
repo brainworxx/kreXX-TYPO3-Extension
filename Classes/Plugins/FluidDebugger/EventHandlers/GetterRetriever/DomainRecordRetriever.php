@@ -78,11 +78,6 @@ class DomainRecordRetriever extends RawRecordRetriever
         $rawRecordPropertyRef = $ref->getProperty(name: 'rawRecord');
         /** @var \TYPO3\CMS\Core\Domain\RawRecord $rawRecord */
         $rawRecord = $ref->retrieveValue(refProperty: $rawRecordPropertyRef);
-        $rawRecordRef = $this->pool->createReflection(data: $rawRecord);
-        if (!method_exists(object_or_class: $rawRecord, method: 'getFullType')) {
-            // Huh, not what I expected.
-            return $result;
-        }
         try {
             $rawRecordType = $rawRecord->getFullType();
         } catch (Throwable) {
@@ -91,6 +86,7 @@ class DomainRecordRetriever extends RawRecordRetriever
             return $result;
         }
 
+        $rawRecordRef = $this->pool->createReflection(data: $rawRecord);
         $rawRecordValues = $this->processObjectValues(values: parent::handle(ref: $rawRecordRef));
         if (str_contains(haystack: $rawRecordType, needle: '.')) {
             // If the type contains a dot, we only merge the uid and pid.

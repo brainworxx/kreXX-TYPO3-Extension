@@ -64,6 +64,26 @@ class ExtFilePathTest extends AbstractHelper
     }
 
     /**
+     * Test the resolving of EXT: strings with an error inside the GeneralUtility.
+     */
+    public function testCanHandleWithError()
+    {
+        $extFilePath = new ExtFilePath(\Krexx::$pool);
+        $fixture  = 'EXT:barf/Tests/Fixtures/123458.Krexx.html';
+        $model = new Model(\Krexx::$pool);
+        $startsWithMock = $this->getFunctionMock(
+            '\\TYPO3\\CMS\\Core\\Utility\\',
+            'str_starts_with'
+        );
+        $startsWithMock->expects($this->once())
+            ->willThrowException(new \Exception('Simulated error in str_starts_with'));
+        $this->assertFalse(
+            $extFilePath->canHandle($fixture, $model),
+            'This should trigger a \Throwable in the GeneralUtility'
+        );
+    }
+
+    /**
      * Test the resolving of EXT: strings for their actual files.
      */
     #[AllowMockObjectsWithoutExpectations]
