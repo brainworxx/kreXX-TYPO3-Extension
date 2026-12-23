@@ -35,6 +35,7 @@
 - Change: Use enums for the code generation types instead of constants.
 - Change: Use enums for the code generation connectors instead of
   constants.
+- Change: Do not render empty data attributes.
 
 6.1.2
 - Bugfix: The scalar analysis start events do not have any data.

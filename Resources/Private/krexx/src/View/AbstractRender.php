@@ -121,7 +121,9 @@ abstract class AbstractRender implements RenderInterface
      */
     protected function generateDataAttribute(string $name, string $data): string
     {
-        return ' data-' . $name . '="' . str_replace(search: '"', replace: '&#34;', subject: $data) . '" ';
+        return $data === ''
+            ? ''
+            : ' data-' . $name . '="' . str_replace(search: '"', replace: '&#34;', subject: $data) . '" ';
     }
 
     /**

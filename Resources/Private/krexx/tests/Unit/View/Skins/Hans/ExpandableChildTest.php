@@ -55,6 +55,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractRender::class, 'retrieveTypeClasses')]
 #[CoversMethod(AbstractRender::class, 'encodeJson')]
 #[CoversMethod(ConnectorRight::class, 'renderConnectorRight')]
+#[CoversMethod(AbstractRender::class, 'generateDataAttribute')]
 class ExpandableChildTest extends AbstractRenderHans
 {
     /**
@@ -167,8 +168,8 @@ class ExpandableChildTest extends AbstractRenderHans
         $this->mockModel(static::GET_RETURN_TYPE, '');
         $result = $this->renderHans->renderExpandableChild($this->modelMock, true);
 
-        $this->assertStringContainsString(
-            'data-codewrapperRight=""',
+        $this->assertStringNotContainsString(
+            'data-codewrapperRight',
             $result,
             'No connector for you!'
         );

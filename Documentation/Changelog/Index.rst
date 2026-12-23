@@ -31,6 +31,7 @@ Changes:
     * [Change] Clean-up / refactoring of the getter analysis.
     * [Change] Display class attributes only when they are not empty.
     * [Change] Use enums for the code generation instead of constants.
+    * [Change] Do not render empty data attributes.
     * [Change] Dropped support for TYPO3 10, 11 and 12.
     * [Change] Refactored / rewritten the rendering and the JS of the backend module and kicked out all the old compatibility workarounds.
     * [Change] Mitigated deprecations in TYPO3 14.
